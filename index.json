@@ -63365,6 +63365,694 @@
             "archive.resume"
           ],
           "dependencies": [],
+          "version": "0.18.5",
+          "coreApiRange": "^0.3.91",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabs/releases/download/archive-courier-0.18.5/official.archive-courier-0.18.5.tgz"
+          },
+          "checksumSha256": "806bb39e602ac390d07f0fd4fa163535c440e772c0800220b3494342fa2092ce",
+          "integrations": [
+            {
+              "pluginId": "official.chat-archive",
+              "versionRange": "^1.0.0",
+              "description": "Adds a verified link to read the delivered chat online when browser links are enabled."
+            },
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": ">=1.2.0",
+              "description": "Verifies that an online archive link belongs to the connected workspace."
+            },
+            {
+              "pluginId": "official.community-governor",
+              "versionRange": ">=0.1.0",
+              "description": "Says which groups of the community a bot created, so whose archive can be complete. From 0.5.0 it also says whether the plugin that made a group (welcome, updates, event groups) wants people added there to get its history."
+            }
+          ],
+          "configuration": {
+            "scopeEnabledOperationId": "official.archive-courier.scopeEnabled",
+            "permissionDeclarations": []
+          },
+          "consoleOperations": [
+            {
+              "operationId": "official.archive-courier.sendGroupHistoryPreparationState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Inspect archive delivery readiness"
+            },
+            {
+              "operationId": "official.archive-courier.sendGroupHistoryExportPreflight",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check archive document sizes and coverage"
+            },
+            {
+              "operationId": "official.archive-courier.ensureSendGroupHistoryPolicy",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Enable archive capture for this scope"
+            },
+            {
+              "operationId": "official.archive-courier.sendArchive",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver the selected group archive to an eligible private recipient"
+            },
+            {
+              "operationId": "official.archive-courier.scopeEnabled",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Prepare archive capture when enabling the plugin"
+            },
+            {
+              "operationId": "official.archive-courier.historyPanelView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show archive delivery readiness and history tools"
+            },
+            {
+              "operationId": "official.archive-courier.historySizes",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check one group's archive document sizes"
+            },
+            {
+              "operationId": "official.archive-courier.historySend",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver one group archive to one private recipient"
+            },
+            {
+              "operationId": "official.archive-courier.saveHistoryFormats",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Choose the archive document formats"
+            }
+          ],
+          "externalActions": [
+            {
+              "actionId": "official.archive-courier.manualSend",
+              "access": "mutation",
+              "scope": "account",
+              "timeoutMs": 120000
+            },
+            {
+              "actionId": "official.archive-courier.governance",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 15000
+            }
+          ],
+          "cancellation": {
+            "workflows": []
+          },
+          "services": [
+            {
+              "serviceId": "official.archive-courier.subscriptions.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read"
+                },
+                {
+                  "name": "set",
+                  "access": "mutation"
+                }
+              ]
+            },
+            {
+              "serviceId": "official.archive-courier.history.v1",
+              "description": "Whether Archive Courier sends a group’s history to the people added there.",
+              "methods": [
+                {
+                  "name": "onAdd",
+                  "access": "read",
+                  "description": "sends: true when someone added to this group gets its history from Archive Courier."
+                }
+              ]
+            }
+          ],
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "sendOnJoin",
+              "sendOnAdd",
+              "sendOnApproval",
+              "sendNativeHistoryBundle",
+              "documents",
+              "ensureArchivePolicy",
+              "formats",
+              "exemptGroupChatIds",
+              "historyDays",
+              "onboardingGroups.welcomeGroupHistory",
+              "onboardingGroups.updatesGroupHistory",
+              "introText",
+              "dedupeTtlSeconds",
+              "automaticHistory"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.archive-courier",
+                "path": "enabled",
+                "id": "plugin.official.archive-courier.enabled",
+                "label": "Send history to new members",
+                "description": "Archive Courier’s on/off switch for this scope. When on, people who arrive in one of its groups are privately sent that group’s archived messages, as set below and under Delivery.",
+                "section": "Archive Courier",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Archive Courier’s on/off switch for this scope. When on, people who arrive in one of its groups are privately sent that group’s archived messages, as set below and under Delivery.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendOnJoin",
+                "id": "plugin.official.archive-courier.sendOnJoin",
+                "label": "People who join",
+                "description": "Send the history to people who join on their own, with an invite link or from the community.",
+                "section": "Who gets the history",
+                "order": 20,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history to people who join on their own, with an invite link or from the community.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendOnAdd",
+                "id": "plugin.official.archive-courier.sendOnAdd",
+                "label": "People an admin adds",
+                "description": "Send the history to people an admin or one of the bots adds. Admin Assistant’s /admin add-history also checks this, so the history isn’t shared twice.",
+                "section": "Who gets the history",
+                "order": 30,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history to people an admin or one of the bots adds. Admin Assistant’s /admin add-history also checks this, so the history isn’t shared twice.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendOnApproval",
+                "id": "plugin.official.archive-courier.sendOnApproval",
+                "label": "People whose join request is approved",
+                "description": "Send the history to people let in after asking to join, by an admin or by one of the bots.",
+                "section": "Who gets the history",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history to people let in after asking to join, by an admin or by one of the bots.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendNativeHistoryBundle",
+                "id": "plugin.official.archive-courier.sendNativeHistoryBundle",
+                "label": "Share recent messages through WhatsApp",
+                "description": "Also ask WhatsApp to share up to 100 of the group’s recent messages with each new member, even with members who turned automatic archive files off. “When to send the archive files” decides whether the files go too.",
+                "section": "Delivery",
+                "order": 45,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Also ask WhatsApp to share up to 100 of the group’s recent messages with each new member, even with members who turned automatic archive files off. “When to send the archive files” decides whether the files go too.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "documents",
+                "id": "plugin.official.archive-courier.documents",
+                "label": "When to send the archive files",
+                "description": "With “Share recent messages through WhatsApp” on, choose “Only when…” to leave the files out when WhatsApp’s messages already hold the whole history: at most 100 messages, all from the last 14 days, and WhatsApp confirmed it shared them. Longer or older histories still get the files. With it off, the files are always sent.",
+                "section": "Delivery",
+                "order": 46,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "always",
+                      "label": "Always"
+                    },
+                    {
+                      "value": "whenLonger",
+                      "label": "Only when WhatsApp’s messages don’t hold the whole history"
+                    }
+                  ]
+                },
+                "ui": {
+                  "helpText": "With “Share recent messages through WhatsApp” on, choose “Only when…” to leave the files out when WhatsApp’s messages already hold the whole history: at most 100 messages, all from the last 14 days, and WhatsApp confirmed it shared them. Longer or older histories still get the files. With it off, the files are always sent.",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "always",
+                      "label": "Always"
+                    },
+                    {
+                      "value": "whenLonger",
+                      "label": "Only when WhatsApp’s messages don’t hold the whole history"
+                    }
+                  ]
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "ensureArchivePolicy",
+                "id": "plugin.official.archive-courier.ensureArchivePolicy",
+                "label": "Start archiving this scope’s groups",
+                "description": "When Archive Courier is turned on for this scope, the chat archive also starts recording this scope’s groups, if it doesn’t already. Only archived messages can be sent as history, and recording starts then: to add earlier messages, use Fetch history under Prepare history. Turning this off never stops archiving.",
+                "section": "Prepare history",
+                "order": 50,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "When Archive Courier is turned on for this scope, the chat archive also starts recording this scope’s groups, if it doesn’t already. Only archived messages can be sent as history, and recording starts then: to add earlier messages, use Fetch history under Prepare history. Turning this off never stops archiving.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "exemptGroupChatIds",
+                "id": "plugin.official.archive-courier.exemptGroupChatIds",
+                "label": "Groups without automatic history",
+                "description": "New members of these groups get no history from Archive Courier: no archive files and no recent messages through WhatsApp. Sending by hand under Prepare history still works. Where Community Governor runs, groups another plugin made also follow that plugin’s choice: Onboarding’s welcome group gets none by default, while Bot News’s updates group and Event Manager’s event groups do. Listing one here stops it either way.",
+                "section": "Archive Courier",
+                "order": 56,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "helpText": "New members of these groups get no history from Archive Courier: no archive files and no recent messages through WhatsApp. Sending by hand under Prepare history still works. Where Community Governor runs, groups another plugin made also follow that plugin’s choice: Onboarding’s welcome group gets none by default, while Bot News’s updates group and Event Manager’s event groups do. Listing one here stops it either way.",
+                  "widget": "entity-picker",
+                  "label": "Group"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "historyDays",
+                "id": "plugin.official.archive-courier.historyDays",
+                "label": "How far back",
+                "description": "Days of history to send, counted back from when the member arrived, or from now when you send by hand. Leave blank to send everything archived.",
+                "section": "Delivery",
+                "order": 44,
+                "schema": {
+                  "type": "number",
+                  "unit": "days",
+                  "min": 1,
+                  "max": 3650
+                },
+                "ui": {
+                  "helpText": "Days of history to send, counted back from when the member arrived, or from now when you send by hand. Leave blank to send everything archived.",
+                  "widget": "number"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "introText",
+                "id": "plugin.official.archive-courier.introText",
+                "label": "Message with the files",
+                "description": "Sent with the first archive file. Leave blank for no message of your own. Left unchanged, the default text is shown in each member’s language. Automatic deliveries also add a line on how to turn the files off, and a note is added when a format had to be left out.",
+                "section": "Delivery",
+                "order": 60,
+                "schema": {
+                  "type": "string"
+                },
+                "ui": {
+                  "helpText": "Sent with the first archive file. Leave blank for no message of your own. Left unchanged, the default text is shown in each member’s language. Automatic deliveries also add a line on how to turn the files off, and a note is added when a format had to be left out.",
+                  "widget": "text",
+                  "multiline": true,
+                  "templateDialect": "conditional-values-v2",
+                  "templateMentions": {
+                    "people": true,
+                    "groups": true,
+                    "targets": [
+                      {
+                        "id": "recipient",
+                        "label": "Recipient"
+                      },
+                      {
+                        "id": "currentGroup",
+                        "label": "Source group"
+                      }
+                    ]
+                  },
+                  "templateActivation": "when-condition-used",
+                  "templateVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    },
+                    {
+                      "token": "hasGroupDisplayName",
+                      "label": "Readable group name",
+                      "valueType": "boolean"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "caption"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "dedupeTtlSeconds",
+                "id": "plugin.official.archive-courier.dedupeTtlSeconds",
+                "label": "Don’t send again within",
+                "description": "In seconds: 3600 is an hour, 86400 a day. Someone who arrives in the same group again within this time, for example after leaving and rejoining, isn’t sent the history again.",
+                "section": "Delivery",
+                "order": 70,
+                "schema": {
+                  "type": "number",
+                  "unit": "seconds",
+                  "min": 1,
+                  "max": 2592000
+                },
+                "ui": {
+                  "helpText": "In seconds: 3600 is an hour, 86400 a day. Someone who arrives in the same group again within this time, for example after leaving and rejoining, isn’t sent the history again.",
+                  "widget": "duration"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "automaticHistory",
+                "reason": "Members manage automatic newcomer files with /subscriptions for their community."
+              },
+              {
+                "path": "formats",
+                "reason": "Edited through the Prepare history panel (console operation saveHistoryFormats)."
+              },
+              {
+                "path": "onboardingGroups.welcomeGroupHistory",
+                "reason": "The welcome group’s history until 0.15.0. Since 0.16.0 Onboarding says whether newcomers get it (Community Governor’s categories); kept so saved settings stay valid."
+              },
+              {
+                "path": "onboardingGroups.updatesGroupHistory",
+                "reason": "The updates group’s history until 0.15.0. Since 0.16.0 Bot News says whether members who join get it (Community Governor’s categories); kept so saved settings stay valid."
+              }
+            ],
+            "panels": [
+              {
+                "id": "prepareHistory",
+                "label": "Prepare history",
+                "description": "Archive delivery readiness, archive formats, managed groups with size checks, history fetch and manual sends.",
+                "section": "Prepare history",
+                "order": 58,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "historyPanelView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
+                  "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
+                  "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
+                  "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
+                  "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+                  "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
+                },
+                "relatedCommandIds": []
+              }
+            ],
+            "settings": {
+              "sections": [
+                {
+                  "id": "archive-courier",
+                  "title": "Archive Courier",
+                  "controlIds": [
+                    "plugin.official.archive-courier.enabled",
+                    "plugin.official.archive-courier.exemptGroupChatIds"
+                  ]
+                },
+                {
+                  "id": "arrivals",
+                  "title": "Who gets the history",
+                  "page": "General",
+                  "controlIds": [
+                    "plugin.official.archive-courier.sendOnJoin",
+                    "plugin.official.archive-courier.sendOnAdd",
+                    "plugin.official.archive-courier.sendOnApproval"
+                  ]
+                },
+                {
+                  "id": "delivery",
+                  "title": "Delivery",
+                  "controlIds": [
+                    "plugin.official.archive-courier.historyDays",
+                    "plugin.official.archive-courier.sendNativeHistoryBundle",
+                    "plugin.official.archive-courier.documents",
+                    "plugin.official.archive-courier.introText",
+                    "plugin.official.archive-courier.dedupeTtlSeconds"
+                  ]
+                },
+                {
+                  "id": "prepare-history",
+                  "title": "Prepare history",
+                  "controlIds": [
+                    "plugin.official.archive-courier.ensureArchivePolicy",
+                    "plugin.official.archive-courier.prepareHistory"
+                  ]
+                }
+              ]
+            }
+          },
+          "assistant": {
+            "summary": "Automatically sends bounded archive documents per format to new members, omitting the oldest messages when needed so the newest history fits.",
+            "useCases": [
+              "Explain whether new members will receive archived group history.",
+              "Describe which participant arrival events trigger archive delivery.",
+              "Summarize archive delivery readiness and duplicate suppression."
+            ],
+            "prerequisites": [
+              "The plugin must be enabled in the target managed scope.",
+              "Archive policy should include the target managed scope before members arrive.",
+              "Chat archiving must already have captured retained messages for the group.",
+              "The runtime must provide the scoped chat archive export helper."
+            ],
+            "limitations": [
+              "The plugin does not replay or backfill archive data on join events.",
+              "Membership requests are ignored until WhatsApp reports that the user joined or was approved."
+            ]
+          },
+          "help": {
+            "featureId": "group-history",
+            "titleKey": "official.archive-courier.help.feature.title",
+            "summaryKey": "official.archive-courier.help.feature.summary",
+            "order": 110,
+            "aliases": [
+              "Histórico de boas-vindas",
+              "Send Group History",
+              "welcome history",
+              "archive delivery"
+            ],
+            "topics": [
+              {
+                "topicId": "welcome-history",
+                "titleKey": "official.archive-courier.help.delivery.title",
+                "summaryKey": "official.archive-courier.help.delivery.summary",
+                "instructionKeys": [
+                  "official.archive-courier.help.delivery.instruction"
+                ],
+                "keywords": [
+                  "history",
+                  "archive",
+                  "new member",
+                  "welcome"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.configure"
+                }
+              }
+            ]
+          },
+          "memberSubscriptions": [
+            {
+              "id": "history",
+              "kind": "internal",
+              "scope": "community",
+              "serviceId": "official.archive-courier.subscriptions.v1",
+              "labelKey": "official.archive-courier.subscription.title",
+              "booleanSetting": "automaticHistory",
+              "choices": [
+                {
+                  "id": "off",
+                  "labelKey": "official.archive-courier.subscription.off"
+                },
+                {
+                  "id": "on",
+                  "labelKey": "official.archive-courier.subscription.on"
+                }
+              ]
+            }
+          ],
+          "hostContracts": [
+            {
+              "contract": "host.history-courier.v1"
+            }
+          ],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.archive-courier.get",
+              "action": "plugin.archive-courier.get",
+              "title": "Get my own readable archive",
+              "description": "Allows private delivery of PDF, HTML, or a Chatarchive link when the requester may read the archive.",
+              "defaultAccess": "resource-visibility"
+            },
+            {
+              "id": "official.archive-courier.send",
+              "action": "plugin.archive-courier.send",
+              "title": "Send another person a group archive",
+              "description": "Default access is for the bound bot owner, active subowners, and people with a bot-administrator access record. The recipient must also be eligible to read the archive.",
+              "defaultAccess": "bot-admin"
+            }
+          ],
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "history",
+                "label": "Prepare and send history",
+                "targets": [
+                  "group",
+                  "person"
+                ],
+                "panelIds": [
+                  "prepareHistory"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "commands": [],
+          "eventSubscriptions": [
+            "participant.change",
+            "delivery.authorize",
+            "plugin.job"
+          ],
+          "requiredPermissions": [
+            "plugin.configure",
+            "plugin.archive-courier.get",
+            "plugin.archive-courier.send"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.sendHistoryBundle"
+          ],
+          "backgroundJobs": [
+            "archive.resume"
+          ],
+          "dependencies": [],
           "version": "0.18.4",
           "coreApiRange": "^0.3.90",
           "help": {
@@ -74597,6 +75285,718 @@
       "privacyNotes": "Each edition is posted once in a group, never privately; nobody is added to the updates group, members join it with its link. Suspended and expelled members come from Admin Assistant. Posts use WABP delivery and require no external HTTP provider.",
       "repository": "https://github.com/Batestinha/wabp-plugin-bot-news",
       "versions": [
+        {
+          "commands": [
+            "/updates"
+          ],
+          "eventSubscriptions": [
+            "participant.change",
+            "plugin.job",
+            "scope.transferred"
+          ],
+          "requiredPermissions": [
+            "plugin.bot-news.manage",
+            "plugin.bot-news.updates"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.lockMessages",
+            "group.setPicture",
+            "group.promoteParticipant",
+            "group.setSubject",
+            "group.setDescription"
+          ],
+          "backgroundJobs": [
+            "scope.configuration.changed",
+            "scope.help.changed",
+            "group.picture-again"
+          ],
+          "dependencies": [],
+          "version": "0.12.0",
+          "coreApiRange": "^0.3.91",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabs/releases/download/bot-news-0.12.0/official.bot-news-0.12.0.tgz"
+          },
+          "checksumSha256": "cc78e52a5bd34f52054d069c13050edc7b8d4336df88618e563c4d1882abdb2b",
+          "integrations": [
+            {
+              "pluginId": "official.admin-assistant",
+              "versionRange": ">=1.5.4",
+              "description": "Supplies the published rules the next edition compares, keeps suspended and expelled members from standing for /help, creates the community’s updates group, and leaves it out of required join approval."
+            },
+            {
+              "pluginId": "official.community-governor",
+              "versionRange": ">=0.1.0",
+              "description": "Allows the updates group where its policy is kept, as this plugin’s category of group (0.5.0). From 0.6.0 it is also asked whether to post in the announcement group and repeat posts in the main chat."
+            },
+            {
+              "pluginId": "official.onboarding",
+              "versionRange": ">=0.8.0",
+              "description": "Names the community’s welcome group, which is never offered as the updates group."
+            },
+            {
+              "pluginId": "official.archive-courier",
+              "versionRange": ">=0.11.0",
+              "description": "Sends members who join the updates group its history where “Updates group history for members who join” is on (0.16.0, through Community Governor; before, Archive Courier’s own setting)."
+            }
+          ],
+          "dataVersion": "1",
+          "aiTasks": [
+            {
+              "id": "draft-edition",
+              "operation": "structured",
+              "tier": "balanced",
+              "requirement": "optional",
+              "descriptionKey": "official.bot-news.ai.draftEdition"
+            }
+          ],
+          "consoleOperations": [
+            {
+              "operationId": "official.bot-news.editionState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Preview the next edition and where it will be posted"
+            },
+            {
+              "operationId": "official.bot-news.editEdition",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group"
+            },
+            {
+              "operationId": "official.bot-news.prepareChatDigest",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Prepare a weekly member digest without changing the saved edition"
+            },
+            {
+              "operationId": "official.bot-news.composeView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Compose and review the next edition"
+            },
+            {
+              "operationId": "official.bot-news.historyView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Browse published editions"
+            },
+            {
+              "operationId": "official.bot-news.sourcesView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Inspect the sources used to draft an edition"
+            },
+            {
+              "operationId": "official.bot-news.deliveryView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Manage the updates group and delivery destination"
+            },
+            {
+              "operationId": "official.bot-news.newsView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the bot news: the updates group and the next edition"
+            },
+            {
+              "operationId": "official.bot-news.consoleView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show everything Bot News has for this scope (the same as the panel)"
+            },
+            {
+              "operationId": "official.bot-news.updatesGroup",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Create or adopt, finish or announce the community updates group, where the bot news is posted"
+            },
+            {
+              "operationId": "official.bot-news.pictureIcons",
+              "access": "read",
+              "authorization": "operator",
+              "description": "List the Material icons a group picture can be"
+            },
+            {
+              "operationId": "official.bot-news.pictureUpload",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Keep a photo uploaded for a group picture"
+            },
+            {
+              "operationId": "official.bot-news.picturePhoto",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show an uploaded group picture"
+            }
+          ],
+          "externalActions": [
+            {
+              "actionId": "official.bot-news.editionState",
+              "access": "read",
+              "description": "Preview the next edition and where it will be posted",
+              "scope": "scope",
+              "timeoutMs": 60000
+            },
+            {
+              "actionId": "official.bot-news.editEdition",
+              "access": "mutation",
+              "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group",
+              "scope": "scope",
+              "timeoutMs": 180000
+            },
+            {
+              "actionId": "official.bot-news.prepareChatDigest",
+              "access": "read",
+              "description": "Prepare a weekly member digest without changing the saved edition",
+              "scope": "scope",
+              "timeoutMs": 60000
+            },
+            {
+              "actionId": "official.bot-news.composeView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Compose and review the next edition"
+            },
+            {
+              "actionId": "official.bot-news.historyView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Browse published editions"
+            },
+            {
+              "actionId": "official.bot-news.sourcesView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Inspect the sources used to draft an edition"
+            },
+            {
+              "actionId": "official.bot-news.deliveryView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Manage the updates group and delivery destination"
+            },
+            {
+              "actionId": "official.bot-news.newsView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the bot news: the updates group and the next edition"
+            },
+            {
+              "actionId": "official.bot-news.consoleView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show everything Bot News has for this scope (the same as the panel)"
+            },
+            {
+              "actionId": "official.bot-news.updatesGroup",
+              "access": "mutation",
+              "scope": "scope",
+              "timeoutMs": 300000,
+              "description": "Create or adopt, finish or announce the community updates group, where the bot news is posted"
+            }
+          ],
+          "cancellation": {
+            "workflows": []
+          },
+          "databases": [
+            {
+              "name": "news",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/news"
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.bot-news.updates-group.v1",
+              "description": "The community's updates group, where Bot News posts the news about the bot.",
+              "methods": [
+                {
+                  "name": "get",
+                  "access": "read",
+                  "availability": "installed",
+                  "description": "The scope's ready updates group (chat id, name, last invite link read), or null; handedOver says whether Bot News holds the scope's bot news yet."
+                }
+              ]
+            },
+            {
+              "serviceId": "official.bot-news.open-groups.v1",
+              "description": "The groups members join with their link: the updates group.",
+              "methods": [
+                {
+                  "name": "get",
+                  "access": "read",
+                  "description": "Chat ids of the groups that stay open to their link."
+                }
+              ]
+            }
+          ],
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "announcements.groupWid",
+              "updatesGroup.name",
+              "updatesGroup.description",
+              "updatesGroup.icon",
+              "updatesGroup.history",
+              "watch.includeFamilies",
+              "watch.excludeFamilies"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.enabled",
+                "path": "enabled",
+                "label": "Enable bot news",
+                "description": "Post news about the bot (new features, commands, rule changes) in this scope, and, in a community governed by Community Governor, give members the updates group with /updates.",
+                "section": "General",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Post news about the bot (new features, commands, rule changes) in this scope, and, in a community governed by Community Governor, give members the updates group with /updates."
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.updatesGroup.name",
+                "path": "updatesGroup.name",
+                "label": "Updates group name",
+                "description": "The updates group’s name. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: the standard name, “<bot> updates” in the community’s language. Used when the group is created; a change is applied to the group at once.",
+                "section": "Updates group",
+                "order": 20,
+                "schema": {
+                  "type": "string",
+                  "max": 400
+                },
+                "ui": {
+                  "widget": "text",
+                  "helpText": "The updates group’s name. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: the standard name, “<bot> updates” in the community’s language. Used when the group is created; a change is applied to the group at once.",
+                  "templateDialect": "conditional-values-v2",
+                  "templateActivation": "when-used",
+                  "templateVariables": [
+                    {
+                      "token": "bot",
+                      "label": "Bot name",
+                      "description": "The bot’s name. Empty when the bot has no usable name.",
+                      "sampleValue": "Ana",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community name",
+                      "description": "The community’s name.",
+                      "sampleValue": "Topo & Maré",
+                      "valueType": "text"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "bot",
+                      "label": "Bot name",
+                      "description": "The bot’s name. Empty when the bot has no usable name.",
+                      "sampleValue": "Ana",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community name",
+                      "description": "The community’s name.",
+                      "sampleValue": "Topo & Maré",
+                      "valueType": "text"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "group-name"
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.updatesGroup.description",
+                "path": "updatesGroup.description",
+                "label": "Updates group description",
+                "description": "The updates group’s description. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: the standard description, which says what the group is for. Used when the group is created; a change is applied to the group at once.",
+                "section": "Updates group",
+                "order": 30,
+                "schema": {
+                  "type": "string",
+                  "max": 4096
+                },
+                "ui": {
+                  "widget": "text",
+                  "helpText": "The updates group’s description. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: the standard description, which says what the group is for. Used when the group is created; a change is applied to the group at once.",
+                  "multiline": true,
+                  "templateDialect": "conditional-values-v2",
+                  "templateActivation": "when-used",
+                  "templateVariables": [
+                    {
+                      "token": "bot",
+                      "label": "Bot name",
+                      "description": "The bot’s name. Empty when the bot has no usable name.",
+                      "sampleValue": "Ana",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community name",
+                      "description": "The community’s name.",
+                      "sampleValue": "Topo & Maré",
+                      "valueType": "text"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "bot",
+                      "label": "Bot name",
+                      "description": "The bot’s name. Empty when the bot has no usable name.",
+                      "sampleValue": "Ana",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community name",
+                      "description": "The community’s name.",
+                      "sampleValue": "Topo & Maré",
+                      "valueType": "text"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "group-description"
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.updatesGroup.icon",
+                "path": "updatesGroup.icon",
+                "label": "Updates group picture",
+                "description": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
+                "section": "Updates group",
+                "order": 40,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "builder",
+                  "builderId": "generic.picture.v1",
+                  "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
+                  "builderEndpoints": {
+                    "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
+                    "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
+                    "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                  }
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.updatesGroup.history",
+                "path": "updatesGroup.history",
+                "label": "Updates group history for members who join",
+                "description": "Whether Archive Courier sends members who join the updates group its history, so they can read the earlier editions. On by default. Needs Community Governor 0.5.0 and Archive Courier 0.16.0.",
+                "section": "Updates group",
+                "order": 50,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Whether Archive Courier sends members who join the updates group its history, so they can read the earlier editions. On by default. Needs Community Governor 0.5.0 and Archive Courier 0.16.0."
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.watch.includeFamilies",
+                "path": "watch.includeFamilies",
+                "label": "Watch these command families",
+                "description": "The next edition lists what changed in /help for these command families (as a newcomer sees /help). Leave empty to watch all of them.",
+                "section": "Sources",
+                "order": 60,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "The next edition lists what changed in /help for these command families (as a newcomer sees /help). Leave empty to watch all of them.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.watch.excludeFamilies",
+                "path": "watch.excludeFamilies",
+                "label": "Leave out these command families",
+                "description": "Changes in these command families are not listed for the next edition.",
+                "section": "Sources",
+                "order": 70,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "Changes in these command families are not listed for the next edition.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              }
+            ],
+            "panels": [
+              {
+                "id": "compose",
+                "label": "Compose",
+                "section": "Compose",
+                "order": 1,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "composeView",
+                "description": "Draft, review and publish an edition.",
+                "helpText": "Draft, review and publish an edition.",
+                "relatedCommandIds": [],
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
+                  "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+                }
+              },
+              {
+                "id": "history",
+                "label": "Edition history",
+                "section": "Edition history",
+                "order": 2,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "historyView",
+                "description": "Search published editions.",
+                "helpText": "Search published editions.",
+                "relatedCommandIds": [],
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+                }
+              },
+              {
+                "id": "sources",
+                "label": "Sources",
+                "section": "Sources",
+                "order": 80,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "sourcesView",
+                "description": "Review releases, rule changes and command changes.",
+                "helpText": "Review releases, rule changes and command changes.",
+                "relatedCommandIds": [],
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+                }
+              },
+              {
+                "id": "delivery",
+                "label": "Delivery",
+                "section": "Updates group",
+                "order": 55,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "deliveryView",
+                "description": "Manage the group that receives editions.",
+                "helpText": "Manage the group that receives editions.",
+                "relatedCommandIds": [],
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
+                  "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+                }
+              }
+            ],
+            "settings": {
+              "sections": [
+                {
+                  "id": "general",
+                  "title": "General",
+                  "controlIds": [
+                    "plugin.official.bot-news.enabled"
+                  ]
+                },
+                {
+                  "id": "delivery",
+                  "title": "Updates group",
+                  "page": "General",
+                  "controlIds": [
+                    "plugin.official.bot-news.updatesGroup.name",
+                    "plugin.official.bot-news.updatesGroup.description",
+                    "plugin.official.bot-news.updatesGroup.icon",
+                    "plugin.official.bot-news.updatesGroup.history",
+                    "plugin.official.bot-news.delivery"
+                  ]
+                },
+                {
+                  "id": "compose",
+                  "title": "Compose",
+                  "page": "Editions",
+                  "controlIds": [
+                    "plugin.official.bot-news.compose"
+                  ]
+                },
+                {
+                  "id": "edition-history",
+                  "title": "Edition history",
+                  "page": "Editions",
+                  "controlIds": [
+                    "plugin.official.bot-news.history"
+                  ]
+                },
+                {
+                  "id": "sources",
+                  "title": "Sources",
+                  "controlIds": [
+                    "plugin.official.bot-news.watch.includeFamilies",
+                    "plugin.official.bot-news.watch.excludeFamilies",
+                    "plugin.official.bot-news.sources"
+                  ]
+                }
+              ]
+            },
+            "internalConfigPaths": [
+              {
+                "path": "announcements.groupWid",
+                "reason": "Since 0.6.1 editions go to the community’s own announcement group, where Community Governor decides who posts; kept so saved settings stay valid."
+              }
+            ]
+          },
+          "assistant": {
+            "summary": "Posts news about the bot (new features, commands, rule changes) once in a community’s updates group, which members join with /updates, or else in the announcement group. Nobody gets it privately.",
+            "useCases": [
+              "Post each edition of the bot news once in the community’s updates group (admin-only; joining it is subscribing, leaving it is unsubscribing), or in the announcement group.",
+              "Give members the link to the updates group with /updates.",
+              "Suggest what changed in the rules and in /help since the last edition.",
+              "Create the community’s updates group, or adopt one of its groups, from the console."
+            ],
+            "prerequisites": [
+              "enabled=true in the community scope.",
+              "Groups in ASSIST or MANAGE mode, so the bot may post.",
+              "WABP core API 0.3.45 or later."
+            ],
+            "limitations": [
+              "Editions are written and published from the console, in the community scope; a subgroup scope shares its community’s.",
+              "The updates group and its link in /updates work only in a community governed by Community Governor (official.community-governor); elsewhere editions are posted in the announcement group.",
+              "In a governed community, Community Governor 0.6.0 decides whether Bot News posts in the announcement group and whether each post there is repeated in the main chat.",
+              "The updates group is created through Admin Assistant, or adopted; nobody is added to it.",
+              "Nothing is sent privately."
+            ],
+            "workflows": [
+              {
+                "intent": "bot_news_link",
+                "description": "Get the link to the group where news about the bot (new features, commands, rule changes) is posted.",
+                "commands": [
+                  "/updates"
+                ]
+              }
+            ]
+          },
+          "help": {
+            "featureId": "bot-news",
+            "titleKey": "official.bot-news.help.feature.title",
+            "summaryKey": "official.bot-news.help.feature.summary",
+            "order": 16,
+            "aliases": [
+              "Bot news",
+              "Novidades do bot",
+              "news",
+              "updates",
+              "novidades",
+              "atualizações"
+            ],
+            "topics": [
+              {
+                "topicId": "scope-updates",
+                "titleKey": "official.bot-news.help.updates.title",
+                "summaryKey": "official.bot-news.help.cmd.updates",
+                "order": 15,
+                "commands": [
+                  "/updates"
+                ],
+                "instructionKeys": [
+                  "official.bot-news.help.updates.instruction"
+                ],
+                "exampleKeys": [
+                  "official.bot-news.help.updates.example"
+                ],
+                "keywords": [
+                  "updates",
+                  "news",
+                  "novidades",
+                  "atualizações"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "requiresCurrentManagedGroupMembership": true,
+                  "currentManagedGroupMembershipMode": "effective_scope"
+                }
+              }
+            ]
+          },
+          "memberSubscriptions": [],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.bot-news.manage",
+              "action": "plugin.bot-news.manage",
+              "title": "Manage bot news",
+              "description": "Create or adopt the updates group and publish the news about the bot.",
+              "titleKey": "official.bot-news.help.feature.title",
+              "descriptionKey": "official.bot-news.help.feature.summary",
+              "defaultAccess": "explicit"
+            },
+            {
+              "id": "official.bot-news.updates",
+              "action": "plugin.bot-news.updates",
+              "title": "Get the updates group link",
+              "description": "Ask for the link to the group where news about the bot is posted, with /updates. Everyone who can use /updates has it, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+              "defaultAccess": "scope-member"
+            }
+          ],
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "news",
+                "label": "News editions",
+                "targets": [
+                  "community",
+                  "group",
+                  "profile"
+                ],
+                "panelIds": [
+                  "compose",
+                  "sources",
+                  "history",
+                  "delivery"
+                ]
+              }
+            ]
+          }
+        },
         {
           "commands": [
             "/updates"
@@ -336425,6 +337825,821 @@
       "privacyNotes": "Reads the settings and the admins of the community’s groups through WABP. It writes nothing to WhatsApp itself: Admin Assistant carries the policy out. It requires no external HTTP provider.",
       "repository": "https://github.com/Batestinha/wabp-plugin-community-governor",
       "versions": [
+        {
+          "commands": [],
+          "eventSubscriptions": [
+            "plugin.job",
+            "group.scope.covered",
+            "group.topology"
+          ],
+          "requiredPermissions": [],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.setSubject",
+            "group.setDescription",
+            "group.setPicture"
+          ],
+          "backgroundJobs": [
+            "governance.sync",
+            "governance.identity-again",
+            "scope.configuration.changed",
+            "scope.help.changed"
+          ],
+          "dependencies": [
+            {
+              "pluginId": "official.admin-assistant",
+              "versionRange": ">=1.12.0"
+            }
+          ],
+          "version": "0.10.0",
+          "coreApiRange": "^0.3.91",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabs/releases/download/community-governor-0.10.0/official.community-governor-0.10.0.tgz"
+          },
+          "checksumSha256": "500183f8da7bbc2b8383dc10643cd5e0d8d23e8ca1b4fa6eff1daeba14ffc457",
+          "integrations": [
+            {
+              "pluginId": "official.onboarding",
+              "versionRange": ">=0.20.0",
+              "description": "Declares the welcome group (0.20.0), which it looks after and where it welcomes. From 0.7.0 the welcome gate is this plugin’s, with the settings Onboarding had, taken over once; from 0.7.1 (Onboarding 0.22.1) it asks for the groups open to outsiders."
+            },
+            {
+              "pluginId": "official.bot-news",
+              "versionRange": ">=0.2.0",
+              "description": "Names the community’s updates group, which it declares (0.3.0) and looks after. From 0.6.0 it asks whether it posts in the announcement group and is repeated in the main chat."
+            },
+            {
+              "pluginId": "official.event-manager",
+              "versionRange": ">=0.42.0",
+              "description": "Declares its event groups, whose name and description it looks after. From 0.43.0 it asks whether it announces events in the announcement group and is repeated in the main chat."
+            },
+            {
+              "pluginId": "official.archive-courier",
+              "versionRange": ">=0.16.0",
+              "description": "Sends people added to a category’s groups their history as the category’s plugin says."
+            }
+          ],
+          "dataVersion": "1",
+          "consoleOperations": [
+            {
+              "operationId": "official.community-governor.chatMemberChecks",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Read the recorded membership checks for this chat"
+            },
+            {
+              "operationId": "official.community-governor.retiredSubgroups",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Describe retired subgroups in the governed community."
+            },
+            {
+              "operationId": "official.community-governor.governanceView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show whether the community is governed, and what only you can arrange in WhatsApp"
+            },
+            {
+              "operationId": "official.community-governor.governanceMainGroupsView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the community’s main groups, their names, descriptions and pictures, and who posts in the announcement group"
+            },
+            {
+              "operationId": "official.community-governor.governancePolicyView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the community’s policy and how each group is"
+            },
+            {
+              "operationId": "official.community-governor.governanceCheck",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Compare every group with the policy now"
+            },
+            {
+              "operationId": "official.community-governor.governanceMainGroups",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Choose whether a plugin posts in the announcement group and is repeated in the main chat"
+            },
+            {
+              "operationId": "official.community-governor.pictureIcons",
+              "access": "read",
+              "authorization": "operator",
+              "description": "List the Material icons a group picture can be"
+            },
+            {
+              "operationId": "official.community-governor.pictureUpload",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Keep a photo uploaded for a group picture"
+            },
+            {
+              "operationId": "official.community-governor.picturePhoto",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show an uploaded group picture"
+            }
+          ],
+          "externalActions": [
+            {
+              "actionId": "official.community-governor.governanceView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 30000,
+              "description": "Show whether the community is governed, and what only you can arrange in WhatsApp"
+            },
+            {
+              "actionId": "official.community-governor.governanceMainGroupsView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 30000,
+              "description": "Show the community’s main groups, their names, descriptions and pictures, and who posts in the announcement group"
+            },
+            {
+              "actionId": "official.community-governor.governancePolicyView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 30000,
+              "description": "Show the community’s policy and how each group is"
+            },
+            {
+              "actionId": "official.community-governor.governanceCheck",
+              "access": "mutation",
+              "scope": "scope",
+              "timeoutMs": 30000,
+              "description": "Compare every group with the policy now"
+            }
+          ],
+          "cancellation": {
+            "workflows": []
+          },
+          "databases": [
+            {
+              "name": "governance",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/governance"
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.community-governor.status.v1",
+              "description": "Whether a community is governed, and what kind each of its groups is.",
+              "methods": [
+                {
+                  "name": "get",
+                  "access": "read",
+                  "description": "governed: the policy is kept and has been applied once. A subgroup’s scope gets its community’s answer."
+                },
+                {
+                  "name": "groups",
+                  "access": "read",
+                  "description": "Each known group: community, announcement, welcome, updates or group, and whether a bot or a person created it."
+                },
+                {
+                  "name": "refresh",
+                  "access": "mutation",
+                  "description": "Work the policy out again soon, because something it depends on changed."
+                },
+                {
+                  "name": "approval",
+                  "access": "read",
+                  "description": "Who decides on join requests in a governed community: the bots at once, or the moderators. For newcomers and for members moving between groups."
+                },
+                {
+                  "name": "outsiderGroups",
+                  "access": "read",
+                  "description": "The community’s groups open to outsiders (0.7.1): being in one doesn’t make someone a member. Empty while this plugin is off there."
+                }
+              ]
+            },
+            {
+              "serviceId": "official.community-governor.groups.v1",
+              "description": "The categories of group other plugins look after in a community, and what this policy grants them there.",
+              "methods": [
+                {
+                  "name": "declare",
+                  "access": "mutation",
+                  "description": "Declares the calling plugin’s category of group and every group of it now; answers what is granted and which groups are refused."
+                },
+                {
+                  "name": "category",
+                  "access": "read",
+                  "description": "The category a group belongs to, with its plugin, what is granted and whether added people get the history; null when it belongs to none."
+                },
+                {
+                  "name": "list",
+                  "access": "read",
+                  "description": "Every category of group in the community, with its plugin, what is granted and its groups."
+                }
+              ]
+            },
+            {
+              "serviceId": "official.community-governor.announcements.v1",
+              "description": "Where a plugin may post its announcements in a community: the announcement group, and the main chat to repeat them in.",
+              "methods": [
+                {
+                  "name": "introduce",
+                  "access": "mutation",
+                  "description": "Names what the calling plugin posts in the community’s announcement group, so that it is listed in the panel where its rule is chosen."
+                },
+                {
+                  "name": "where",
+                  "access": "read",
+                  "description": "Whether the calling plugin posts in the community’s announcement group, and where its posts there are repeated."
+                }
+              ]
+            }
+          ],
+          "operatorConsole": {
+            "settings": {
+              "sections": [
+                {
+                  "id": "community-governor",
+                  "title": "Community Governor",
+                  "controlIds": [
+                    "plugin.official.community-governor.enabled",
+                    "plugin.official.community-governor.mode",
+                    "plugin.official.community-governor.communityGovernor"
+                  ]
+                },
+                {
+                  "id": "main-groups",
+                  "title": "Main groups",
+                  "page": "Main groups",
+                  "controlIds": [
+                    "plugin.official.community-governor.mainGroups"
+                  ]
+                },
+                {
+                  "id": "community",
+                  "title": "Community",
+                  "page": "Main groups",
+                  "controlIds": [
+                    "plugin.official.community-governor.identity.community.name",
+                    "plugin.official.community-governor.identity.community.description",
+                    "plugin.official.community-governor.identity.community.picture"
+                  ]
+                },
+                {
+                  "id": "main-chat",
+                  "title": "Main chat",
+                  "page": "Main groups",
+                  "controlIds": [
+                    "plugin.official.community-governor.mainChat",
+                    "plugin.official.community-governor.identity.mainChat.name",
+                    "plugin.official.community-governor.identity.mainChat.description",
+                    "plugin.official.community-governor.identity.mainChat.picture"
+                  ]
+                },
+                {
+                  "id": "admission",
+                  "title": "Admission",
+                  "page": "Joining",
+                  "controlIds": [
+                    "plugin.official.community-governor.admission",
+                    "plugin.official.community-governor.moving",
+                    "plugin.official.community-governor.outsiderGroups"
+                  ]
+                },
+                {
+                  "id": "welcome-gate",
+                  "title": "Welcome gate",
+                  "page": "Joining",
+                  "controlIds": [
+                    "plugin.official.community-governor.gate.enabled",
+                    "plugin.official.community-governor.gate.pendingDays",
+                    "plugin.official.community-governor.gate.wrongDoor.privateWithinMinutes",
+                    "plugin.official.community-governor.gate.wrongDoor.announceEveryMinutes"
+                  ]
+                },
+                {
+                  "id": "policy",
+                  "title": "Policy and groups",
+                  "page": "Groups",
+                  "controlIds": [
+                    "plugin.official.community-governor.policy"
+                  ]
+                }
+              ]
+            },
+            "configPaths": [
+              "enabled",
+              "mode",
+              "admission",
+              "moving",
+              "gate.enabled",
+              "gate.pendingDays",
+              "gate.wrongDoor.privateWithinMinutes",
+              "gate.wrongDoor.announceEveryMinutes",
+              "outsiderGroups",
+              "mainChat",
+              "identity.community.name",
+              "identity.community.description",
+              "identity.community.picture",
+              "identity.mainChat.name",
+              "identity.mainChat.description",
+              "identity.mainChat.picture",
+              "announcers"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.enabled",
+                "path": "enabled",
+                "label": "Govern this community",
+                "description": "One policy for all the community’s groups: the bots are their only admins, only admins create groups, and join approval is on everywhere. Admin Assistant carries it out. Off: no WhatsApp setting changes, and what needs a governed community stays off; newcomers are then let in as Admin Assistant’s join approval settings say.",
+                "section": "Community Governor",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "One policy for all the community’s groups: the bots are their only admins, only admins create groups, and join approval is on everywhere. Admin Assistant carries it out. Off: no WhatsApp setting changes, and what needs a governed community stays off; newcomers are then let in as Admin Assistant’s join approval settings say."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.mode",
+                "path": "mode",
+                "label": "When a group differs from the policy",
+                "description": "Only show what differs: the panel below compares, and nothing changes. Put it right: Admin Assistant changes what differs, and only then does the community count as governed. It demotes admins who aren’t bots, except super admins, and never touches the admins of the community itself or of its announcement group.",
+                "section": "Community Governor",
+                "order": 20,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "show",
+                      "label": "Only show what differs"
+                    },
+                    {
+                      "value": "keep",
+                      "label": "Put it right"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "show",
+                      "label": "Only show what differs"
+                    },
+                    {
+                      "value": "keep",
+                      "label": "Put it right"
+                    }
+                  ],
+                  "helpText": "Only show what differs: the panel below compares, and nothing changes. Put it right: Admin Assistant changes what differs, and only then does the community count as governed. It demotes admins who aren’t bots, except super admins, and never touches the admins of the community itself or of its announcement group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.identity.community.name",
+                "path": "identity.community.name",
+                "label": "Community name",
+                "description": "The community’s name. WhatsApp shows it on the announcement group too. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+                "section": "Community",
+                "order": 110,
+                "schema": {
+                  "type": "string",
+                  "max": 200
+                },
+                "ui": {
+                  "widget": "text",
+                  "textSurface": "group-name",
+                  "helpText": "The community’s name. WhatsApp shows it on the announcement group too. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.identity.community.description",
+                "path": "identity.community.description",
+                "label": "Community description",
+                "description": "What people read about the community on its page. WhatsApp shows it in the announcement group too. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+                "section": "Community",
+                "order": 112,
+                "schema": {
+                  "type": "string",
+                  "max": 4096
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "templateDialect": "conditional-values-v2",
+                  "templateActivation": "when-used",
+                  "templateVariables": [
+                    {
+                      "token": "community",
+                      "label": "Community name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "community",
+                      "label": "Community name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "group-description",
+                  "helpText": "What people read about the community on its page. WhatsApp shows it in the announcement group too. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.identity.community.picture",
+                "path": "identity.community.picture",
+                "label": "Community picture",
+                "description": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+                "section": "Community",
+                "order": 114,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "builder",
+                  "builderId": "generic.picture.v1",
+                  "builderEndpoints": {
+                    "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
+                    "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
+                    "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                  },
+                  "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.mainChat",
+                "path": "mainChat",
+                "label": "Main chat",
+                "description": "Where the posts of the announcement group can be repeated, for everyone to talk about them (the panel above says whose). Empty: the general chat WhatsApp made with the community, if it made one. A group another plugin makes, like the welcome group, the updates group or an event group, can’t be the main chat.",
+                "section": "Main chat",
+                "order": 130,
+                "schema": {
+                  "type": "string",
+                  "max": 200
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "placeholder": "The general chat WhatsApp made",
+                  "helpText": "Where the posts of the announcement group can be repeated, for everyone to talk about them (the panel above says whose). Empty: the general chat WhatsApp made with the community, if it made one. A group another plugin makes, like the welcome group, the updates group or an event group, can’t be the main chat."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.identity.mainChat.name",
+                "path": "identity.mainChat.name",
+                "label": "Main chat name",
+                "description": "The main chat’s name. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+                "section": "Main chat",
+                "order": 132,
+                "schema": {
+                  "type": "string",
+                  "max": 200
+                },
+                "ui": {
+                  "widget": "text",
+                  "textSurface": "group-name",
+                  "helpText": "The main chat’s name. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.identity.mainChat.description",
+                "path": "identity.mainChat.description",
+                "label": "Main chat description",
+                "description": "The main chat’s description. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+                "section": "Main chat",
+                "order": 134,
+                "schema": {
+                  "type": "string",
+                  "max": 4096
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "templateDialect": "conditional-values-v2",
+                  "templateActivation": "when-used",
+                  "templateVariables": [
+                    {
+                      "token": "community",
+                      "label": "Community name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "community",
+                      "label": "Community name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "group-description",
+                  "helpText": "The main chat’s description. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.identity.mainChat.picture",
+                "path": "identity.mainChat.picture",
+                "label": "Main chat picture",
+                "description": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+                "section": "Main chat",
+                "order": 136,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "builder",
+                  "builderId": "generic.picture.v1",
+                  "builderEndpoints": {
+                    "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
+                    "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
+                    "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                  },
+                  "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.admission",
+                "path": "admission",
+                "label": "Newcomers",
+                "description": "Someone the community doesn’t know yet asks to join one of its groups. Automatic: the bots let them in once they went through the welcome group, or at once without the welcome gate. Moderators decide: people with the moderator role are told, and decide with /admin approve or /admin reject; with the welcome gate, on the request to enter the welcome group. Suspended and expelled people stay out either way.",
+                "section": "Admission",
+                "order": 200,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "automatic",
+                      "label": "Automatic"
+                    },
+                    {
+                      "value": "moderators",
+                      "label": "Moderators decide"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "automatic",
+                      "label": "Automatic"
+                    },
+                    {
+                      "value": "moderators",
+                      "label": "Moderators decide"
+                    }
+                  ],
+                  "helpText": "Someone the community doesn’t know yet asks to join one of its groups. Automatic: the bots let them in once they went through the welcome group, or at once without the welcome gate. Moderators decide: people with the moderator role are told, and decide with /admin approve or /admin reject; with the welcome gate, on the request to enter the welcome group. Suspended and expelled people stay out either way."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.moving",
+                "path": "moving",
+                "label": "Members joining another group",
+                "description": "A member of the community asks to join another of its groups. Automatic: the bots let them in at once. Moderators decide: the moderators are told and decide with /admin approve or /admin reject. The welcome group and the updates group keep their own rules.",
+                "section": "Admission",
+                "order": 202,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "automatic",
+                      "label": "Automatic"
+                    },
+                    {
+                      "value": "moderators",
+                      "label": "Moderators decide"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "automatic",
+                      "label": "Automatic"
+                    },
+                    {
+                      "value": "moderators",
+                      "label": "Moderators decide"
+                    }
+                  ],
+                  "helpText": "A member of the community asks to join another of its groups. Automatic: the bots let them in at once. Moderators decide: the moderators are told and decide with /admin approve or /admin reject. The welcome group and the updates group keep their own rules."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.outsiderGroups",
+                "path": "outsiderGroups",
+                "label": "Groups open to outsiders",
+                "description": "For groups people outside the community may join. Being in one doesn’t make someone a member of the community: Onboarding welcomes nobody who arrives there, and the welcome gate still has them come in through the welcome group.",
+                "section": "Admission",
+                "order": 204,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "For groups people outside the community may join. Being in one doesn’t make someone a member of the community: Onboarding welcomes nobody who arrives there, and the welcome gate still has them come in through the welcome group."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.gate.enabled",
+                "path": "gate.enabled",
+                "label": "Welcome gate",
+                "description": "On: Onboarding’s welcome group is the only way into the community. Admin Assistant decides every join request, tells people who asked to join another group the way in, and has newcomers leave the welcome group after their welcome. Needs Onboarding’s welcome group and Admin Assistant 1.17.0, and works only while the policy is put right. Off: newcomers join by any group’s link, as “Newcomers” says.",
+                "section": "Welcome gate",
+                "order": 210,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "On: Onboarding’s welcome group is the only way into the community. Admin Assistant decides every join request, tells people who asked to join another group the way in, and has newcomers leave the welcome group after their welcome. Needs Onboarding’s welcome group and Admin Assistant 1.17.0, and works only while the policy is put right. Off: newcomers join by any group’s link, as “Newcomers” says."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.gate.pendingDays",
+                "path": "gate.pendingDays",
+                "label": "Refuse waiting newcomers after",
+                "description": "A newcomer who never joins the welcome group has their request refused after this many days.",
+                "section": "Welcome gate",
+                "order": 212,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 90,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "A newcomer who never joins the welcome group has their request refused after this many days."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.gate.wrongDoor.privateWithinMinutes",
+                "path": "gate.wrongDoor.privateWithinMinutes",
+                "label": "Tell people the way in privately within",
+                "description": "Someone new who asks to join another group waits, and the bot tells them the welcome group’s link, or the member who added them. Privately, when WABP’s limits let that message go out within this many minutes; otherwise they are named in one announcement. 0: always the announcement.",
+                "section": "Welcome gate",
+                "order": 214,
+                "schema": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 1440,
+                  "unit": "minutes"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Someone new who asks to join another group waits, and the bot tells them the welcome group’s link, or the member who added them. Privately, when WABP’s limits let that message go out within this many minutes; otherwise they are named in one announcement. 0: always the announcement."
+                }
+              },
+              {
+                "pluginId": "official.community-governor",
+                "id": "plugin.official.community-governor.gate.wrongDoor.announceEveryMinutes",
+                "path": "gate.wrongDoor.announceEveryMinutes",
+                "label": "Otherwise, announce them at most every",
+                "description": "Those who couldn’t be told privately are named together in the community’s announcement group, at most once in this many minutes (180 is three hours).",
+                "section": "Welcome gate",
+                "order": 216,
+                "schema": {
+                  "type": "number",
+                  "min": 60,
+                  "max": 2880,
+                  "unit": "minutes"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Those who couldn’t be told privately are named together in the community’s announcement group, at most once in this many minutes (180 is three hours)."
+                }
+              }
+            ],
+            "panels": [
+              {
+                "id": "communityGovernor",
+                "label": "Community Governor",
+                "section": "Community Governor",
+                "order": 30,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "governanceView",
+                "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
+                "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
+                  "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "mainGroups",
+                "label": "Main groups",
+                "section": "Main groups",
+                "order": 100,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "governanceMainGroupsView",
+                "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
+                "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
+                  "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "policy",
+                "label": "Policy and groups",
+                "section": "Policy and groups",
+                "order": 300,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "governancePolicyView",
+                "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
+                "helpText": "See each rule of the policy, and how every group of the community stands.",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
+                  "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+                },
+                "relatedCommandIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "announcers",
+                "reason": "Set from the Main groups panel (who posts in the announcement group)."
+              }
+            ]
+          },
+          "assistant": {
+            "summary": "Makes a WhatsApp community work like one server: it decides who may be an admin, how people get in, who creates groups and which groups belong to it. Admin Assistant carries it out, and other plugins ask whether the community is governed.",
+            "useCases": [
+              "Keep one policy for every group of a WhatsApp community: only the bots are admins, only admins create groups, join approval everywhere, and one way in with the welcome gate.",
+              "Decide whether newcomers and members moving between groups are let in automatically or by the moderators.",
+              "See what differs from the policy, and what only a person can arrange in WhatsApp.",
+              "Set the names, descriptions and pictures of the community and its main chat.",
+              "Choose the community’s main chat, and which plugins post in the announcement group and are repeated in the main chat."
+            ],
+            "prerequisites": [
+              "Admin Assistant 1.12.0 or later, switched on in the community scope.",
+              "A scope with a WhatsApp community, whose groups the bot fully manages."
+            ],
+            "limitations": [
+              "Managed from the console; it has no commands.",
+              "WhatsApp shows the community’s name, description and picture in its announcement group, which has none of its own to set.",
+              "The admins of the community itself and of its announcement group are never changed, and a super admin can’t be demoted.",
+              "The community’s owner can always create or link groups."
+            ],
+            "workflows": []
+          },
+          "memberSubscriptions": [],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [],
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "governance",
+                "label": "Community governance",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "communityGovernor",
+                  "mainGroups",
+                  "policy"
+                ]
+              }
+            ],
+            "historicalRelationships": [
+              {
+                "id": "retiredSubgroups",
+                "label": "Retired subgroups",
+                "stateOperation": "retiredSubgroups"
+              }
+            ]
+          }
+        },
         {
           "commands": [],
           "eventSubscriptions": [
@@ -692520,6 +694735,1068 @@
             "governor.category"
           ],
           "dependencies": [],
+          "version": "0.24.7",
+          "coreApiRange": "^0.3.91",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabs/releases/download/onboarding-0.24.7/official.onboarding-0.24.7.tgz"
+          },
+          "checksumSha256": "195ad1e2fd377cb2bb1a4f606819a8c589e45cca9945c4de314f2099f0cd2059",
+          "integrations": [
+            {
+              "pluginId": "official.admin-assistant",
+              "versionRange": ">=1.5.4",
+              "description": "Shows the published rules in welcomes, keeps suspended and expelled members out of the counts, and creates the welcome group. From 0.22.0 it carries out Community Governor’s welcome gate (0.7.0)."
+            },
+            {
+              "pluginId": "official.community-governor",
+              "versionRange": ">=0.1.0",
+              "description": "From 0.22.0 the welcome gate is Community Governor’s (0.7.0), carried out by Admin Assistant; Onboarding keeps the welcome group, its category of group, and welcomes. Decides where late welcomes post; arriving in its groups open to outsiders (0.7.1) doesn’t count."
+            },
+            {
+              "pluginId": "official.bot-news",
+              "versionRange": ">=0.1.0",
+              "description": "Names the community’s updates group: the late welcome links it, and it is never offered as the welcome group."
+            },
+            {
+              "pluginId": "official.archive-courier",
+              "versionRange": ">=0.11.0",
+              "description": "Sends newcomers the welcome group’s history only where “Welcome group history for newcomers” is on (0.16.0, through Community Governor’s categories; before, Archive Courier’s own setting)."
+            }
+          ],
+          "dataVersion": "2",
+          "consoleOperations": [
+            {
+              "operationId": "official.onboarding.membersState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show onboarding status, the late welcome and the members of a scope"
+            },
+            {
+              "operationId": "official.onboarding.editMembers",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Post the late welcome in the announcement group, or resend the welcome to one member"
+            },
+            {
+              "operationId": "official.onboarding.consoleView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show everything onboarding has for this scope: members, the late welcome and the welcome group"
+            },
+            {
+              "operationId": "official.onboarding.overviewView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the onboarding overview: counts, and where the late welcome and the welcome group stand"
+            },
+            {
+              "operationId": "official.onboarding.membersView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show who had the welcome, with a resend for each member"
+            },
+            {
+              "operationId": "official.onboarding.lateWelcomeView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the one-time late welcome: who never had the welcome, and the exact post"
+            },
+            {
+              "operationId": "official.onboarding.gateView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the welcome group newcomers are welcomed in"
+            },
+            {
+              "operationId": "official.onboarding.updatesGroup",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Create or adopt, finish or apply the settings of the welcome group"
+            },
+            {
+              "operationId": "official.onboarding.pictureIcons",
+              "access": "read",
+              "authorization": "operator",
+              "description": "List the Material icons a group picture can be"
+            },
+            {
+              "operationId": "official.onboarding.pictureUpload",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Keep a photo uploaded for a group picture"
+            },
+            {
+              "operationId": "official.onboarding.picturePhoto",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show an uploaded group picture"
+            }
+          ],
+          "externalActions": [
+            {
+              "actionId": "official.onboarding.membersState",
+              "access": "read",
+              "description": "Show onboarding status, the late welcome and the members of a scope",
+              "scope": "scope",
+              "timeoutMs": 120000
+            },
+            {
+              "actionId": "official.onboarding.editMembers",
+              "access": "mutation",
+              "description": "Post the late welcome in the announcement group, or resend the welcome to one member",
+              "scope": "scope",
+              "timeoutMs": 120000
+            },
+            {
+              "actionId": "official.onboarding.consoleView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show everything onboarding has for this scope: members, the late welcome and the welcome group"
+            },
+            {
+              "actionId": "official.onboarding.overviewView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the onboarding overview: counts, and where the late welcome and the welcome group stand"
+            },
+            {
+              "actionId": "official.onboarding.membersView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show who had the welcome, with a resend for each member"
+            },
+            {
+              "actionId": "official.onboarding.lateWelcomeView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the one-time late welcome: who never had the welcome, and the exact post"
+            },
+            {
+              "actionId": "official.onboarding.gateView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the welcome group newcomers are welcomed in"
+            },
+            {
+              "actionId": "official.onboarding.updatesGroup",
+              "access": "mutation",
+              "scope": "scope",
+              "timeoutMs": 300000,
+              "description": "Create or adopt, finish or apply the settings of the welcome group"
+            }
+          ],
+          "cancellation": {
+            "workflows": []
+          },
+          "databases": [
+            {
+              "name": "onboarding",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/onboarding"
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.onboarding.managed-groups.v1",
+              "description": "The community's groups Onboarding manages: its welcome group and the updates group on record.",
+              "methods": [
+                {
+                  "name": "get",
+                  "access": "read",
+                  "description": "The scope's ready welcome group and updates group (chat ids), each null when there is none."
+                }
+              ]
+            },
+            {
+              "serviceId": "official.onboarding.news-handover.v1",
+              "description": "The bot news on record in this plugin, for Bot News to read.",
+              "methods": [
+                {
+                  "name": "export",
+                  "access": "read",
+                  "availability": "installed",
+                  "description": "The scope's updates group, published editions and draft on record, and their settings."
+                }
+              ]
+            },
+            {
+              "serviceId": "official.onboarding.gate-handover.v1",
+              "description": "The welcome gate records on record in this plugin, for Admin Assistant to take over.",
+              "methods": [
+                {
+                  "name": "export",
+                  "access": "read",
+                  "description": "The scope’s welcome gate requests, members, notices and description lines."
+                }
+              ]
+            },
+            {
+              "serviceId": "official.onboarding.late-welcome.v1",
+              "description": "Whether someone is invited to the welcome group for their late welcome.",
+              "methods": [
+                {
+                  "name": "invited",
+                  "access": "read",
+                  "description": "True while this person’s invitation to the late welcome is open."
+                }
+              ]
+            }
+          ],
+          "operatorConsole": {
+            "settings": {
+              "sections": [
+                {
+                  "id": "overview",
+                  "title": "Overview",
+                  "controlIds": [
+                    "plugin.official.onboarding.enabled",
+                    "plugin.official.onboarding.overview"
+                  ]
+                },
+                {
+                  "id": "welcome",
+                  "title": "Welcome",
+                  "page": "Welcome",
+                  "controlIds": [
+                    "plugin.official.onboarding.welcome.text",
+                    "plugin.official.onboarding.members"
+                  ]
+                },
+                {
+                  "id": "returning-members",
+                  "title": "Returning members",
+                  "page": "Welcome",
+                  "controlIds": [
+                    "plugin.official.onboarding.welcomeBack.enabled",
+                    "plugin.official.onboarding.welcomeBack.text",
+                    "plugin.official.onboarding.welcomeBack.minAbsenceDays"
+                  ]
+                },
+                {
+                  "id": "late-welcome",
+                  "title": "Late welcome",
+                  "page": "Welcome",
+                  "controlIds": [
+                    "plugin.official.onboarding.catchUp.inviteDays",
+                    "plugin.official.onboarding.catchUp.intro",
+                    "plugin.official.onboarding.lateWelcome"
+                  ]
+                },
+                {
+                  "id": "welcome-group",
+                  "title": "Welcome group",
+                  "controlIds": [
+                    "plugin.official.onboarding.gate.enabled",
+                    "plugin.official.onboarding.gate.placement",
+                    "plugin.official.onboarding.gate.welcomeName",
+                    "plugin.official.onboarding.gate.welcomeDescription",
+                    "plugin.official.onboarding.gate.welcomeIcon",
+                    "plugin.official.onboarding.gate.welcomeChat",
+                    "plugin.official.onboarding.gate.welcomeHistory",
+                    "plugin.official.onboarding.welcomeGate"
+                  ]
+                },
+                {
+                  "id": "guide-and-invitation",
+                  "title": "Getting-started guide",
+                  "page": "Guide and invitation",
+                  "controlIds": [
+                    "plugin.official.onboarding.guide.enabled",
+                    "plugin.official.onboarding.guide.maxEntries",
+                    "plugin.official.onboarding.guide.includeFamilies",
+                    "plugin.official.onboarding.guide.excludeFamilies"
+                  ]
+                },
+                {
+                  "id": "account-invitation",
+                  "title": "Account invitation",
+                  "page": "Guide and invitation",
+                  "controlIds": [
+                    "plugin.official.onboarding.invitation.text",
+                    "plugin.official.onboarding.invitation.skipLinked"
+                  ]
+                }
+              ]
+            },
+            "configPaths": [
+              "enabled",
+              "exemptGroupChatIds",
+              "welcome.text",
+              "guide.enabled",
+              "guide.maxEntries",
+              "guide.includeFamilies",
+              "guide.excludeFamilies",
+              "invitation.enabled",
+              "invitation.text",
+              "invitation.skipLinked",
+              "announcements.groupWid",
+              "catchUp.intro",
+              "catchUp.inviteDays",
+              "gate.enabled",
+              "gate.placement",
+              "gate.completion",
+              "gate.pendingDays",
+              "gate.welcomeChat",
+              "gate.welcomeName",
+              "gate.welcomeDescription",
+              "gate.welcomeIcon",
+              "gate.groupLine",
+              "gate.welcomeHistory",
+              "gate.wrongDoor.privateWithinMinutes",
+              "gate.wrongDoor.announceEveryMinutes",
+              "updatesGroup.icon",
+              "welcomeBack.enabled",
+              "welcomeBack.text",
+              "welcomeBack.minAbsenceDays"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.enabled",
+                "path": "enabled",
+                "label": "Enable onboarding",
+                "description": "Welcome newcomers in this scope. Joining a group Community Governor opens to outsiders doesn’t count as arriving here. News about the bot is Bot News’s.",
+                "section": "Overview",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Welcome newcomers in this scope. Joining a group Community Governor opens to outsiders doesn’t count as arriving here. News about the bot is Bot News’s."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcome.text",
+                "path": "welcome.text",
+                "label": "Welcome",
+                "description": "The opening of a newcomer’s welcome: sent privately, or posted in the welcome group where it is at work. Leave empty to use the default welcome.",
+                "section": "Welcome",
+                "order": 20,
+                "schema": {
+                  "type": "string",
+                  "max": 2000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Welcome",
+                  "multiline": true,
+                  "helpText": "The opening of a newcomer’s welcome: sent privately, or posted in the welcome group where it is at work. Leave empty to use the default welcome.",
+                  "templateDialect": "token-substitution-v1",
+                  "textSurface": "message",
+                  "templateVariables": [
+                    {
+                      "token": "name",
+                      "label": "Member name",
+                      "sampleValue": "Ana"
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.enabled",
+                "path": "guide.enabled",
+                "label": "Getting-started guide",
+                "description": "Send newcomers a short guide to the commands they can use here.",
+                "section": "Getting-started guide",
+                "order": 30,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Send newcomers a short guide to the commands they can use here."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.maxEntries",
+                "path": "guide.maxEntries",
+                "label": "Maximum guide entries",
+                "description": "Maximum number of commands to include in the guide.",
+                "section": "Getting-started guide",
+                "order": 40,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 50
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Maximum number of commands to include in the guide."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.includeFamilies",
+                "path": "guide.includeFamilies",
+                "label": "Include command families",
+                "description": "Leave empty to include all available families.",
+                "section": "Getting-started guide",
+                "order": 50,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "Leave empty to include all available families.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.excludeFamilies",
+                "path": "guide.excludeFamilies",
+                "label": "Exclude command families",
+                "description": "Omit these families from the guide.",
+                "section": "Getting-started guide",
+                "order": 60,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "Omit these families from the guide.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.invitation.text",
+                "path": "invitation.text",
+                "label": "Account invitation",
+                "description": "Tell newcomers how and where to create an account. Empty: no invitation.",
+                "section": "Account invitation",
+                "order": 70,
+                "schema": {
+                  "type": "string",
+                  "max": 2000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Account invitation",
+                  "multiline": true,
+                  "helpText": "Tell newcomers how and where to create an account. Empty: no invitation.",
+                  "templateDialect": "token-substitution-v1",
+                  "textSurface": "message",
+                  "templateVariables": [
+                    {
+                      "token": "name",
+                      "label": "Member name",
+                      "sampleValue": "Ana"
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.invitation.skipLinked",
+                "path": "invitation.skipLinked",
+                "label": "Skip linked accounts",
+                "description": "Skip the invitation when the person already has a linked account.",
+                "section": "Account invitation",
+                "order": 80,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Skip the invitation when the person already has a linked account."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcomeBack.enabled",
+                "path": "welcomeBack.enabled",
+                "label": "Welcome returning members",
+                "description": "Welcome people back after they have left every group here and returned.",
+                "section": "Returning members",
+                "order": 90,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Welcome people back after they have left every group here and returned."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcomeBack.text",
+                "path": "welcomeBack.text",
+                "label": "Welcome back text",
+                "description": "Leave empty to use the default welcome back.",
+                "section": "Returning members",
+                "order": 100,
+                "schema": {
+                  "type": "string",
+                  "max": 1000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Welcome back text",
+                  "multiline": true,
+                  "helpText": "Leave empty to use the default welcome back.",
+                  "templateDialect": "token-substitution-v1",
+                  "textSurface": "message",
+                  "templateVariables": [
+                    {
+                      "token": "name",
+                      "label": "Member name",
+                      "sampleValue": "Ana"
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcomeBack.minAbsenceDays",
+                "path": "welcomeBack.minAbsenceDays",
+                "label": "Minimum absence",
+                "description": "Days away before a returning member receives this message.",
+                "section": "Returning members",
+                "order": 110,
+                "schema": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 3650,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Days away before a returning member receives this message."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.enabled",
+                "path": "gate.enabled",
+                "label": "Welcome group",
+                "description": "Keep a welcome group in this community and welcome newcomers there: once they join it, the bot posts their welcome in it with a mention. Works only in a community governed by Community Governor; elsewhere newcomers are welcomed as without it. Whether the welcome group is the only way into the community is Community Governor’s welcome gate setting, carried out by Admin Assistant: it lets newcomers in and has them leave the welcome group after their welcome. Onboarding posts the welcomes. Nothing is sent privately to someone who isn’t a contact. Create the welcome group in the panel below first.",
+                "section": "Welcome group",
+                "order": 120,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Keep a welcome group in this community and welcome newcomers there: once they join it, the bot posts their welcome in it with a mention. Works only in a community governed by Community Governor; elsewhere newcomers are welcomed as without it. Whether the welcome group is the only way into the community is Community Governor’s welcome gate setting, carried out by Admin Assistant: it lets newcomers in and has them leave the welcome group after their welcome. Onboarding posts the welcomes. Nothing is sent privately to someone who isn’t a contact. Create the welcome group in the panel below first."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.placement",
+                "path": "gate.placement",
+                "label": "Welcome group placement",
+                "description": "Where the welcome group is created. Inside the community, newcomers become community members when they join it.",
+                "section": "Welcome group",
+                "order": 130,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "inside",
+                      "label": "Inside the community"
+                    },
+                    {
+                      "value": "outside",
+                      "label": "A standalone group"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "Where the welcome group is created. Inside the community, newcomers become community members when they join it."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeName",
+                "path": "gate.welcomeName",
+                "label": "Welcome group name",
+                "description": "The welcome group’s name. {scope} is the community’s name. WhatsApp keeps 100 characters; a longer name is cut and ends with “…”. Empty: “Welcome”, or “Welcome to” and the community’s name for a standalone group, in the community’s language. Used when the group is created; a change is applied to the group at once.",
+                "section": "Welcome group",
+                "order": 140,
+                "schema": {
+                  "type": "string",
+                  "max": 300
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Welcome group name",
+                  "multiline": false,
+                  "helpText": "The welcome group’s name. {scope} is the community’s name. WhatsApp keeps 100 characters; a longer name is cut and ends with “…”. Empty: “Welcome”, or “Welcome to” and the community’s name for a standalone group, in the community’s language. Used when the group is created; a change is applied to the group at once.",
+                  "templateDialect": "conditional-values-v2",
+                  "templateActivation": "when-used",
+                  "templateVariables": [
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "group-name"
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeDescription",
+                "path": "gate.welcomeDescription",
+                "label": "Welcome group description",
+                "description": "The welcome group’s description. {scope} is the community’s name. WhatsApp keeps 2048 characters; a longer description is cut and ends with “…”. Empty: the default text, which says newcomers start there. Used when the group is created; a change is applied to the group at once.",
+                "section": "Welcome group",
+                "order": 150,
+                "schema": {
+                  "type": "string",
+                  "max": 4096
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Welcome group description",
+                  "multiline": true,
+                  "helpText": "The welcome group’s description. {scope} is the community’s name. WhatsApp keeps 2048 characters; a longer description is cut and ends with “…”. Empty: the default text, which says newcomers start there. Used when the group is created; a change is applied to the group at once.",
+                  "templateDialect": "conditional-values-v2",
+                  "templateActivation": "when-used",
+                  "templateVariables": [
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "textSurface": "group-description"
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeIcon",
+                "path": "gate.welcomeIcon",
+                "label": "Welcome group picture",
+                "description": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
+                "section": "Welcome group",
+                "order": 160,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "builder",
+                  "builderId": "generic.picture.v1",
+                  "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
+                  "builderEndpoints": {
+                    "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
+                    "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
+                    "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                  }
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeChat",
+                "path": "gate.welcomeChat",
+                "label": "Who can write in the welcome group",
+                "description": "Only admins: the bot posts each newcomer’s welcome there and nobody else writes. Everyone: newcomers can also say hello and ask questions there. A change is applied to the welcome group at once.",
+                "section": "Welcome group",
+                "order": 170,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "admins",
+                      "label": "Only admins"
+                    },
+                    {
+                      "value": "everyone",
+                      "label": "Everyone"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "Only admins: the bot posts each newcomer’s welcome there and nobody else writes. Everyone: newcomers can also say hello and ask questions there. A change is applied to the welcome group at once."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeHistory",
+                "path": "gate.welcomeHistory",
+                "label": "Welcome group history for newcomers",
+                "description": "Whether Archive Courier sends newcomers the welcome group’s history when they join it. Off by default: they only pass through it. Needs Community Governor 0.5.0 and Archive Courier 0.16.0.",
+                "section": "Welcome group",
+                "order": 180,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Whether Archive Courier sends newcomers the welcome group’s history when they join it. Off by default: they only pass through it. Needs Community Governor 0.5.0 and Archive Courier 0.16.0."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.catchUp.inviteDays",
+                "path": "catchUp.inviteDays",
+                "label": "Count invited people as welcomed after",
+                "description": "Someone the late welcome invited to the welcome group who hasn’t come by then counts as welcomed. They can still join with the link and get the welcome there. 0: never.",
+                "section": "Late welcome",
+                "order": 190,
+                "schema": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 365,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Someone the late welcome invited to the welcome group who hasn’t come by then counts as welcomed. They can still join with the link and get the welcome there. 0: never."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.catchUp.intro",
+                "path": "catchUp.intro",
+                "label": "Late welcome opening",
+                "description": "Opening of the late welcome posted once in the community’s announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+                "section": "Late welcome",
+                "order": 200,
+                "schema": {
+                  "type": "string",
+                  "max": 2000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Late welcome opening",
+                  "multiline": true,
+                  "helpText": "Opening of the late welcome posted once in the community’s announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+                  "templateDialect": "token-substitution-v1",
+                  "textSurface": "message",
+                  "templateVariables": [
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              }
+            ],
+            "panels": [
+              {
+                "id": "overview",
+                "label": "Overview",
+                "section": "Overview",
+                "order": 11,
+                "description": "Who had the welcome, and where the late welcome and the welcome group stand.",
+                "helpText": "The welcome and the late welcome are managed on the Welcome tab, the welcome group on the Welcome group tab. News about the bot is Bot News’s.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "overviewView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "members",
+                "label": "Members",
+                "section": "Welcome",
+                "order": 31,
+                "description": "Who had the welcome here, and when.",
+                "helpText": "Resend the welcome to one member: they get it privately again.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "membersView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "welcomeGate",
+                "label": "Welcome group",
+                "section": "Welcome group",
+                "order": 181,
+                "description": "The welcome group newcomers start in and are welcomed in. Who gets in is Community Governor’s welcome gate.",
+                "helpText": "Create the welcome group or use one of the community’s groups, or apply its settings again. Its name, description and picture are the settings above.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "gateView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "lateWelcome",
+                "label": "Late welcome",
+                "section": "Late welcome",
+                "order": 201,
+                "description": "The one-time welcome for everyone who was here before onboarding started, posted once in the announcement group.",
+                "helpText": "Review the exact post, then post it once. Nobody gets it privately.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "lateWelcomeView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+                },
+                "relatedCommandIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "exemptGroupChatIds",
+                "reason": "Since 0.22.1 these are Community Governor’s “Groups open to outsiders”; Community Governor 0.7.0+ took this list over once; kept so saved settings stay valid."
+              },
+              {
+                "path": "invitation.enabled",
+                "reason": "Since 0.22.1 the invitation’s text is its only switch (empty: no invitation); kept so saved settings stay valid."
+              },
+              {
+                "path": "announcements.groupWid",
+                "reason": "Since 0.22.1 posts go to the community’s announcement group, which Community Governor controls; kept so saved settings stay valid."
+              },
+              {
+                "path": "gate.completion",
+                "reason": "Only the passive welcome ever existed. Since 0.22.0 who gets in is Community Governor’s welcome gate (0.7.0); kept so saved settings stay valid."
+              },
+              {
+                "path": "gate.pendingDays",
+                "reason": "Since 0.22.0 the welcome gate is Community Governor’s (0.7.0), which reads this setting once from here and keeps it in its own configuration; kept so saved settings stay valid."
+              },
+              {
+                "path": "gate.groupLine",
+                "reason": "Since 0.22.0 the welcome gate is Community Governor’s (0.7.0), which reads this setting once from here and keeps it in its own configuration; kept so saved settings stay valid."
+              },
+              {
+                "path": "gate.wrongDoor.privateWithinMinutes",
+                "reason": "Since 0.22.0 the welcome gate is Community Governor’s (0.7.0), which reads this setting once from here and keeps it in its own configuration; kept so saved settings stay valid."
+              },
+              {
+                "path": "gate.wrongDoor.announceEveryMinutes",
+                "reason": "Since 0.22.0 the welcome gate is Community Governor’s (0.7.0), which reads this setting once from here and keeps it in its own configuration; kept so saved settings stay valid."
+              },
+              {
+                "path": "updatesGroup.icon",
+                "reason": "The updates group is Bot News’s since 0.8.0, with its own picture setting; kept so saved settings stay valid, and handed over to Bot News."
+              }
+            ]
+          },
+          "assistant": {
+            "summary": "Welcomes people once, on their first arrival in a scope (a community or standalone groups): a private welcome with the rules, a guide built from /help, and an optional account invitation; in a governed community with the welcome group on, the welcome is posted in the welcome group instead. The one-time late welcome is posted once in the community’s announcement group. News about the bot is Bot News’s.",
+            "useCases": [
+              "Welcome newcomers privately, once per scope, never again when they join another group of it.",
+              "In a community governed by Community Governor, with the welcome group on: post each newcomer’s welcome in the welcome group. Who gets in is Community Governor’s welcome gate, carried out by Admin Assistant.",
+              "Include the group rules published by Admin Assistant in welcomes.",
+              "Preview the welcome or send it again to someone.",
+              "Once, post a late welcome in the announcement group for everyone who was here before onboarding started."
+            ],
+            "prerequisites": [
+              "enabled=true in the target scope.",
+              "Groups in ASSIST or MANAGE mode, so the bot may send messages.",
+              "WABP core API 0.3.41 or later: the console panel uses the host’s generic console-view renderer."
+            ],
+            "limitations": [
+              "Current members are recorded when it starts and are never welcomed.",
+              "People added back by the bot (for example after a suspension) get nothing.",
+              "The welcome group works only in a community governed by Community Governor (official.community-governor). It decides nobody’s way in: since 0.22.0 the welcome gate is Community Governor’s (0.7.0).",
+              "Group history is sent separately, per group, by Archive Courier.",
+              "News about the bot, the updates group and /updates are Bot News’s (official.bot-news)."
+            ],
+            "workflows": [
+              {
+                "intent": "onboarding_manage",
+                "description": "Preview, count or resend the welcome.",
+                "commands": [
+                  "/onboarding preview",
+                  "/onboarding status",
+                  "/onboarding resend"
+                ]
+              },
+              {
+                "intent": "onboarding_catch_up",
+                "description": "Post the late welcome once in the announcement group for people who were already here.",
+                "commands": [
+                  "/onboarding catch-up"
+                ]
+              }
+            ]
+          },
+          "help": {
+            "featureId": "onboarding",
+            "titleKey": "official.onboarding.help.feature.title",
+            "summaryKey": "official.onboarding.help.feature.summary",
+            "order": 15,
+            "aliases": [
+              "Welcome and rules",
+              "Boas-vindas e regras",
+              "Onboarding",
+              "welcome",
+              "boas-vindas",
+              "onboarding"
+            ],
+            "topics": [
+              {
+                "topicId": "manage-onboarding",
+                "titleKey": "official.onboarding.help.manage.title",
+                "summaryKey": "official.onboarding.help.manage.summary",
+                "order": 20,
+                "commands": [
+                  "/onboarding preview",
+                  "/onboarding status",
+                  "/onboarding resend",
+                  "/onboarding catch-up"
+                ],
+                "instructionKeys": [
+                  "official.onboarding.help.manage.instruction"
+                ],
+                "exampleKeys": [
+                  "official.onboarding.help.manage.example"
+                ],
+                "keywords": [
+                  "welcome",
+                  "newcomer",
+                  "onboarding"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.onboarding.manage"
+                }
+              }
+            ]
+          },
+          "memberSubscriptions": [],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.onboarding.manage",
+              "action": "plugin.onboarding.manage",
+              "title": "Manage onboarding",
+              "description": "Preview, inspect and deliver onboarding messages.",
+              "titleKey": "official.onboarding.help.feature.title",
+              "descriptionKey": "official.onboarding.help.feature.summary",
+              "defaultAccess": "explicit"
+            }
+          ],
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "welcomes",
+                "label": "Welcomes",
+                "targets": [
+                  "community",
+                  "group",
+                  "person"
+                ],
+                "panelIds": [
+                  "overview",
+                  "members",
+                  "welcomeGate",
+                  "lateWelcome"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "commands": [
+            "/onboarding preview",
+            "/onboarding status",
+            "/onboarding resend",
+            "/onboarding catch-up"
+          ],
+          "eventSubscriptions": [
+            "participant.change",
+            "plugin.job"
+          ],
+          "requiredPermissions": [
+            "plugin.onboarding.manage"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.lockMessages",
+            "group.unlockMessages",
+            "group.setPicture",
+            "group.promoteParticipant",
+            "group.setSubject",
+            "group.setDescription"
+          ],
+          "backgroundJobs": [
+            "catch-up.batch",
+            "updates.batch",
+            "scope.configuration.changed",
+            "scope.help.changed",
+            "gate.leave-welcome",
+            "gate.expire",
+            "gate.recheck",
+            "group.picture-again",
+            "welcome.identity-again",
+            "late-welcome.deadline",
+            "gate.wrong-door",
+            "governor.category"
+          ],
+          "dependencies": [],
           "memberSubscriptions": [],
           "version": "0.24.6",
           "coreApiRange": "^0.3.90",
@@ -1013989,6 +1017266,750 @@
         "Configured FCUL endpoint for Portuguese harmonic tide predictions."
       ],
       "versions": [
+        {
+          "commands": [
+            "/weather"
+          ],
+          "eventSubscriptions": [],
+          "requiredPermissions": [
+            "plugin.weather.use"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [],
+          "backgroundJobs": [],
+          "dependencies": [
+            {
+              "pluginId": "official.geocoder",
+              "versionRange": ">=0.3.0",
+              "optional": false
+            }
+          ],
+          "version": "0.11.0",
+          "coreApiRange": "^0.3.91",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabs/releases/download/weather-0.11.0/official.weather-0.11.0.tgz"
+          },
+          "checksumSha256": "5344c0e84fabf2a8e13edb8ad26b56b7e22d2168f3429903bdea7b372c8b7c3a",
+          "integrations": [
+            {
+              "pluginId": "official.event-manager",
+              "versionRange": ">=0.32.0",
+              "description": "Supplies forecast and tide messages for event locations."
+            },
+            {
+              "pluginId": "official.nl-assistant",
+              "versionRange": "*",
+              "description": "Makes current conditions and forecasts available through the assistant."
+            }
+          ],
+          "consoleOperations": [
+            {
+              "operationId": "official.weather.prepareChatForecast",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Prepare a WhatsApp forecast draft"
+            },
+            {
+              "operationId": "official.weather.chatProfile",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Read Weather availability in the selected Bot Profile"
+            }
+          ],
+          "externalActions": [
+            {
+              "actionId": "official.weather.prepareChatForecast",
+              "access": "read",
+              "scope": "scope",
+              "description": "Render a forecast through Weather presentation",
+              "timeoutMs": 20000
+            }
+          ],
+          "cancellation": {
+            "workflows": []
+          },
+          "services": [
+            {
+              "serviceId": "official.weather.v2",
+              "methods": [
+                {
+                  "name": "query",
+                  "access": "read"
+                },
+                {
+                  "name": "present",
+                  "access": "read"
+                },
+                {
+                  "name": "textValues",
+                  "access": "read"
+                },
+                {
+                  "name": "recentTextValues",
+                  "access": "read"
+                }
+              ],
+              "textVariableSets": [
+                {
+                  "id": "official.weather.forecast",
+                  "label": "Forecast for the place and day",
+                  "description": "Weather's forecast for the place and its first day still to come, once that day is within 16 days. Empty before then, after the day, or when Weather is off.",
+                  "context": "place-day",
+                  "method": "textValues",
+                  "variables": [
+                    {
+                      "token": "weatherSummary",
+                      "label": "Forecast",
+                      "description": "Weather's forecast lines for the day: condition, temperatures, rain and wind.",
+                      "sampleValue": "⛅ Partly cloudy\n🌡️ 14–22 °C\n☔ 10% chance of rain\n💨 18 km/h",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "weatherCondition",
+                      "label": "Condition",
+                      "sampleValue": "Partly cloudy",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "weatherEmoji",
+                      "label": "Condition emoji",
+                      "sampleValue": "⛅",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "temperatureMax",
+                      "label": "Highest temperature",
+                      "sampleValue": "22 °C",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "temperatureMin",
+                      "label": "Lowest temperature",
+                      "sampleValue": "14 °C",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "precipitationProbability",
+                      "label": "Chance of rain",
+                      "sampleValue": "10 %",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "precipitation",
+                      "label": "Rain",
+                      "sampleValue": "0.4 mm",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "windSpeed",
+                      "label": "Strongest wind",
+                      "sampleValue": "18 km/h",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "weatherDate",
+                      "label": "Forecast day",
+                      "sampleValue": "Sat, 14 Nov",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "weatherLocation",
+                      "label": "Forecast place",
+                      "sampleValue": "Sintra",
+                      "valueType": "text",
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "provider",
+              "cacheTtlSeconds",
+              "presentation.style",
+              "units.temperatureUnit",
+              "units.windSpeedUnit",
+              "units.precipitationUnit",
+              "metrics.temperature",
+              "metrics.apparentTemperature",
+              "metrics.relativeHumidity",
+              "metrics.wind",
+              "metrics.precipitation",
+              "metrics.weatherCode",
+              "metrics.tide",
+              "metrics.wave",
+              "metrics.oceanCurrent",
+              "metrics.seaSurfaceTemperature",
+              "providerSettings.openMeteo.forecastBaseUrl",
+              "providerSettings.openMeteo.marineBaseUrl",
+              "providerSettings.tides.institutoHidrograficoBaseUrl",
+              "providerSettings.tides.fculBaseUrl"
+            ],
+            "controls": [
+              {
+                "id": "plugin.official.weather.enabled",
+                "path": "enabled",
+                "label": "Enabled",
+                "description": "Enable /weather and the unified weather query service for this scope.",
+                "section": "Weather",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Enable /weather and the unified weather query service for this scope.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.cacheTtlSeconds",
+                "path": "cacheTtlSeconds",
+                "label": "Cache TTL",
+                "description": "Seconds to cache provider responses in the plugin ephemeral store. Use 0 to disable caching.",
+                "section": "Weather",
+                "order": 30,
+                "schema": {
+                  "type": "number",
+                  "unit": "seconds",
+                  "min": 0,
+                  "max": 3600
+                },
+                "ui": {
+                  "helpText": "Seconds to cache provider responses in the plugin ephemeral store. Use 0 to disable caching.",
+                  "widget": "number"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.presentation.style",
+                "path": "presentation.style",
+                "label": "Message style",
+                "description": "Emoji icons or plain text labels in weather messages from /weather, the assistant and Event Manager.",
+                "section": "Weather",
+                "order": 40,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "emoji",
+                      "label": "Emoji"
+                    },
+                    {
+                      "value": "plain",
+                      "label": "Plain text"
+                    }
+                  ]
+                },
+                "ui": {
+                  "helpText": "Emoji icons or plain text labels in weather messages from /weather, the assistant and Event Manager.",
+                  "widget": "segmented",
+                  "options": [
+                    {
+                      "value": "emoji",
+                      "label": "Emoji"
+                    },
+                    {
+                      "value": "plain",
+                      "label": "Plain text"
+                    }
+                  ]
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.units.temperatureUnit",
+                "path": "units.temperatureUnit",
+                "label": "Temperature unit",
+                "description": "Temperature unit for current and forecast weather.",
+                "section": "Weather units",
+                "order": 200,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "celsius",
+                      "label": "celsius"
+                    },
+                    {
+                      "value": "fahrenheit",
+                      "label": "fahrenheit"
+                    }
+                  ]
+                },
+                "ui": {
+                  "helpText": "Temperature unit for current and forecast weather.",
+                  "widget": "segmented",
+                  "options": [
+                    {
+                      "value": "celsius",
+                      "label": "celsius"
+                    },
+                    {
+                      "value": "fahrenheit",
+                      "label": "fahrenheit"
+                    }
+                  ]
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.units.windSpeedUnit",
+                "path": "units.windSpeedUnit",
+                "label": "Wind speed unit",
+                "description": "Wind and ocean-current speed unit for weather reports.",
+                "section": "Weather units",
+                "order": 210,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "kmh",
+                      "label": "km/h"
+                    },
+                    {
+                      "value": "mph",
+                      "label": "mph"
+                    },
+                    {
+                      "value": "ms",
+                      "label": "m/s"
+                    },
+                    {
+                      "value": "kn",
+                      "label": "knots"
+                    }
+                  ]
+                },
+                "ui": {
+                  "helpText": "Wind and ocean-current speed unit for weather reports.",
+                  "widget": "segmented",
+                  "options": [
+                    {
+                      "value": "kmh",
+                      "label": "km/h"
+                    },
+                    {
+                      "value": "mph",
+                      "label": "mph"
+                    },
+                    {
+                      "value": "ms",
+                      "label": "m/s"
+                    },
+                    {
+                      "value": "kn",
+                      "label": "knots"
+                    }
+                  ]
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.units.precipitationUnit",
+                "path": "units.precipitationUnit",
+                "label": "Precipitation unit",
+                "description": "Precipitation unit for current and forecast weather.",
+                "section": "Weather units",
+                "order": 220,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "mm",
+                      "label": "mm"
+                    },
+                    {
+                      "value": "inch",
+                      "label": "inch"
+                    }
+                  ]
+                },
+                "ui": {
+                  "helpText": "Precipitation unit for current and forecast weather.",
+                  "widget": "segmented",
+                  "options": [
+                    {
+                      "value": "mm",
+                      "label": "mm"
+                    },
+                    {
+                      "value": "inch",
+                      "label": "inch"
+                    }
+                  ]
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.temperature",
+                "path": "metrics.temperature",
+                "label": "Temperature",
+                "description": "Include air temperature in current weather and daily forecasts.",
+                "section": "Weather metrics",
+                "order": 300,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include air temperature in current weather and daily forecasts.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.apparentTemperature",
+                "path": "metrics.apparentTemperature",
+                "label": "Feels like",
+                "description": "Include apparent temperature in current weather.",
+                "section": "Weather metrics",
+                "order": 310,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include apparent temperature in current weather.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.relativeHumidity",
+                "path": "metrics.relativeHumidity",
+                "label": "Relative humidity",
+                "description": "Include relative humidity in current weather.",
+                "section": "Weather metrics",
+                "order": 320,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include relative humidity in current weather.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.wind",
+                "path": "metrics.wind",
+                "label": "Wind",
+                "description": "Include wind speed, direction, and gust metrics.",
+                "section": "Weather metrics",
+                "order": 330,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include wind speed, direction, and gust metrics.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.precipitation",
+                "path": "metrics.precipitation",
+                "label": "Precipitation",
+                "description": "Include current precipitation and daily precipitation forecast metrics.",
+                "section": "Weather metrics",
+                "order": 340,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include current precipitation and daily precipitation forecast metrics.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.weatherCode",
+                "path": "metrics.weatherCode",
+                "label": "Weather code",
+                "description": "Include provider weather condition codes.",
+                "section": "Weather metrics",
+                "order": 350,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include provider weather condition codes.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.tide",
+                "path": "metrics.tide",
+                "label": "Tide / sea level",
+                "description": "Include forecast high/low tide times for query service consumers that request marine data.",
+                "section": "Marine metrics",
+                "order": 360,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include forecast high/low tide times for query service consumers that request marine data.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.wave",
+                "path": "metrics.wave",
+                "label": "Wave",
+                "description": "Include wave height, direction, and period from the marine provider.",
+                "section": "Marine metrics",
+                "order": 370,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include wave height, direction, and period from the marine provider.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.oceanCurrent",
+                "path": "metrics.oceanCurrent",
+                "label": "Ocean current",
+                "description": "Include ocean current speed and direction from the marine provider.",
+                "section": "Marine metrics",
+                "order": 380,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include ocean current speed and direction from the marine provider.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.metrics.seaSurfaceTemperature",
+                "path": "metrics.seaSurfaceTemperature",
+                "label": "Sea temperature",
+                "description": "Include sea surface temperature from the marine provider.",
+                "section": "Marine metrics",
+                "order": 390,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Include sea surface temperature from the marine provider.",
+                  "widget": "toggle"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.providerSettings.openMeteo.forecastBaseUrl",
+                "path": "providerSettings.openMeteo.forecastBaseUrl",
+                "label": "Forecast endpoint",
+                "description": "Open-Meteo forecast API base URL.",
+                "section": "Weather provider",
+                "order": 500,
+                "schema": {
+                  "type": "string",
+                  "format": "url",
+                  "required": true
+                },
+                "ui": {
+                  "helpText": "Open-Meteo forecast API base URL.",
+                  "widget": "url"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.providerSettings.openMeteo.marineBaseUrl",
+                "path": "providerSettings.openMeteo.marineBaseUrl",
+                "label": "Marine endpoint",
+                "description": "Open-Meteo marine API base URL.",
+                "section": "Weather provider",
+                "order": 510,
+                "schema": {
+                  "type": "string",
+                  "format": "url",
+                  "required": true
+                },
+                "ui": {
+                  "helpText": "Open-Meteo marine API base URL.",
+                  "widget": "url"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.providerSettings.tides.institutoHidrograficoBaseUrl",
+                "path": "providerSettings.tides.institutoHidrograficoBaseUrl",
+                "label": "IH tide endpoint",
+                "description": "Instituto Hidrográfico OGC API base URL for recent station observations.",
+                "section": "Tide providers",
+                "order": 520,
+                "schema": {
+                  "type": "string",
+                  "format": "url",
+                  "required": true
+                },
+                "ui": {
+                  "helpText": "Instituto Hidrográfico OGC API base URL for recent station observations.",
+                  "widget": "url"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              },
+              {
+                "id": "plugin.official.weather.providerSettings.tides.fculBaseUrl",
+                "path": "providerSettings.tides.fculBaseUrl",
+                "label": "FCUL tide endpoint",
+                "description": "FCUL Portuguese harmonic tide table base URL.",
+                "section": "Tide providers",
+                "order": 530,
+                "schema": {
+                  "type": "string",
+                  "format": "url",
+                  "required": true
+                },
+                "ui": {
+                  "helpText": "FCUL Portuguese harmonic tide table base URL.",
+                  "widget": "url"
+                },
+                "relatedCommandIds": [
+                  "/weather"
+                ]
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "provider",
+                "reason": "Only one provider exists, so there is nothing to choose; kept so saved settings stay valid."
+              }
+            ]
+          },
+          "assistant": {
+            "summary": "Location-based current weather and forecasts through one command, one unified query service, and one typed assistant tool.",
+            "useCases": [
+              "Show current weather for a named location.",
+              "Show one forecast day or an inclusive forecast range up to 15 days ahead.",
+              "Expose the same normalized weather query used by /weather to other plugins and the natural-language assistant.",
+              "Give other plugins the same weather message text /weather sends, through the present service method."
+            ],
+            "prerequisites": [
+              "The plugin must be enabled for the target scope.",
+              "official.geocoder must be installed and enabled for named-location lookups."
+            ],
+            "workflows": [
+              {
+                "intent": "weather_query",
+                "description": "Show current weather or a selected forecast day range for a named location.",
+                "commands": [
+                  "/weather"
+                ]
+              }
+            ]
+          },
+          "help": {
+            "featureId": "weather",
+            "titleKey": "official.weather.help.feature.title",
+            "summaryKey": "official.weather.help.feature.summary",
+            "order": 30,
+            "aliases": [
+              "forecast",
+              "temperature",
+              "rain",
+              "marine"
+            ],
+            "topics": [
+              {
+                "topicId": "weather-forecast",
+                "titleKey": "official.weather.help.forecast.title",
+                "summaryKey": "official.weather.help.forecast.summary",
+                "order": 10,
+                "commands": [
+                  "/weather"
+                ],
+                "instructionKeys": [
+                  "official.weather.help.forecast.instruction"
+                ],
+                "exampleKeys": [
+                  "official.weather.help.forecast.example.current",
+                  "official.weather.help.forecast.example.range"
+                ],
+                "keywords": [
+                  "current",
+                  "forecast",
+                  "location",
+                  "day",
+                  "range",
+                  "marine"
+                ],
+                "availability": {
+                  "invocation": "group_only",
+                  "requiredAccessPlane": "group_member"
+                }
+              }
+            ]
+          },
+          "memberSubscriptions": [],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.weather.use",
+              "action": "plugin.weather.use",
+              "title": "Use Weather",
+              "description": "Ask for forecasts with /weather or through the assistant. Everyone who can use /weather has it, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+              "defaultAccess": "scope-member"
+            }
+          ]
+        },
         {
           "commands": [
             "/weather"

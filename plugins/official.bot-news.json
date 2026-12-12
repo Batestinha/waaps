@@ -24724,6 +24724,716 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-bot-news/releases/download/v0.11.3/official.bot-news-0.11.3.tgz"
       },
       "checksumSha256": "d4a32a8977403052e6ac8e2fa71cfc233641394d139619bb9bd478753e7e39cf"
+    },
+    {
+      "version": "0.12.0",
+      "coreApiRange": "^0.3.91",
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabs/releases/download/bot-news-0.12.0/official.bot-news-0.12.0.tgz"
+      },
+      "checksumSha256": "cc78e52a5bd34f52054d069c13050edc7b8d4336df88618e563c4d1882abdb2b",
+      "commands": [
+        "/updates"
+      ],
+      "eventSubscriptions": [
+        "participant.change",
+        "plugin.job",
+        "scope.transferred"
+      ],
+      "requiredPermissions": [
+        "plugin.bot-news.manage",
+        "plugin.bot-news.updates"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "group.lockMessages",
+        "group.setPicture",
+        "group.promoteParticipant",
+        "group.setSubject",
+        "group.setDescription"
+      ],
+      "backgroundJobs": [
+        "scope.configuration.changed",
+        "scope.help.changed",
+        "group.picture-again"
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": ">=1.5.4",
+          "description": "Supplies the published rules the next edition compares, keeps suspended and expelled members from standing for /help, creates the community’s updates group, and leaves it out of required join approval."
+        },
+        {
+          "pluginId": "official.community-governor",
+          "versionRange": ">=0.1.0",
+          "description": "Allows the updates group where its policy is kept, as this plugin’s category of group (0.5.0). From 0.6.0 it is also asked whether to post in the announcement group and repeat posts in the main chat."
+        },
+        {
+          "pluginId": "official.onboarding",
+          "versionRange": ">=0.8.0",
+          "description": "Names the community’s welcome group, which is never offered as the updates group."
+        },
+        {
+          "pluginId": "official.archive-courier",
+          "versionRange": ">=0.11.0",
+          "description": "Sends members who join the updates group its history where “Updates group history for members who join” is on (0.16.0, through Community Governor; before, Archive Courier’s own setting)."
+        }
+      ],
+      "dataVersion": "1",
+      "aiTasks": [
+        {
+          "id": "draft-edition",
+          "operation": "structured",
+          "tier": "balanced",
+          "requirement": "optional",
+          "descriptionKey": "official.bot-news.ai.draftEdition"
+        }
+      ],
+      "consoleOperations": [
+        {
+          "operationId": "official.bot-news.editionState",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Preview the next edition and where it will be posted"
+        },
+        {
+          "operationId": "official.bot-news.editEdition",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group"
+        },
+        {
+          "operationId": "official.bot-news.prepareChatDigest",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Prepare a weekly member digest without changing the saved edition"
+        },
+        {
+          "operationId": "official.bot-news.composeView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Compose and review the next edition"
+        },
+        {
+          "operationId": "official.bot-news.historyView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Browse published editions"
+        },
+        {
+          "operationId": "official.bot-news.sourcesView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Inspect the sources used to draft an edition"
+        },
+        {
+          "operationId": "official.bot-news.deliveryView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Manage the updates group and delivery destination"
+        },
+        {
+          "operationId": "official.bot-news.newsView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the bot news: the updates group and the next edition"
+        },
+        {
+          "operationId": "official.bot-news.consoleView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show everything Bot News has for this scope (the same as the panel)"
+        },
+        {
+          "operationId": "official.bot-news.updatesGroup",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Create or adopt, finish or announce the community updates group, where the bot news is posted"
+        },
+        {
+          "operationId": "official.bot-news.pictureIcons",
+          "access": "read",
+          "authorization": "operator",
+          "description": "List the Material icons a group picture can be"
+        },
+        {
+          "operationId": "official.bot-news.pictureUpload",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Keep a photo uploaded for a group picture"
+        },
+        {
+          "operationId": "official.bot-news.picturePhoto",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show an uploaded group picture"
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.bot-news.editionState",
+          "access": "read",
+          "description": "Preview the next edition and where it will be posted",
+          "scope": "scope",
+          "timeoutMs": 60000
+        },
+        {
+          "actionId": "official.bot-news.editEdition",
+          "access": "mutation",
+          "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group",
+          "scope": "scope",
+          "timeoutMs": 180000
+        },
+        {
+          "actionId": "official.bot-news.prepareChatDigest",
+          "access": "read",
+          "description": "Prepare a weekly member digest without changing the saved edition",
+          "scope": "scope",
+          "timeoutMs": 60000
+        },
+        {
+          "actionId": "official.bot-news.composeView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Compose and review the next edition"
+        },
+        {
+          "actionId": "official.bot-news.historyView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Browse published editions"
+        },
+        {
+          "actionId": "official.bot-news.sourcesView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Inspect the sources used to draft an edition"
+        },
+        {
+          "actionId": "official.bot-news.deliveryView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Manage the updates group and delivery destination"
+        },
+        {
+          "actionId": "official.bot-news.newsView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show the bot news: the updates group and the next edition"
+        },
+        {
+          "actionId": "official.bot-news.consoleView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show everything Bot News has for this scope (the same as the panel)"
+        },
+        {
+          "actionId": "official.bot-news.updatesGroup",
+          "access": "mutation",
+          "scope": "scope",
+          "timeoutMs": 300000,
+          "description": "Create or adopt, finish or announce the community updates group, where the bot news is posted"
+        }
+      ],
+      "cancellation": {
+        "workflows": []
+      },
+      "databases": [
+        {
+          "name": "news",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/news"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.bot-news.updates-group.v1",
+          "description": "The community's updates group, where Bot News posts the news about the bot.",
+          "methods": [
+            {
+              "name": "get",
+              "access": "read",
+              "availability": "installed",
+              "description": "The scope's ready updates group (chat id, name, last invite link read), or null; handedOver says whether Bot News holds the scope's bot news yet."
+            }
+          ]
+        },
+        {
+          "serviceId": "official.bot-news.open-groups.v1",
+          "description": "The groups members join with their link: the updates group.",
+          "methods": [
+            {
+              "name": "get",
+              "access": "read",
+              "description": "Chat ids of the groups that stay open to their link."
+            }
+          ]
+        }
+      ],
+      "operatorConsole": {
+        "tools": [
+          {
+            "id": "news",
+            "label": "News editions",
+            "targets": [
+              "community",
+              "group",
+              "profile"
+            ],
+            "panelIds": [
+              "compose",
+              "sources",
+              "history",
+              "delivery"
+            ]
+          }
+        ],
+        "configPaths": [
+          "enabled",
+          "announcements.groupWid",
+          "updatesGroup.name",
+          "updatesGroup.description",
+          "updatesGroup.icon",
+          "updatesGroup.history",
+          "watch.includeFamilies",
+          "watch.excludeFamilies"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.enabled",
+            "path": "enabled",
+            "label": "Enable bot news",
+            "description": "Post news about the bot (new features, commands, rule changes) in this scope, and, in a community governed by Community Governor, give members the updates group with /updates.",
+            "section": "General",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Post news about the bot (new features, commands, rule changes) in this scope, and, in a community governed by Community Governor, give members the updates group with /updates."
+            }
+          },
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.updatesGroup.name",
+            "path": "updatesGroup.name",
+            "label": "Updates group name",
+            "description": "The updates group’s name. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: the standard name, “<bot> updates” in the community’s language. Used when the group is created; a change is applied to the group at once.",
+            "section": "Updates group",
+            "order": 20,
+            "schema": {
+              "type": "string",
+              "max": 400
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "The updates group’s name. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: the standard name, “<bot> updates” in the community’s language. Used when the group is created; a change is applied to the group at once.",
+              "templateDialect": "conditional-values-v2",
+              "templateActivation": "when-used",
+              "templateVariables": [
+                {
+                  "token": "bot",
+                  "label": "Bot name",
+                  "description": "The bot’s name. Empty when the bot has no usable name.",
+                  "sampleValue": "Ana",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "scope",
+                  "label": "Community name",
+                  "description": "The community’s name.",
+                  "sampleValue": "Topo & Maré",
+                  "valueType": "text"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "bot",
+                  "label": "Bot name",
+                  "description": "The bot’s name. Empty when the bot has no usable name.",
+                  "sampleValue": "Ana",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "scope",
+                  "label": "Community name",
+                  "description": "The community’s name.",
+                  "sampleValue": "Topo & Maré",
+                  "valueType": "text"
+                }
+              ],
+              "templateEmptyResult": "suppress",
+              "textSurface": "group-name"
+            }
+          },
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.updatesGroup.description",
+            "path": "updatesGroup.description",
+            "label": "Updates group description",
+            "description": "The updates group’s description. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: the standard description, which says what the group is for. Used when the group is created; a change is applied to the group at once.",
+            "section": "Updates group",
+            "order": 30,
+            "schema": {
+              "type": "string",
+              "max": 4096
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "The updates group’s description. {bot} is the bot’s name and {scope} the community’s. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: the standard description, which says what the group is for. Used when the group is created; a change is applied to the group at once.",
+              "multiline": true,
+              "templateDialect": "conditional-values-v2",
+              "templateActivation": "when-used",
+              "templateVariables": [
+                {
+                  "token": "bot",
+                  "label": "Bot name",
+                  "description": "The bot’s name. Empty when the bot has no usable name.",
+                  "sampleValue": "Ana",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "scope",
+                  "label": "Community name",
+                  "description": "The community’s name.",
+                  "sampleValue": "Topo & Maré",
+                  "valueType": "text"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "bot",
+                  "label": "Bot name",
+                  "description": "The bot’s name. Empty when the bot has no usable name.",
+                  "sampleValue": "Ana",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "scope",
+                  "label": "Community name",
+                  "description": "The community’s name.",
+                  "sampleValue": "Topo & Maré",
+                  "valueType": "text"
+                }
+              ],
+              "templateEmptyResult": "suppress",
+              "textSurface": "group-description"
+            }
+          },
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.updatesGroup.icon",
+            "path": "updatesGroup.icon",
+            "label": "Updates group picture",
+            "description": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
+            "section": "Updates group",
+            "order": 40,
+            "schema": {
+              "type": "string",
+              "max": 80
+            },
+            "ui": {
+              "widget": "builder",
+              "builderId": "generic.picture.v1",
+              "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
+              "builderEndpoints": {
+                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+              }
+            }
+          },
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.updatesGroup.history",
+            "path": "updatesGroup.history",
+            "label": "Updates group history for members who join",
+            "description": "Whether Archive Courier sends members who join the updates group its history, so they can read the earlier editions. On by default. Needs Community Governor 0.5.0 and Archive Courier 0.16.0.",
+            "section": "Updates group",
+            "order": 50,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Whether Archive Courier sends members who join the updates group its history, so they can read the earlier editions. On by default. Needs Community Governor 0.5.0 and Archive Courier 0.16.0."
+            }
+          },
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.watch.includeFamilies",
+            "path": "watch.includeFamilies",
+            "label": "Watch these command families",
+            "description": "The next edition lists what changed in /help for these command families (as a newcomer sees /help). Leave empty to watch all of them.",
+            "section": "Sources",
+            "order": 60,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Command family",
+              "helpText": "The next edition lists what changed in /help for these command families (as a newcomer sees /help). Leave empty to watch all of them.",
+              "dynamicOptions": {
+                "source": "command-families",
+                "filter": {
+                  "newcomerGuideEligible": true
+                }
+              }
+            }
+          },
+          {
+            "pluginId": "official.bot-news",
+            "id": "plugin.official.bot-news.watch.excludeFamilies",
+            "path": "watch.excludeFamilies",
+            "label": "Leave out these command families",
+            "description": "Changes in these command families are not listed for the next edition.",
+            "section": "Sources",
+            "order": 70,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Command family",
+              "helpText": "Changes in these command families are not listed for the next edition.",
+              "dynamicOptions": {
+                "source": "command-families",
+                "filter": {
+                  "newcomerGuideEligible": true
+                }
+              }
+            }
+          }
+        ],
+        "panels": [
+          {
+            "id": "compose",
+            "label": "Compose",
+            "section": "Compose",
+            "order": 1,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "composeView",
+            "description": "Draft, review and publish an edition.",
+            "helpText": "Draft, review and publish an edition.",
+            "relatedCommandIds": [],
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+            }
+          },
+          {
+            "id": "history",
+            "label": "Edition history",
+            "section": "Edition history",
+            "order": 2,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "historyView",
+            "description": "Search published editions.",
+            "helpText": "Search published editions.",
+            "relatedCommandIds": [],
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+            }
+          },
+          {
+            "id": "sources",
+            "label": "Sources",
+            "section": "Sources",
+            "order": 80,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "sourcesView",
+            "description": "Review releases, rule changes and command changes.",
+            "helpText": "Review releases, rule changes and command changes.",
+            "relatedCommandIds": [],
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+            }
+          },
+          {
+            "id": "delivery",
+            "label": "Delivery",
+            "section": "Updates group",
+            "order": 55,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "deliveryView",
+            "description": "Manage the group that receives editions.",
+            "helpText": "Manage the group that receives editions.",
+            "relatedCommandIds": [],
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+            }
+          }
+        ],
+        "settings": {
+          "sections": [
+            {
+              "id": "general",
+              "title": "General",
+              "controlIds": [
+                "plugin.official.bot-news.enabled"
+              ]
+            },
+            {
+              "id": "delivery",
+              "title": "Updates group",
+              "page": "General",
+              "controlIds": [
+                "plugin.official.bot-news.updatesGroup.name",
+                "plugin.official.bot-news.updatesGroup.description",
+                "plugin.official.bot-news.updatesGroup.icon",
+                "plugin.official.bot-news.updatesGroup.history",
+                "plugin.official.bot-news.delivery"
+              ]
+            },
+            {
+              "id": "compose",
+              "title": "Compose",
+              "page": "Editions",
+              "controlIds": [
+                "plugin.official.bot-news.compose"
+              ]
+            },
+            {
+              "id": "edition-history",
+              "title": "Edition history",
+              "page": "Editions",
+              "controlIds": [
+                "plugin.official.bot-news.history"
+              ]
+            },
+            {
+              "id": "sources",
+              "title": "Sources",
+              "controlIds": [
+                "plugin.official.bot-news.watch.includeFamilies",
+                "plugin.official.bot-news.watch.excludeFamilies",
+                "plugin.official.bot-news.sources"
+              ]
+            }
+          ]
+        },
+        "internalConfigPaths": [
+          {
+            "path": "announcements.groupWid",
+            "reason": "Since 0.6.1 editions go to the community’s own announcement group, where Community Governor decides who posts; kept so saved settings stay valid."
+          }
+        ]
+      },
+      "assistant": {
+        "summary": "Posts news about the bot (new features, commands, rule changes) once in a community’s updates group, which members join with /updates, or else in the announcement group. Nobody gets it privately.",
+        "useCases": [
+          "Post each edition of the bot news once in the community’s updates group (admin-only; joining it is subscribing, leaving it is unsubscribing), or in the announcement group.",
+          "Give members the link to the updates group with /updates.",
+          "Suggest what changed in the rules and in /help since the last edition.",
+          "Create the community’s updates group, or adopt one of its groups, from the console."
+        ],
+        "prerequisites": [
+          "enabled=true in the community scope.",
+          "Groups in ASSIST or MANAGE mode, so the bot may post.",
+          "WABP core API 0.3.45 or later."
+        ],
+        "limitations": [
+          "Editions are written and published from the console, in the community scope; a subgroup scope shares its community’s.",
+          "The updates group and its link in /updates work only in a community governed by Community Governor (official.community-governor); elsewhere editions are posted in the announcement group.",
+          "In a governed community, Community Governor 0.6.0 decides whether Bot News posts in the announcement group and whether each post there is repeated in the main chat.",
+          "The updates group is created through Admin Assistant, or adopted; nobody is added to it.",
+          "Nothing is sent privately."
+        ],
+        "workflows": [
+          {
+            "intent": "bot_news_link",
+            "description": "Get the link to the group where news about the bot (new features, commands, rule changes) is posted.",
+            "commands": [
+              "/updates"
+            ]
+          }
+        ]
+      },
+      "help": {
+        "featureId": "bot-news",
+        "titleKey": "official.bot-news.help.feature.title",
+        "summaryKey": "official.bot-news.help.feature.summary",
+        "order": 16,
+        "aliases": [
+          "Bot news",
+          "Novidades do bot",
+          "news",
+          "updates",
+          "novidades",
+          "atualizações"
+        ],
+        "topics": [
+          {
+            "topicId": "scope-updates",
+            "titleKey": "official.bot-news.help.updates.title",
+            "summaryKey": "official.bot-news.help.cmd.updates",
+            "order": 15,
+            "commands": [
+              "/updates"
+            ],
+            "instructionKeys": [
+              "official.bot-news.help.updates.instruction"
+            ],
+            "exampleKeys": [
+              "official.bot-news.help.updates.example"
+            ],
+            "keywords": [
+              "updates",
+              "news",
+              "novidades",
+              "atualizações"
+            ],
+            "availability": {
+              "invocation": "either",
+              "requiresCurrentManagedGroupMembership": true,
+              "currentManagedGroupMembershipMode": "effective_scope"
+            }
+          }
+        ]
+      },
+      "memberSubscriptions": [],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.bot-news.manage",
+          "action": "plugin.bot-news.manage",
+          "title": "Manage bot news",
+          "description": "Create or adopt the updates group and publish the news about the bot.",
+          "titleKey": "official.bot-news.help.feature.title",
+          "descriptionKey": "official.bot-news.help.feature.summary",
+          "defaultAccess": "explicit"
+        },
+        {
+          "id": "official.bot-news.updates",
+          "action": "plugin.bot-news.updates",
+          "title": "Get the updates group link",
+          "description": "Ask for the link to the group where news about the bot is posted, with /updates. Everyone who can use /updates has it, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+          "defaultAccess": "scope-member"
+        }
+      ]
     }
   ]
 }

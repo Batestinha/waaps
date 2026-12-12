@@ -11233,6 +11233,692 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-archive-courier/releases/download/v0.18.4/official.archive-courier-0.18.4.tgz"
       },
       "checksumSha256": "fcc343edea9dc1d19fdd2bbaf22b4e16e97dd57a991f3685cd91e3f5535869fe"
+    },
+    {
+      "version": "0.18.5",
+      "coreApiRange": "^0.3.91",
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabs/releases/download/archive-courier-0.18.5/official.archive-courier-0.18.5.tgz"
+      },
+      "checksumSha256": "806bb39e602ac390d07f0fd4fa163535c440e772c0800220b3494342fa2092ce",
+      "commands": [],
+      "eventSubscriptions": [
+        "participant.change",
+        "delivery.authorize",
+        "plugin.job"
+      ],
+      "requiredPermissions": [
+        "plugin.configure",
+        "plugin.archive-courier.get",
+        "plugin.archive-courier.send"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "group.sendHistoryBundle"
+      ],
+      "backgroundJobs": [
+        "archive.resume"
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.chat-archive",
+          "versionRange": "^1.0.0",
+          "description": "Adds a verified link to read the delivered chat online when browser links are enabled."
+        },
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": ">=1.2.0",
+          "description": "Verifies that an online archive link belongs to the connected workspace."
+        },
+        {
+          "pluginId": "official.community-governor",
+          "versionRange": ">=0.1.0",
+          "description": "Says which groups of the community a bot created, so whose archive can be complete. From 0.5.0 it also says whether the plugin that made a group (welcome, updates, event groups) wants people added there to get its history."
+        }
+      ],
+      "configuration": {
+        "scopeEnabledOperationId": "official.archive-courier.scopeEnabled",
+        "permissionDeclarations": []
+      },
+      "consoleOperations": [
+        {
+          "operationId": "official.archive-courier.sendGroupHistoryPreparationState",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Inspect archive delivery readiness"
+        },
+        {
+          "operationId": "official.archive-courier.sendGroupHistoryExportPreflight",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Check archive document sizes and coverage"
+        },
+        {
+          "operationId": "official.archive-courier.ensureSendGroupHistoryPolicy",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Enable archive capture for this scope"
+        },
+        {
+          "operationId": "official.archive-courier.sendArchive",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Deliver the selected group archive to an eligible private recipient"
+        },
+        {
+          "operationId": "official.archive-courier.scopeEnabled",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Prepare archive capture when enabling the plugin"
+        },
+        {
+          "operationId": "official.archive-courier.historyPanelView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show archive delivery readiness and history tools"
+        },
+        {
+          "operationId": "official.archive-courier.historySizes",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Check one group's archive document sizes"
+        },
+        {
+          "operationId": "official.archive-courier.historySend",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Deliver one group archive to one private recipient"
+        },
+        {
+          "operationId": "official.archive-courier.saveHistoryFormats",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Choose the archive document formats"
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.archive-courier.manualSend",
+          "access": "mutation",
+          "scope": "account",
+          "timeoutMs": 120000
+        },
+        {
+          "actionId": "official.archive-courier.governance",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 15000
+        }
+      ],
+      "cancellation": {
+        "workflows": []
+      },
+      "services": [
+        {
+          "serviceId": "official.archive-courier.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            },
+            {
+              "name": "set",
+              "access": "mutation"
+            }
+          ]
+        },
+        {
+          "serviceId": "official.archive-courier.history.v1",
+          "description": "Whether Archive Courier sends a group’s history to the people added there.",
+          "methods": [
+            {
+              "name": "onAdd",
+              "access": "read",
+              "description": "sends: true when someone added to this group gets its history from Archive Courier."
+            }
+          ]
+        }
+      ],
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "sendOnJoin",
+          "sendOnAdd",
+          "sendOnApproval",
+          "sendNativeHistoryBundle",
+          "documents",
+          "ensureArchivePolicy",
+          "formats",
+          "exemptGroupChatIds",
+          "historyDays",
+          "onboardingGroups.welcomeGroupHistory",
+          "onboardingGroups.updatesGroupHistory",
+          "introText",
+          "dedupeTtlSeconds",
+          "automaticHistory"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.archive-courier",
+            "path": "enabled",
+            "id": "plugin.official.archive-courier.enabled",
+            "label": "Send history to new members",
+            "description": "Archive Courier’s on/off switch for this scope. When on, people who arrive in one of its groups are privately sent that group’s archived messages, as set below and under Delivery.",
+            "section": "Archive Courier",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Archive Courier’s on/off switch for this scope. When on, people who arrive in one of its groups are privately sent that group’s archived messages, as set below and under Delivery.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "sendOnJoin",
+            "id": "plugin.official.archive-courier.sendOnJoin",
+            "label": "People who join",
+            "description": "Send the history to people who join on their own, with an invite link or from the community.",
+            "section": "Who gets the history",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Send the history to people who join on their own, with an invite link or from the community.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "sendOnAdd",
+            "id": "plugin.official.archive-courier.sendOnAdd",
+            "label": "People an admin adds",
+            "description": "Send the history to people an admin or one of the bots adds. Admin Assistant’s /admin add-history also checks this, so the history isn’t shared twice.",
+            "section": "Who gets the history",
+            "order": 30,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Send the history to people an admin or one of the bots adds. Admin Assistant’s /admin add-history also checks this, so the history isn’t shared twice.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "sendOnApproval",
+            "id": "plugin.official.archive-courier.sendOnApproval",
+            "label": "People whose join request is approved",
+            "description": "Send the history to people let in after asking to join, by an admin or by one of the bots.",
+            "section": "Who gets the history",
+            "order": 40,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Send the history to people let in after asking to join, by an admin or by one of the bots.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "sendNativeHistoryBundle",
+            "id": "plugin.official.archive-courier.sendNativeHistoryBundle",
+            "label": "Share recent messages through WhatsApp",
+            "description": "Also ask WhatsApp to share up to 100 of the group’s recent messages with each new member, even with members who turned automatic archive files off. “When to send the archive files” decides whether the files go too.",
+            "section": "Delivery",
+            "order": 45,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Also ask WhatsApp to share up to 100 of the group’s recent messages with each new member, even with members who turned automatic archive files off. “When to send the archive files” decides whether the files go too.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "documents",
+            "id": "plugin.official.archive-courier.documents",
+            "label": "When to send the archive files",
+            "description": "With “Share recent messages through WhatsApp” on, choose “Only when…” to leave the files out when WhatsApp’s messages already hold the whole history: at most 100 messages, all from the last 14 days, and WhatsApp confirmed it shared them. Longer or older histories still get the files. With it off, the files are always sent.",
+            "section": "Delivery",
+            "order": 46,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "always",
+                  "label": "Always"
+                },
+                {
+                  "value": "whenLonger",
+                  "label": "Only when WhatsApp’s messages don’t hold the whole history"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "With “Share recent messages through WhatsApp” on, choose “Only when…” to leave the files out when WhatsApp’s messages already hold the whole history: at most 100 messages, all from the last 14 days, and WhatsApp confirmed it shared them. Longer or older histories still get the files. With it off, the files are always sent.",
+              "widget": "select",
+              "options": [
+                {
+                  "value": "always",
+                  "label": "Always"
+                },
+                {
+                  "value": "whenLonger",
+                  "label": "Only when WhatsApp’s messages don’t hold the whole history"
+                }
+              ]
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "ensureArchivePolicy",
+            "id": "plugin.official.archive-courier.ensureArchivePolicy",
+            "label": "Start archiving this scope’s groups",
+            "description": "When Archive Courier is turned on for this scope, the chat archive also starts recording this scope’s groups, if it doesn’t already. Only archived messages can be sent as history, and recording starts then: to add earlier messages, use Fetch history under Prepare history. Turning this off never stops archiving.",
+            "section": "Prepare history",
+            "order": 50,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "When Archive Courier is turned on for this scope, the chat archive also starts recording this scope’s groups, if it doesn’t already. Only archived messages can be sent as history, and recording starts then: to add earlier messages, use Fetch history under Prepare history. Turning this off never stops archiving.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "exemptGroupChatIds",
+            "id": "plugin.official.archive-courier.exemptGroupChatIds",
+            "label": "Groups without automatic history",
+            "description": "New members of these groups get no history from Archive Courier: no archive files and no recent messages through WhatsApp. Sending by hand under Prepare history still works. Where Community Governor runs, groups another plugin made also follow that plugin’s choice: Onboarding’s welcome group gets none by default, while Bot News’s updates group and Event Manager’s event groups do. Listing one here stops it either way.",
+            "section": "Archive Courier",
+            "order": 56,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "helpText": "New members of these groups get no history from Archive Courier: no archive files and no recent messages through WhatsApp. Sending by hand under Prepare history still works. Where Community Governor runs, groups another plugin made also follow that plugin’s choice: Onboarding’s welcome group gets none by default, while Bot News’s updates group and Event Manager’s event groups do. Listing one here stops it either way.",
+              "widget": "entity-picker",
+              "label": "Group"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "historyDays",
+            "id": "plugin.official.archive-courier.historyDays",
+            "label": "How far back",
+            "description": "Days of history to send, counted back from when the member arrived, or from now when you send by hand. Leave blank to send everything archived.",
+            "section": "Delivery",
+            "order": 44,
+            "schema": {
+              "type": "number",
+              "unit": "days",
+              "min": 1,
+              "max": 3650
+            },
+            "ui": {
+              "helpText": "Days of history to send, counted back from when the member arrived, or from now when you send by hand. Leave blank to send everything archived.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "introText",
+            "id": "plugin.official.archive-courier.introText",
+            "label": "Message with the files",
+            "description": "Sent with the first archive file. Leave blank for no message of your own. Left unchanged, the default text is shown in each member’s language. Automatic deliveries also add a line on how to turn the files off, and a note is added when a format had to be left out.",
+            "section": "Delivery",
+            "order": 60,
+            "schema": {
+              "type": "string"
+            },
+            "ui": {
+              "helpText": "Sent with the first archive file. Leave blank for no message of your own. Left unchanged, the default text is shown in each member’s language. Automatic deliveries also add a line on how to turn the files off, and a note is added when a format had to be left out.",
+              "widget": "text",
+              "multiline": true,
+              "templateDialect": "conditional-values-v2",
+              "templateMentions": {
+                "people": true,
+                "groups": true,
+                "targets": [
+                  {
+                    "id": "recipient",
+                    "label": "Recipient"
+                  },
+                  {
+                    "id": "currentGroup",
+                    "label": "Source group"
+                  }
+                ]
+              },
+              "templateActivation": "when-condition-used",
+              "templateVariables": [
+                {
+                  "token": "groupDisplayName",
+                  "label": "Group display name",
+                  "valueType": "text"
+                },
+                {
+                  "token": "archiveUrl",
+                  "label": "Group chat archive URL",
+                  "valueType": "text",
+                  "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "groupDisplayName",
+                  "label": "Group display name",
+                  "valueType": "text"
+                },
+                {
+                  "token": "archiveUrl",
+                  "label": "Group chat archive URL",
+                  "valueType": "text",
+                  "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                },
+                {
+                  "token": "hasGroupDisplayName",
+                  "label": "Readable group name",
+                  "valueType": "boolean"
+                }
+              ],
+              "templateEmptyResult": "suppress",
+              "textSurface": "caption"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "pluginId": "official.archive-courier",
+            "path": "dedupeTtlSeconds",
+            "id": "plugin.official.archive-courier.dedupeTtlSeconds",
+            "label": "Don’t send again within",
+            "description": "In seconds: 3600 is an hour, 86400 a day. Someone who arrives in the same group again within this time, for example after leaving and rejoining, isn’t sent the history again.",
+            "section": "Delivery",
+            "order": 70,
+            "schema": {
+              "type": "number",
+              "unit": "seconds",
+              "min": 1,
+              "max": 2592000
+            },
+            "ui": {
+              "helpText": "In seconds: 3600 is an hour, 86400 a day. Someone who arrives in the same group again within this time, for example after leaving and rejoining, isn’t sent the history again.",
+              "widget": "duration"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "automaticHistory",
+            "reason": "Members manage automatic newcomer files with /subscriptions for their community."
+          },
+          {
+            "path": "formats",
+            "reason": "Edited through the Prepare history panel (console operation saveHistoryFormats)."
+          },
+          {
+            "path": "onboardingGroups.welcomeGroupHistory",
+            "reason": "The welcome group’s history until 0.15.0. Since 0.16.0 Onboarding says whether newcomers get it (Community Governor’s categories); kept so saved settings stay valid."
+          },
+          {
+            "path": "onboardingGroups.updatesGroupHistory",
+            "reason": "The updates group’s history until 0.15.0. Since 0.16.0 Bot News says whether members who join get it (Community Governor’s categories); kept so saved settings stay valid."
+          }
+        ],
+        "panels": [
+          {
+            "id": "prepareHistory",
+            "label": "Prepare history",
+            "description": "Archive delivery readiness, archive formats, managed groups with size checks, history fetch and manual sends.",
+            "section": "Prepare history",
+            "order": 58,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "historyPanelView",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "settings": {
+          "sections": [
+            {
+              "id": "archive-courier",
+              "title": "Archive Courier",
+              "controlIds": [
+                "plugin.official.archive-courier.enabled",
+                "plugin.official.archive-courier.exemptGroupChatIds"
+              ]
+            },
+            {
+              "id": "arrivals",
+              "title": "Who gets the history",
+              "page": "General",
+              "controlIds": [
+                "plugin.official.archive-courier.sendOnJoin",
+                "plugin.official.archive-courier.sendOnAdd",
+                "plugin.official.archive-courier.sendOnApproval"
+              ]
+            },
+            {
+              "id": "delivery",
+              "title": "Delivery",
+              "controlIds": [
+                "plugin.official.archive-courier.historyDays",
+                "plugin.official.archive-courier.sendNativeHistoryBundle",
+                "plugin.official.archive-courier.documents",
+                "plugin.official.archive-courier.introText",
+                "plugin.official.archive-courier.dedupeTtlSeconds"
+              ]
+            },
+            {
+              "id": "prepare-history",
+              "title": "Prepare history",
+              "controlIds": [
+                "plugin.official.archive-courier.ensureArchivePolicy",
+                "plugin.official.archive-courier.prepareHistory"
+              ]
+            }
+          ]
+        },
+        "tools": [
+          {
+            "id": "history",
+            "label": "Prepare and send history",
+            "targets": [
+              "group",
+              "person"
+            ],
+            "panelIds": [
+              "prepareHistory"
+            ]
+          }
+        ]
+      },
+      "assistant": {
+        "summary": "Automatically sends bounded archive documents per format to new members, omitting the oldest messages when needed so the newest history fits.",
+        "useCases": [
+          "Explain whether new members will receive archived group history.",
+          "Describe which participant arrival events trigger archive delivery.",
+          "Summarize archive delivery readiness and duplicate suppression."
+        ],
+        "prerequisites": [
+          "The plugin must be enabled in the target managed scope.",
+          "Archive policy should include the target managed scope before members arrive.",
+          "Chat archiving must already have captured retained messages for the group.",
+          "The runtime must provide the scoped chat archive export helper."
+        ],
+        "limitations": [
+          "The plugin does not replay or backfill archive data on join events.",
+          "Membership requests are ignored until WhatsApp reports that the user joined or was approved."
+        ]
+      },
+      "help": {
+        "featureId": "group-history",
+        "titleKey": "official.archive-courier.help.feature.title",
+        "summaryKey": "official.archive-courier.help.feature.summary",
+        "order": 110,
+        "aliases": [
+          "Histórico de boas-vindas",
+          "Send Group History",
+          "welcome history",
+          "archive delivery"
+        ],
+        "topics": [
+          {
+            "topicId": "welcome-history",
+            "titleKey": "official.archive-courier.help.delivery.title",
+            "summaryKey": "official.archive-courier.help.delivery.summary",
+            "instructionKeys": [
+              "official.archive-courier.help.delivery.instruction"
+            ],
+            "keywords": [
+              "history",
+              "archive",
+              "new member",
+              "welcome"
+            ],
+            "availability": {
+              "invocation": "either",
+              "permission": "plugin.configure"
+            }
+          }
+        ]
+      },
+      "memberSubscriptions": [
+        {
+          "id": "history",
+          "kind": "internal",
+          "scope": "community",
+          "serviceId": "official.archive-courier.subscriptions.v1",
+          "labelKey": "official.archive-courier.subscription.title",
+          "booleanSetting": "automaticHistory",
+          "choices": [
+            {
+              "id": "off",
+              "labelKey": "official.archive-courier.subscription.off"
+            },
+            {
+              "id": "on",
+              "labelKey": "official.archive-courier.subscription.on"
+            }
+          ]
+        }
+      ],
+      "hostContracts": [
+        {
+          "contract": "host.history-courier.v1"
+        }
+      ],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.archive-courier.get",
+          "action": "plugin.archive-courier.get",
+          "title": "Get my own readable archive",
+          "description": "Allows private delivery of PDF, HTML, or a Chatarchive link when the requester may read the archive.",
+          "defaultAccess": "resource-visibility"
+        },
+        {
+          "id": "official.archive-courier.send",
+          "action": "plugin.archive-courier.send",
+          "title": "Send another person a group archive",
+          "description": "Default access is for the bound bot owner, active subowners, and people with a bot-administrator access record. The recipient must also be eligible to read the archive.",
+          "defaultAccess": "bot-admin"
+        }
+      ]
     }
   ],
   "repository": "https://github.com/Batestinha/wabp-plugin-archive-courier",
