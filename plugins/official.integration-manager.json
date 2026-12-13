@@ -10646,6 +10646,558 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-integration-manager/releases/download/v1.9.2/official.integration-manager-1.9.2.tgz"
       },
       "checksumSha256": "8509b3960167ed270bb9476f775fd8c2ed6c669ac2681273f5ed13dd8f54e45c"
+    },
+    {
+      "version": "1.9.3",
+      "coreApiRange": "^0.3.90",
+      "commands": [
+        "/workspace",
+        "/workspace status",
+        "/register"
+      ],
+      "help": {
+        "featureId": "workspace-connector",
+        "titleKey": "official.integration-manager.help.feature.title",
+        "summaryKey": "official.integration-manager.help.feature.summary",
+        "order": 110,
+        "aliases": [
+          "workspace",
+          "hub"
+        ],
+        "topics": [
+          {
+            "topicId": "workspace-status",
+            "titleKey": "official.integration-manager.help.status.title",
+            "summaryKey": "official.integration-manager.help.status.summary",
+            "order": 10,
+            "commands": [
+              "/workspace",
+              "/workspace status"
+            ],
+            "instructionKeys": [
+              "official.integration-manager.help.status.instruction"
+            ],
+            "exampleKeys": [
+              "official.integration-manager.help.status.example"
+            ],
+            "keywords": [
+              "workspace",
+              "status",
+              "capability"
+            ],
+            "availability": {
+              "invocation": "group_only",
+              "requiredAccessPlane": "group_member"
+            }
+          },
+          {
+            "topicId": "workspace-invoke",
+            "titleKey": "official.integration-manager.help.invoke.title",
+            "summaryKey": "official.integration-manager.help.invoke.summary",
+            "order": 20,
+            "commands": [
+              "/workspace",
+              "/register"
+            ],
+            "instructionKeys": [
+              "official.integration-manager.help.invoke.instruction"
+            ],
+            "exampleKeys": [
+              "official.integration-manager.help.invoke.example"
+            ],
+            "keywords": [
+              "workspace",
+              "capability",
+              "register"
+            ],
+            "availability": {
+              "invocation": "either"
+            }
+          }
+        ]
+      },
+      "eventSubscriptions": [
+        "message",
+        "private.message",
+        "participant.change",
+        "group.scope.covered",
+        "plugin.job"
+      ],
+      "services": [
+        {
+          "serviceId": "official.integration-manager.operations.v1",
+          "methods": [
+            {
+              "name": "connection",
+              "access": "read"
+            },
+            {
+              "name": "uploadRetries",
+              "access": "read"
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.rockdb.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read",
+              "timeoutMs": 25000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.calendar-subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.message-links.v1",
+          "methods": [
+            {
+              "name": "resolve",
+              "access": "read",
+              "timeoutMs": 4000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.capability.v1",
+          "methods": [
+            {
+              "name": "invoke",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.projection.v1",
+          "description": "Publish an idempotent, generation-fenced projection to the workspace connected to this bot account.",
+          "methods": [
+            {
+              "name": "replace",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.workspace-connector.projection.v1",
+          "description": "Publish an idempotent, generation-fenced projection to the workspace connected to this bot account.",
+          "methods": [
+            {
+              "name": "replace",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.assistant.v1",
+          "methods": [
+            {
+              "name": "hub",
+              "access": "read",
+              "assistantRead": {
+                "name": "official.integration-manager.hub",
+                "descriptionKey": "official.integration-manager.assistant.read.hub",
+                "allowScopeMembers": true
+              }
+            }
+          ]
+        },
+        {
+          "serviceId": "official.integration-manager.standings-listener.v1",
+          "description": "Told when a suspension or expulsion opens, changes or ends, to apply registration access at once.",
+          "methods": [
+            {
+              "name": "changed",
+              "access": "mutation",
+              "timeoutMs": 10000
+            }
+          ]
+        }
+      ],
+      "hostContracts": [
+        {
+          "contract": "host.workspace-registration.v1",
+          "priority": 10
+        }
+      ],
+      "requiredPermissions": [
+        "plugin.integration-manager.use",
+        "plugin.integration-manager.register"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "access.restrict",
+        "access.release"
+      ],
+      "backgroundJobs": [
+        "workspace-connector.session-timer",
+        "workspace-connector.ambient-event",
+        "registration.reach"
+      ],
+      "cancellation": {
+        "workflows": [
+          {
+            "id": "workspace-remote-session",
+            "description": "An active cancellable session owned by the connected workspace.",
+            "mode": "plugin-handler",
+            "scope": "actor-chat",
+            "commands": [
+              "/workspace"
+            ],
+            "cancellableStates": [
+              "active",
+              "collecting"
+            ],
+            "terminalStates": [
+              "completed",
+              "cancelled",
+              "expired",
+              "failed"
+            ],
+            "effects": [
+              "cancel-remote-session",
+              "delete-staged-media"
+            ],
+            "auditAction": "workspace-connector.session.cancel"
+          }
+        ]
+      },
+      "assistant": {
+        "summary": "Application-neutral workspace capability discovery, invocation, projection publication, outbound delivery, and bounded media handoff.",
+        "useCases": [
+          "Inspect whether the Integration Manager is configured for a managed scope.",
+          "Invoke a Workspace-published capability through its current command alias.",
+          "Publish generation-fenced projections and deliver generic workspace replies without embedding application business rules."
+        ],
+        "prerequisites": [
+          "The bot account’s workspace connection and file-backed OIDC client secret must be configured.",
+          "The plugin and each required capability must be enabled for the target managed scope."
+        ],
+        "workflows": [
+          {
+            "intent": "workspace_capability",
+            "description": "Inspect or invoke a capability declared by the authenticated workspace catalog.",
+            "commands": [
+              "/workspace",
+              "/workspace status"
+            ]
+          }
+        ]
+      },
+      "operatorConsole": {
+        "configPaths": [
+          "otpCodeSeparate",
+          "otpLoginExplanation",
+          "otpRecoveryExplanation",
+          "enabled",
+          "websiteAccountAccess",
+          "deliveryChatId",
+          "otpRegistrationExplanation"
+        ],
+        "controls": [
+          {
+            "path": "otpCodeSeparate",
+            "id": "plugin.official.integration-manager.otpCodeSeparate",
+            "label": "Send sign-in codes separately",
+            "description": "Send only the code first, then quote-reply to it with the explanation. These settings apply to private sign-in, registration, and password recovery for this account. Use the Global scope when present; otherwise, enabled Integration Manager scopes must use matching settings.",
+            "section": "Sign-in codes",
+            "order": 40,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send only the code first, then quote-reply to it with the explanation. These settings apply to private sign-in, registration, and password recovery for this account. Use the Global scope when present; otherwise, enabled Integration Manager scopes must use matching settings."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "otpLoginExplanation",
+            "id": "plugin.official.integration-manager.otpLoginExplanation",
+            "label": "Sign-in code explanation",
+            "description": "Optional explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes.",
+            "section": "Sign-in codes",
+            "order": 41,
+            "schema": {
+              "type": "string",
+              "max": 400
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "helpText": "Optional explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "otpRecoveryExplanation",
+            "id": "plugin.official.integration-manager.otpRecoveryExplanation",
+            "label": "Password-recovery code explanation",
+            "description": "Optional recovery explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes.",
+            "section": "Sign-in codes",
+            "order": 43,
+            "schema": {
+              "type": "string",
+              "max": 400
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "helpText": "Optional recovery explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "id": "plugin.official.integration-manager.enabled",
+            "path": "enabled",
+            "label": "Enabled",
+            "description": "Enable the Integration Manager for this managed scope.",
+            "section": "Integration Manager",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Enable the Integration Manager for this managed scope."
+            },
+            "relatedCommandIds": [
+              "/workspace status"
+            ],
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedActionIds": []
+          },
+          {
+            "id": "plugin.official.integration-manager.websiteAccountAccess",
+            "path": "websiteAccountAccess",
+            "label": "Website account access",
+            "description": "Allow website registration, account linking and WhatsApp verification codes for this scope.",
+            "section": "Integration Manager",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Allow website registration, account linking and WhatsApp verification codes for this scope."
+            },
+            "relatedCommandIds": [
+              "/register"
+            ],
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedActionIds": []
+          },
+          {
+            "id": "plugin.official.integration-manager.deliveryChatId",
+            "path": "deliveryChatId",
+            "label": "Delivery chat",
+            "description": "Exact WhatsApp chat ID for workspace deliveries addressed to this configured scope.",
+            "section": "Integration Manager",
+            "order": 30,
+            "schema": {
+              "type": "string",
+              "min": 1,
+              "max": 512
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "Only this exact chat receives generic workspace deliveries for the scope."
+            },
+            "relatedCommandIds": [
+              "/workspace status"
+            ],
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedActionIds": []
+          },
+          {
+            "path": "otpRegistrationExplanation",
+            "id": "plugin.official.integration-manager.otpRegistrationExplanation",
+            "label": "Registration code explanation",
+            "description": "Optional registration explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes.",
+            "section": "Sign-in codes",
+            "order": 42,
+            "schema": {
+              "type": "string",
+              "max": 400
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "helpText": "Optional registration explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "pages": [],
+        "internalConfigPaths": [],
+        "panels": [
+          {
+            "id": "connectionDiagnostics",
+            "label": "Workspace connection",
+            "section": "Workspace connection",
+            "order": 40,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "connectionView",
+            "description": "Inspect connection configuration and enabled workspace capabilities.",
+            "helpText": "Inspect connection configuration and enabled workspace capabilities.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "tools": [
+          {
+            "id": "connection",
+            "label": "Workspace connection",
+            "targets": [
+              "account",
+              "profile",
+              "community",
+              "group"
+            ],
+            "panelIds": [
+              "connectionDiagnostics"
+            ]
+          }
+        ]
+      },
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "account.registration.v1",
+          "commands": [
+            "/register"
+          ],
+          "enabledSetting": "websiteAccountAccess"
+        },
+        {
+          "capabilityId": "account.whatsapp-link.v1",
+          "enabledSetting": "websiteAccountAccess"
+        }
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.piwigo-gallery",
+          "versionRange": "^1.0.0",
+          "description": "Routes photo and video uploads to Piwigo."
+        },
+        {
+          "pluginId": "official.calendar",
+          "versionRange": "^1.1.1",
+          "description": "Publishes calendar feeds and resolves links to the calendar."
+        },
+        {
+          "pluginId": "official.chat-archive",
+          "versionRange": "^1.0.0",
+          "description": "Connects Chat Archive website access, links and notices to the connected workspace."
+        },
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": ">=0.32.0",
+          "description": "Resolves browser links for published event calendars."
+        },
+        {
+          "pluginId": "official.archive-courier",
+          "versionRange": ">=0.11.0",
+          "description": "Verifies Chat Archive links included in archive deliveries."
+        },
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": ">=1.5.4",
+          "description": "Reads the active suspensions and expulsions of a scope: a suspended member keeps /register in the scope, and the workspace membership directory lists them as suspended."
+        },
+        {
+          "pluginId": "official.nl-assistant",
+          "versionRange": "*",
+          "description": "Lets members ask the assistant for the community’s Hub link."
+        }
+      ],
+      "memberSubscriptions": [],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.integration-manager.use",
+          "action": "plugin.integration-manager.use",
+          "title": "Use workspace commands",
+          "description": "Use /workspace and the Workspace's commands in the chat. Everyone who can use them has it, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+          "defaultAccess": "scope-member"
+        },
+        {
+          "id": "official.integration-manager.register",
+          "action": "plugin.integration-manager.register",
+          "title": "Register a website account",
+          "description": "Use /register to create a website account. Everyone who can use /register has it, suspended members included, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+          "defaultAccess": "scope-member"
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.integration-manager.readConnection",
+          "access": "read",
+          "scope": "scope",
+          "description": "Read workspace connection configuration and scope grants."
+        }
+      ],
+      "consoleOperations": [
+        {
+          "operationId": "official.integration-manager.connectionView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Inspect connection configuration and enabled workspace capabilities."
+        }
+      ],
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-integration-manager/releases/download/v1.9.3/official.integration-manager-1.9.3.tgz"
+      },
+      "checksumSha256": "41d1f9f1b8e664ca19c82ff9381a91032431bada060473d1b240e2d102268de2"
     }
   ],
   "name": "Integration Manager",
