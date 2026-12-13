@@ -12,6 +12,8 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 export function projectIndexVersion(version) {
   if (!version.operatorConsole) return version;
   const { tools, workQueues, historicalRelationships, ...operatorConsole } = version.operatorConsole;
+  // The host validates these references within operatorConsole.
+  if ([...(operatorConsole.chatPanels ?? []), ...(operatorConsole.chatSettings ?? [])].some(item => item.toolId)) return version;
   if (tools === undefined && workQueues === undefined && historicalRelationships === undefined) return version;
   return {
     ...version,

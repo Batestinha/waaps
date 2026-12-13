@@ -8,8 +8,15 @@ function canonical(value) {
 // Retiring signing changes WABS metadata, never published package bytes or contracts.
 // Normalize old entries only for comparison with their checksum-based archive form.
 function packageContract(version) {
-  const { signature: retiredSignature, ...contract } = version;
+  const { signature: retiredSignature, operatorConsoleContributions, ...contract } = version;
   if (contract.source?.kind === 'signed_bundle') contract.source = { ...contract.source, kind: 'archive' };
+  // Compare the declarations, whether the index projected them or kept them with their references.
+  if (operatorConsoleContributions) {
+    if (Object.keys(operatorConsoleContributions).some(key => Object.hasOwn(contract.operatorConsole ?? {}, key))) {
+      throw new Error('Duplicate operator console contributions in a published version');
+    }
+    contract.operatorConsole = { ...contract.operatorConsole, ...operatorConsoleContributions };
+  }
   return canonical(contract);
 }
 

@@ -150,6 +150,16 @@ test('projects contextual console metadata without changing prior versions or lo
   const modified = structuredClone(canonical);
   modified.operatorConsole.tools[0].targets.push('group');
   assert.throws(() => assertPublishedVersionsUnchanged(index(projected), index(projectIndexVersion(modified))), /Published version was removed or changed/);
+  for (const reference of ['chatPanels', 'chatSettings']) {
+    const linked = structuredClone(canonical);
+    const slots = [{ id: 'plants', toolId: 'garden' }];
+    linked.operatorConsole[reference] = slots;
+    const oldProjection = { ...projected, operatorConsole: { ...projected.operatorConsole, [reference]: slots } };
+    assert.deepEqual(projectIndexVersion(linked), linked);
+    assert.doesNotThrow(() => assertPublishedVersionsUnchanged(index(oldProjection), index(linked)));
+    linked.operatorConsole.tools[0].label = 'Changed tool';
+    assert.throws(() => assertPublishedVersionsUnchanged(index(oldProjection), index(linked)), /Published version was removed or changed/);
+  }
 });
 
 test('rejects invalid derived defaults', () => {

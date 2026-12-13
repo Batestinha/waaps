@@ -4495,6 +4495,45 @@
                 ]
               }
             ],
+            "tools": [
+              {
+                "id": "joinRequests",
+                "label": "Join requests",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "requests"
+                ]
+              },
+              {
+                "id": "moderationCases",
+                "label": "Moderation cases",
+                "targets": [
+                  "community",
+                  "group",
+                  "profile"
+                ],
+                "panelIds": [
+                  "activeCases"
+                ]
+              }
+            ],
+            "workQueues": [
+              {
+                "id": "joinRequests",
+                "label": "Join requests",
+                "stateOperation": "joinRequestsQueue",
+                "toolId": "joinRequests"
+              },
+              {
+                "id": "moderationCases",
+                "label": "Moderation cases",
+                "stateOperation": "moderationCasesQueue",
+                "toolId": "moderationCases"
+              }
+            ],
             "panels": [
               {
                 "id": "requests",
@@ -6253,48 +6292,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-admin-assistant/releases/download/v1.23.0/official.admin-assistant-1.23.0.tgz"
           },
-          "checksumSha256": "902a018e93b7dfc0f0a6b724fcb147b53aa168356f35215f5fb064f1573b1d3e",
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "joinRequests",
-                "label": "Join requests",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "requests"
-                ]
-              },
-              {
-                "id": "moderationCases",
-                "label": "Moderation cases",
-                "targets": [
-                  "community",
-                  "group",
-                  "profile"
-                ],
-                "panelIds": [
-                  "activeCases"
-                ]
-              }
-            ],
-            "workQueues": [
-              {
-                "id": "joinRequests",
-                "label": "Join requests",
-                "stateOperation": "joinRequestsQueue",
-                "toolId": "joinRequests"
-              },
-              {
-                "id": "moderationCases",
-                "label": "Moderation cases",
-                "stateOperation": "moderationCasesQueue",
-                "toolId": "moderationCases"
-              }
-            ]
-          }
+          "checksumSha256": "902a018e93b7dfc0f0a6b724fcb147b53aa168356f35215f5fb064f1573b1d3e"
         },
         {
           "commands": [
@@ -72377,6 +72375,19 @@
                 }
               ]
             },
+            "tools": [
+              {
+                "id": "history",
+                "label": "Prepare and send history",
+                "targets": [
+                  "group",
+                  "person"
+                ],
+                "panelIds": [
+                  "prepareHistory"
+                ]
+              }
+            ],
             "chatPanels": [
               {
                 "id": "delivery",
@@ -72587,22 +72598,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-archive-courier/releases/download/v0.18.7/official.archive-courier-0.18.7.tgz"
           },
-          "checksumSha256": "f774a587b4adea1c2d2fbb8a85db6792e160d00add7babbc393823dc974f9c88",
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "history",
-                "label": "Prepare and send history",
-                "targets": [
-                  "group",
-                  "person"
-                ],
-                "panelIds": [
-                  "prepareHistory"
-                ]
-              }
-            ]
-          }
+          "checksumSha256": "f774a587b4adea1c2d2fbb8a85db6792e160d00add7babbc393823dc974f9c88"
         },
         {
           "commands": [],
@@ -112957,6 +112953,20 @@
                 "relatedCommandIds": []
               }
             ],
+            "tools": [
+              {
+                "id": "archiveAccess",
+                "label": "Archive access",
+                "targets": [
+                  "community",
+                  "group",
+                  "profile"
+                ],
+                "panelIds": [
+                  "accessCheck"
+                ]
+              }
+            ],
             "chatPanels": [
               {
                 "id": "access",
@@ -113017,23 +113027,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-chat-archive/releases/download/v1.3.0/official.chat-archive-1.3.0.tgz"
           },
-          "checksumSha256": "c48d41488da4ddb664c6c589d1c33ccc399dd467a1426cd4615783587f242311",
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "archiveAccess",
-                "label": "Archive access",
-                "targets": [
-                  "community",
-                  "group",
-                  "profile"
-                ],
-                "panelIds": [
-                  "accessCheck"
-                ]
-              }
-            ]
-          }
+          "checksumSha256": "c48d41488da4ddb664c6c589d1c33ccc399dd467a1426cd4615783587f242311"
         },
         {
           "commands": [],
@@ -350161,6 +350155,21 @@
                 "inherit": true
               }
             ],
+            "tools": [
+              {
+                "id": "governance",
+                "label": "Community governance",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "communityGovernor",
+                  "mainGroups",
+                  "policy"
+                ]
+              }
+            ],
             "chatSettings": [
               {
                 "id": "memberChecks",
@@ -350173,6 +350182,13 @@
                 ],
                 "stateOperation": "chatMemberChecks",
                 "toolId": "governance"
+              }
+            ],
+            "historicalRelationships": [
+              {
+                "id": "retiredSubgroups",
+                "label": "Retired subgroups",
+                "stateOperation": "retiredSubgroups"
               }
             ],
             "settings": {
@@ -350716,31 +350732,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-community-governor/releases/download/v0.11.0/official.community-governor-0.11.0.tgz"
           },
-          "checksumSha256": "6f1cd3f3048c49d666014b9380d956dfaa2b3fb502cf6c5377f1cbc60624b909",
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "governance",
-                "label": "Community governance",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "communityGovernor",
-                  "mainGroups",
-                  "policy"
-                ]
-              }
-            ],
-            "historicalRelationships": [
-              {
-                "id": "retiredSubgroups",
-                "label": "Retired subgroups",
-                "stateOperation": "retiredSubgroups"
-              }
-            ]
-          }
+          "checksumSha256": "6f1cd3f3048c49d666014b9380d956dfaa2b3fb502cf6c5377f1cbc60624b909"
         },
         {
           "commands": [],
@@ -367728,6 +367720,19 @@
                 ]
               }
             ],
+            "tools": [
+              {
+                "id": "events",
+                "label": "Events",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "eventsPanel"
+                ]
+              }
+            ],
             "chatSettings": [
               {
                 "id": "events",
@@ -368422,22 +368427,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-event-manager/releases/download/v0.70.0/official.event-manager-0.70.0.tgz"
           },
-          "checksumSha256": "62ad2732f66d508d930f215a1ecb5f810eef86f227a53cd85b2d3a47b52fd997",
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "events",
-                "label": "Events",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "eventsPanel"
-                ]
-              }
-            ]
-          }
+          "checksumSha256": "62ad2732f66d508d930f215a1ecb5f810eef86f227a53cd85b2d3a47b52fd997"
         },
         {
           "commands": [
@@ -410038,6 +410028,19 @@
                 ]
               }
             ],
+            "tools": [
+              {
+                "id": "events",
+                "label": "Events",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "eventsPanel"
+                ]
+              }
+            ],
             "chatSettings": [
               {
                 "id": "events",
@@ -410767,21 +410770,6 @@
           "source": {
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-event-manager/releases/download/v0.65.0/official.event-manager-0.65.0.tgz"
-          },
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "events",
-                "label": "Events",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "eventsPanel"
-                ]
-              }
-            ]
           }
         },
         {
@@ -853599,6 +853587,18 @@
                 "relatedCommandIds": []
               }
             ],
+            "tools": [
+              {
+                "id": "polls",
+                "label": "Polls",
+                "targets": [
+                  "group"
+                ],
+                "panelIds": [
+                  "groupPolls"
+                ]
+              }
+            ],
             "chatPanels": [
               {
                 "id": "creation",
@@ -853953,21 +853953,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-poll-assistant/releases/download/v0.12.4/official.poll-assistant-0.12.4.tgz"
           },
-          "checksumSha256": "db1722ac22473e32060c58b689477acbeacb39f0de5f344876b59605d9125e07",
-          "operatorConsoleContributions": {
-            "tools": [
-              {
-                "id": "polls",
-                "label": "Polls",
-                "targets": [
-                  "group"
-                ],
-                "panelIds": [
-                  "groupPolls"
-                ]
-              }
-            ]
-          }
+          "checksumSha256": "db1722ac22473e32060c58b689477acbeacb39f0de5f344876b59605d9125e07"
         },
         {
           "commands": [
