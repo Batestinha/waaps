@@ -5428,6 +5428,329 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-piwigo-gallery/releases/download/v1.2.1/official.piwigo-gallery-1.2.1.tgz"
       },
       "checksumSha256": "879aec85d306b03838a0d0bf991bdf1a8b8975fe935e5607cf95e10580b8cf25"
+    },
+    {
+      "version": "1.2.2",
+      "coreApiRange": "^0.3.93",
+      "commands": [
+        "/gallery"
+      ],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "gallery.media.upload.v1",
+          "commands": [
+            "/gallery"
+          ],
+          "triggers": [
+            "gallery.media-dump-hint.v1"
+          ],
+          "enabledSetting": "uploadsEnabled",
+          "triggerSetting": "albumHintsEnabled",
+          "announcementSetting": "announcementsEnabled"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.piwigo-gallery.capability-context.v1",
+          "description": "Supply scoped event albums for the Gallery upload flow.",
+          "methods": [
+            {
+              "name": "prepare",
+              "access": "read"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": "^1.4.0",
+          "description": "Optional: uploads chat media to the gallery through a connected gallery capability. Without it, /gallery replies that the gallery is unavailable."
+        },
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": ">=0.32.0",
+          "description": "Use a community event's date and place to create or reuse a Piwigo album.",
+          "feature": {
+            "id": "gallery.event-albums",
+            "provider": "official.event-manager",
+            "consumer": "official.piwigo-gallery",
+            "settingsOwner": "official.piwigo-gallery",
+            "controlIds": [
+              "plugin.official.piwigo-gallery.eventAlbumsEnabled"
+            ],
+            "defaultEnabled": true,
+            "shared": true
+          }
+        }
+      ],
+      "memberSubscriptions": [],
+      "requiredPermissions": [
+        "piwigo-gallery.upload"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [],
+      "cancellation": {
+        "workflows": []
+      },
+      "operatorConsole": {
+        "controls": [
+          {
+            "path": "uploadsEnabled",
+            "id": "plugin.official.piwigo-gallery.uploadsEnabled",
+            "label": "Uploads",
+            "description": "Allow members to upload files with /gallery.",
+            "section": "Piwigo",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Allow members to upload files with /gallery."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "albumHintsEnabled",
+            "id": "plugin.official.piwigo-gallery.albumHintsEnabled",
+            "label": "Media album hints",
+            "description": "Respond to albums posted in a managed group.",
+            "section": "Piwigo",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Respond to albums posted in a managed group."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "announcementsEnabled",
+            "id": "plugin.official.piwigo-gallery.announcementsEnabled",
+            "label": "Upload announcements",
+            "description": "Deliver announcements for completed uploads.",
+            "section": "Piwigo",
+            "order": 30,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Deliver announcements for completed uploads."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "maximumFileBytes",
+            "id": "plugin.official.piwigo-gallery.maximumFileBytes",
+            "label": "Maximum bytes per upload",
+            "description": "Upper limit applied alongside the Gallery server limit.",
+            "section": "Piwigo",
+            "order": 43,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 268435456
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Upper limit applied alongside the Gallery server limit."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/gallery"
+            ],
+            "relatedActionIds": []
+          },
+          {
+            "path": "maximumFiles",
+            "id": "plugin.official.piwigo-gallery.maximumFiles",
+            "label": "Maximum files per upload",
+            "description": "Upper limit applied alongside the Gallery server limit.",
+            "section": "Piwigo",
+            "order": 44,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 1000
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Upper limit applied alongside the Gallery server limit."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/gallery"
+            ],
+            "relatedActionIds": []
+          },
+          {
+            "path": "eventAlbumsEnabled",
+            "id": "plugin.official.piwigo-gallery.eventAlbumsEnabled",
+            "label": "Use Event Manager for albums",
+            "description": "Offer eligible community events as album titles and dates during Gallery uploads.",
+            "section": "Piwigo",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Offer eligible community events as album titles and dates during Gallery uploads."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "pages": [],
+        "internalConfigPaths": [],
+        "configPaths": [
+          "uploadsEnabled",
+          "albumHintsEnabled",
+          "announcementsEnabled",
+          "maximumFileBytes",
+          "maximumFiles",
+          "eventAlbumsEnabled"
+        ],
+        "panels": [
+          {
+            "id": "uploadRetries",
+            "label": "Troubled uploads",
+            "section": "Troubled uploads",
+            "order": 40,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "uploadView",
+            "description": "Review Gallery uploads waiting for Integration Manager to retry.",
+            "helpText": "Review Gallery uploads waiting for Integration Manager to retry.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.piwigo-gallery/:scopeId/operations/uploadView"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "tools": [
+          {
+            "id": "uploads",
+            "label": "Troubled uploads",
+            "targets": [
+              "group",
+              "profile",
+              "community"
+            ],
+            "panelIds": [
+              "uploadRetries"
+            ]
+          }
+        ],
+        "workQueues": [
+          {
+            "id": "uploads",
+            "label": "Troubled uploads",
+            "stateOperation": "uploadQueue",
+            "toolId": "uploads"
+          }
+        ]
+      },
+      "help": {
+        "featureId": "piwigo-gallery",
+        "titleKey": "official.piwigo-gallery.title",
+        "summaryKey": "official.piwigo-gallery.description",
+        "topics": [
+          {
+            "topicId": "piwigo-gallery",
+            "titleKey": "official.piwigo-gallery.title",
+            "summaryKey": "official.piwigo-gallery.description",
+            "commands": [
+              "/gallery"
+            ],
+            "instructionKeys": [
+              "official.piwigo-gallery.description"
+            ]
+          }
+        ]
+      },
+      "databases": [
+        {
+          "name": "gallery",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/managed"
+        }
+      ],
+      "dataVersion": "12",
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.piwigo-gallery.upload",
+          "action": "piwigo-gallery.upload",
+          "title": "Upload gallery photos",
+          "description": "Upload photos and videos to the gallery with /gallery. Everyone who can use /gallery has it, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+          "defaultAccess": "scope-member"
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.piwigo-gallery.readUploadRetries",
+          "access": "read",
+          "scope": "scope",
+          "description": "Read outstanding retries for this plugin’s upload capability."
+        }
+      ],
+      "consoleOperations": [
+        {
+          "operationId": "official.piwigo-gallery.uploadView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Review Gallery uploads waiting for Integration Manager to retry."
+        },
+        {
+          "operationId": "official.piwigo-gallery.uploadQueue",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Review Gallery uploads waiting for Integration Manager to retry."
+        }
+      ],
+      "checksumSha256": "6c75982d2907bb5e2ae623efac4b6cb21f3bc1b9732d74849df238aac5fb47e4",
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-piwigo-gallery/releases/download/v1.2.2/official.piwigo-gallery-1.2.2.tgz"
+      }
     }
   ],
   "repository": "https://github.com/Batestinha/wabp-plugin-piwigo-gallery"
