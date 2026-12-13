@@ -9315,8 +9315,7 @@
               "community",
               "group"
             ],
-            "stateOperation": "chatMemberChecks",
-            "toolId": "governance"
+            "stateOperation": "chatMemberChecks"
           }
         ],
         "historicalRelationships": [
