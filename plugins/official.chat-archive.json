@@ -3840,6 +3840,325 @@
         "kind": "archive",
         "uri": "https://github.com/Batestinha/wabp-plugin-chat-archive/releases/download/v1.2.2/official.chat-archive-1.2.2.tgz"
       }
+    },
+    {
+      "version": "1.3.0",
+      "coreApiRange": "^0.3.93",
+      "commands": [],
+      "eventSubscriptions": [
+        "participant.change",
+        "plugin.job"
+      ],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "chatarchive.web.read.v1",
+          "enabledSetting": "externalAccess"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.chat-archive.access.v1",
+          "methods": [
+            {
+              "name": "resolve",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "readableGroups",
+              "access": "read",
+              "timeoutMs": 10000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.chat-archive.standings-listener.v1",
+          "description": "Told when a suspension or expulsion opens, changes or ends, to apply archive access at once.",
+          "methods": [
+            {
+              "name": "changed",
+              "access": "mutation",
+              "timeoutMs": 10000
+            }
+          ]
+        }
+      ],
+      "hostContracts": [
+        {
+          "contract": "host.chat-archive.access.v1",
+          "serviceId": "official.chat-archive.access.v1"
+        }
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": "^1.0.0",
+          "description": "Optional: when installed, website reads, /chatarchive links and notices need it on and Enabled in the scope; Chat Archive's settings then decide. Without it, a standalone install lets those settings decide. Archive access rules, exports and Archive Courier work without it."
+        },
+        {
+          "pluginId": "official.archive-courier",
+          "versionRange": ">=0.11.0",
+          "description": "Lets Archive Courier include a verified link to read the delivered chat online."
+        },
+        {
+          "pluginId": "official.sticker-thief",
+          "versionRange": ">=0.9.9",
+          "description": "Lets members send retained stickers and sticker packs from the archive website to WhatsApp."
+        },
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": ">=1.5.4",
+          "description": "Reads the active suspensions and expulsions of a scope, so a suspended member keeps reading only the groups they belonged to and an expelled member reads nothing of the scope."
+        },
+        {
+          "pluginId": "official.community-governor",
+          "versionRange": ">=0.11.0",
+          "description": "Narrows and shares community history by group category under an applied policy."
+        }
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "access.restrict",
+        "access.release"
+      ],
+      "backgroundJobs": [
+        "access.reconcile"
+      ],
+      "cancellation": {
+        "workflows": []
+      },
+      "operatorConsole": {
+        "controls": [
+          {
+            "path": "externalAccess",
+            "id": "plugin.official.chat-archive.externalAccess",
+            "label": "Website access",
+            "description": "Let eligible members read the archive on the website.",
+            "section": "Chat Archive",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Let eligible members read the archive on the website."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "browserLinks",
+            "id": "plugin.official.chat-archive.browserLinks",
+            "label": "Browser links",
+            "description": "Offer eligible chats on the web in /chatarchive and include links in archive exports.",
+            "section": "Chat Archive",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Offer eligible chats on the web in /chatarchive and include links in archive exports."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "websiteNotices",
+            "id": "plugin.official.chat-archive.websiteNotices",
+            "label": "Website notices",
+            "description": "Send the website link when a member requests their archive.",
+            "section": "Chat Archive",
+            "order": 30,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send the website link when a member requests their archive."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          },
+          {
+            "path": "noticeTemplate",
+            "id": "plugin.official.chat-archive.noticeTemplate",
+            "label": "Website notice text",
+            "description": "Private website notice for this scope. Leave empty to inherit the saved scope or account text.",
+            "section": "Chat Archive",
+            "order": 40,
+            "schema": {
+              "type": "string",
+              "max": 4000
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "helpText": "Private website notice for this scope. Leave empty to inherit the saved scope or account text.",
+              "templateDialect": "conditional-values-v2",
+              "templateVariables": [
+                {
+                  "token": "archiveUrl",
+                  "label": "Archive URL",
+                  "sampleValue": "https://archive.example.org"
+                },
+                {
+                  "token": "scopeName",
+                  "label": "Scope name",
+                  "sampleValue": "Coastal community"
+                },
+                {
+                  "token": "userDisplayName",
+                  "label": "Member name",
+                  "sampleValue": "Alex"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "archiveUrl",
+                  "label": "Archive URL",
+                  "sampleValue": "https://archive.example.org"
+                },
+                {
+                  "token": "scopeName",
+                  "label": "Scope name",
+                  "sampleValue": "Coastal community"
+                },
+                {
+                  "token": "userDisplayName",
+                  "label": "Member name",
+                  "sampleValue": "Alex"
+                }
+              ],
+              "templateActivation": "always",
+              "templateDefaultFragment": true,
+              "templateEmptyResult": "reject"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "pages": [],
+        "internalConfigPaths": [],
+        "configPaths": [
+          "externalAccess",
+          "browserLinks",
+          "websiteNotices",
+          "noticeTemplate"
+        ],
+        "panels": [
+          {
+            "id": "accessCheck",
+            "label": "Archive access",
+            "section": "Archive access",
+            "order": 40,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "checkAccess",
+            "description": "Check the external archive access policy that applies in this chat.",
+            "helpText": "Check the external archive access policy that applies in this chat.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.chat-archive/:scopeId/operations/checkAccess"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "tools": [
+          {
+            "id": "archiveAccess",
+            "label": "Archive access",
+            "targets": [
+              "community",
+              "group",
+              "profile"
+            ],
+            "panelIds": [
+              "accessCheck"
+            ]
+          }
+        ],
+        "chatPanels": [
+          {
+            "id": "access",
+            "title": "History and archive",
+            "placement": "permissions",
+            "targets": [
+              "group",
+              "community"
+            ],
+            "order": 20,
+            "paths": [
+              "externalAccess",
+              "browserLinks",
+              "websiteNotices",
+              "noticeTemplate"
+            ],
+            "toolId": "archiveAccess",
+            "panelIds": [
+              "accessCheck"
+            ],
+            "visibleWhen": [
+              {
+                "path": "noticeTemplate",
+                "enabledBy": "websiteNotices"
+              }
+            ]
+          }
+        ]
+      },
+      "help": {
+        "featureId": "chat-archive",
+        "titleKey": "official.chat-archive.title",
+        "summaryKey": "official.chat-archive.description",
+        "topics": [
+          {
+            "topicId": "chat-archive",
+            "titleKey": "official.chat-archive.title",
+            "summaryKey": "official.chat-archive.description",
+            "commands": [],
+            "instructionKeys": [
+              "official.chat-archive.description",
+              "official.chat-archive.help.members"
+            ]
+          }
+        ]
+      },
+      "operationCatalogVersion": 1,
+      "memberSubscriptions": [],
+      "consoleOperations": [
+        {
+          "operationId": "official.chat-archive.checkAccess",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Check the external archive access policy that applies in this chat."
+        }
+      ],
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-chat-archive/releases/download/v1.3.0/official.chat-archive-1.3.0.tgz"
+      },
+      "checksumSha256": "c48d41488da4ddb664c6c589d1c33ccc399dd467a1426cd4615783587f242311"
     }
   ],
   "name": "Chat Archive",
