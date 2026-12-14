@@ -10793,6 +10793,933 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-community-governor/releases/download/v0.11.0/official.community-governor-0.11.0.tgz"
       },
       "checksumSha256": "6f1cd3f3048c49d666014b9380d956dfaa2b3fb502cf6c5377f1cbc60624b909"
+    },
+    {
+      "memberSubscriptions": [],
+      "version": "0.12.0",
+      "coreApiRange": "^0.3.93",
+      "commands": [],
+      "eventSubscriptions": [
+        "plugin.job",
+        "group.scope.covered",
+        "group.topology"
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "group.setSubject",
+        "group.setDescription",
+        "group.setPicture"
+      ],
+      "backgroundJobs": [
+        "governance.sync",
+        "governance.identity-again",
+        "scope.configuration.changed",
+        "scope.help.changed"
+      ],
+      "databases": [
+        {
+          "name": "governance",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/governance"
+        }
+      ],
+      "dataVersion": "1",
+      "cancellation": {
+        "workflows": []
+      },
+      "dependencies": [
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": ">=1.12.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.onboarding",
+          "versionRange": ">=0.20.0",
+          "description": "Declares the welcome group (0.20.0), which it looks after and where it welcomes. From 0.7.0 the welcome gate is this plugin’s, with the settings Onboarding had, taken over once; from 0.7.1 (Onboarding 0.22.1) it asks for the groups open to outsiders."
+        },
+        {
+          "pluginId": "official.bot-news",
+          "versionRange": ">=0.2.0",
+          "description": "Names the community’s updates group, which it declares (0.3.0) and looks after. From 0.6.0 it asks whether it posts in the announcement group and is repeated in the main chat."
+        },
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": ">=0.42.0",
+          "description": "Declares its event groups, whose name and description it looks after. From 0.43.0 it asks whether it announces events in the announcement group and is repeated in the main chat."
+        },
+        {
+          "pluginId": "official.archive-courier",
+          "versionRange": ">=0.16.0",
+          "description": "Sends people added to a category’s groups their history as the category’s plugin says."
+        }
+      ],
+      "assistant": {
+        "summary": "Makes a WhatsApp community work like one server: it decides who may be an admin, how people get in, who creates groups and which groups belong to it. Admin Assistant carries it out, and other plugins ask whether the community is governed.",
+        "useCases": [
+          "Keep one policy for every group of a WhatsApp community: only the bots are admins, only admins create groups, join approval everywhere, and one way in with the welcome gate.",
+          "Decide whether newcomers and members moving between groups are let in automatically or by the moderators.",
+          "See what differs from the policy, and what only a person can arrange in WhatsApp.",
+          "Set the names, descriptions and pictures of the community and its main chat.",
+          "Choose the community’s main chat, and which plugins post in the announcement group and are repeated in the main chat."
+        ],
+        "prerequisites": [
+          "Admin Assistant 1.12.0 or later, switched on in the community scope.",
+          "A scope with a WhatsApp community, whose groups the bot fully manages."
+        ],
+        "limitations": [
+          "Managed from the console; it has no commands.",
+          "WhatsApp shows the community’s name, description and picture in its announcement group, which has none of its own to set.",
+          "The admins of the community itself and of its announcement group are never changed, and a super admin can’t be demoted.",
+          "The community’s owner can always create or link groups."
+        ],
+        "workflows": []
+      },
+      "services": [
+        {
+          "serviceId": "official.community-governor.status.v1",
+          "description": "Whether a community is governed, and what kind each of its groups is.",
+          "methods": [
+            {
+              "name": "get",
+              "access": "read",
+              "description": "governed: the policy is kept and has been applied once. A subgroup’s scope gets its community’s answer."
+            },
+            {
+              "name": "groups",
+              "access": "read",
+              "description": "Each known group: community, announcement, welcome, updates or group, and whether a bot or a person created it."
+            },
+            {
+              "name": "refresh",
+              "access": "mutation",
+              "description": "Work the policy out again soon, because something it depends on changed."
+            },
+            {
+              "name": "approval",
+              "access": "read",
+              "description": "Who decides on join requests in a governed community: the bots at once, or the moderators. For newcomers and for members moving between groups."
+            },
+            {
+              "name": "outsiderGroups",
+              "access": "read",
+              "description": "The community’s groups open to outsiders (0.7.1): being in one doesn’t make someone a member. Empty while this plugin is off there."
+            }
+          ]
+        },
+        {
+          "serviceId": "official.community-governor.groups.v1",
+          "description": "The categories of group other plugins look after in a community, and what this policy grants them there.",
+          "methods": [
+            {
+              "name": "declare",
+              "access": "mutation",
+              "description": "Declares the calling plugin’s category of group and every group of it now; answers what is granted and which groups are refused."
+            },
+            {
+              "name": "category",
+              "access": "read",
+              "description": "The category a group belongs to, with its plugin, what is granted and whether added people get the history; null when it belongs to none."
+            },
+            {
+              "name": "archiveSharing",
+              "access": "read",
+              "description": "Community archive categories and qualifying membership groups under the applied policy."
+            },
+            {
+              "name": "list",
+              "access": "read",
+              "description": "Every category of group in the community, with its plugin, what is granted and its groups."
+            }
+          ]
+        },
+        {
+          "serviceId": "official.community-governor.announcements.v1",
+          "description": "Where a plugin may post its announcements in a community: the announcement group, and the main chat to repeat them in.",
+          "methods": [
+            {
+              "name": "introduce",
+              "access": "mutation",
+              "description": "Names what the calling plugin posts in the community’s announcement group, so that it is listed in the panel where its rule is chosen."
+            },
+            {
+              "name": "where",
+              "access": "read",
+              "description": "Whether the calling plugin posts in the community’s announcement group, and where its posts there are repeated."
+            }
+          ]
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.community-governor.governanceView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 30000,
+          "description": "Show whether the community is governed, and what only you can arrange in WhatsApp"
+        },
+        {
+          "actionId": "official.community-governor.governanceMainGroupsView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 30000,
+          "description": "Show the community’s main groups, their names, descriptions and pictures, and who posts in the announcement group"
+        },
+        {
+          "actionId": "official.community-governor.governancePolicyView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 30000,
+          "description": "Show the community’s policy and how each group is"
+        },
+        {
+          "actionId": "official.community-governor.governanceCheck",
+          "access": "mutation",
+          "scope": "scope",
+          "timeoutMs": 30000,
+          "description": "Compare every group with the policy now"
+        }
+      ],
+      "consoleOperations": [
+        {
+          "operationId": "official.community-governor.chatMemberChecks",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Read the recorded membership checks for this chat"
+        },
+        {
+          "operationId": "official.community-governor.retiredSubgroups",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Describe retired subgroups in the governed community."
+        },
+        {
+          "operationId": "official.community-governor.governanceView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show whether the community is governed, and what only you can arrange in WhatsApp"
+        },
+        {
+          "operationId": "official.community-governor.governanceMainGroupsView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the community’s main groups, their names, descriptions and pictures, and who posts in the announcement group"
+        },
+        {
+          "operationId": "official.community-governor.governancePolicyView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the community’s policy and how each group is"
+        },
+        {
+          "operationId": "official.community-governor.governanceCheck",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Compare every group with the policy now"
+        },
+        {
+          "operationId": "official.community-governor.archiveSharing",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Share a category in this community’s archive or restrict it to group members"
+        },
+        {
+          "operationId": "official.community-governor.governanceMainGroups",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Choose whether a plugin posts in the announcement group and is repeated in the main chat"
+        },
+        {
+          "operationId": "official.community-governor.pictureIcons",
+          "access": "read",
+          "authorization": "operator",
+          "description": "List the Material icons a group picture can be"
+        },
+        {
+          "operationId": "official.community-governor.pictureUpload",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Keep a photo uploaded for a group picture"
+        },
+        {
+          "operationId": "official.community-governor.picturePhoto",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show an uploaded group picture"
+        }
+      ],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [],
+      "operatorConsole": {
+        "chatPanels": [
+          {
+            "id": "identity",
+            "title": "Managed community identity",
+            "placement": "profile",
+            "targets": [
+              "community"
+            ],
+            "order": 20,
+            "paths": [
+              "identity.community.name",
+              "identity.community.description",
+              "identity.community.picture"
+            ]
+          },
+          {
+            "id": "routing",
+            "title": "Main chat and announcements",
+            "placement": "groups",
+            "targets": [
+              "community"
+            ],
+            "order": 30,
+            "paths": [
+              "mainChat",
+              "identity.mainChat.name",
+              "identity.mainChat.description",
+              "identity.mainChat.picture"
+            ],
+            "toolId": "governance",
+            "panelIds": [
+              "mainGroups"
+            ]
+          },
+          {
+            "id": "enforce",
+            "title": "Community enforcement",
+            "placement": "groups",
+            "targets": [
+              "community"
+            ],
+            "order": 40,
+            "paths": [
+              "enabled",
+              "mode"
+            ],
+            "toolId": "governance",
+            "panelIds": [
+              "communityGovernor"
+            ]
+          },
+          {
+            "id": "admit",
+            "title": "Community admission",
+            "placement": "permissions",
+            "targets": [
+              "community"
+            ],
+            "order": 50,
+            "paths": [
+              "admission",
+              "moving",
+              "outsiderGroups",
+              "gate.enabled",
+              "gate.pendingDays",
+              "gate.wrongDoor.privateWithinMinutes",
+              "gate.wrongDoor.announceEveryMinutes"
+            ],
+            "toolId": "governance",
+            "panelIds": [
+              "policy"
+            ]
+          },
+          {
+            "id": "inherited",
+            "title": "Community admission",
+            "placement": "permissions",
+            "targets": [
+              "group"
+            ],
+            "order": 60,
+            "toolId": "governance",
+            "panelIds": [
+              "policy"
+            ],
+            "inherit": true
+          }
+        ],
+        "tools": [
+          {
+            "id": "governance",
+            "label": "Community governance",
+            "targets": [
+              "community",
+              "group"
+            ],
+            "panelIds": [
+              "communityGovernor",
+              "mainGroups",
+              "policy"
+            ]
+          }
+        ],
+        "chatSettings": [
+          {
+            "id": "memberChecks",
+            "title": "Member checks",
+            "placement": "members",
+            "order": 20,
+            "targets": [
+              "community",
+              "group"
+            ],
+            "stateOperation": "chatMemberChecks",
+            "toolId": "governance"
+          }
+        ],
+        "historicalRelationships": [
+          {
+            "id": "retiredSubgroups",
+            "label": "Retired subgroups",
+            "stateOperation": "retiredSubgroups"
+          }
+        ],
+        "settings": {
+          "sections": [
+            {
+              "id": "community-governor",
+              "title": "Community Governor",
+              "controlIds": [
+                "plugin.official.community-governor.enabled",
+                "plugin.official.community-governor.mode",
+                "plugin.official.community-governor.communityGovernor"
+              ]
+            },
+            {
+              "id": "main-groups",
+              "title": "Main groups",
+              "page": "Main groups",
+              "controlIds": [
+                "plugin.official.community-governor.mainGroups"
+              ]
+            },
+            {
+              "id": "community",
+              "title": "Community",
+              "page": "Main groups",
+              "controlIds": [
+                "plugin.official.community-governor.identity.community.name",
+                "plugin.official.community-governor.identity.community.description",
+                "plugin.official.community-governor.identity.community.picture"
+              ]
+            },
+            {
+              "id": "main-chat",
+              "title": "Main chat",
+              "page": "Main groups",
+              "controlIds": [
+                "plugin.official.community-governor.mainChat",
+                "plugin.official.community-governor.identity.mainChat.name",
+                "plugin.official.community-governor.identity.mainChat.description",
+                "plugin.official.community-governor.identity.mainChat.picture"
+              ]
+            },
+            {
+              "id": "admission",
+              "title": "Admission",
+              "page": "Joining",
+              "controlIds": [
+                "plugin.official.community-governor.admission",
+                "plugin.official.community-governor.moving",
+                "plugin.official.community-governor.outsiderGroups"
+              ]
+            },
+            {
+              "id": "welcome-gate",
+              "title": "Welcome gate",
+              "page": "Joining",
+              "controlIds": [
+                "plugin.official.community-governor.gate.enabled",
+                "plugin.official.community-governor.gate.pendingDays",
+                "plugin.official.community-governor.gate.wrongDoor.privateWithinMinutes",
+                "plugin.official.community-governor.gate.wrongDoor.announceEveryMinutes"
+              ]
+            },
+            {
+              "id": "policy",
+              "title": "Policy and groups",
+              "page": "Groups",
+              "controlIds": [
+                "plugin.official.community-governor.policy"
+              ]
+            }
+          ]
+        },
+        "configPaths": [
+          "enabled",
+          "mode",
+          "admission",
+          "moving",
+          "gate.enabled",
+          "gate.pendingDays",
+          "gate.wrongDoor.privateWithinMinutes",
+          "gate.wrongDoor.announceEveryMinutes",
+          "outsiderGroups",
+          "mainChat",
+          "identity.community.name",
+          "identity.community.description",
+          "identity.community.picture",
+          "identity.mainChat.name",
+          "identity.mainChat.description",
+          "identity.mainChat.picture",
+          "announcers"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.enabled",
+            "path": "enabled",
+            "label": "Govern this community",
+            "description": "One policy for all the community’s groups: the bots are their only admins, only admins create groups, and join approval is on everywhere. Admin Assistant carries it out. Off: no WhatsApp setting changes, and what needs a governed community stays off; newcomers are then let in as Admin Assistant’s join approval settings say.",
+            "section": "Community Governor",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "One policy for all the community’s groups: the bots are their only admins, only admins create groups, and join approval is on everywhere. Admin Assistant carries it out. Off: no WhatsApp setting changes, and what needs a governed community stays off; newcomers are then let in as Admin Assistant’s join approval settings say."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.mode",
+            "path": "mode",
+            "label": "When a group differs from the policy",
+            "description": "Only show what differs: the panel below compares, and nothing changes. Put it right: Admin Assistant changes what differs, and only then does the community count as governed. It demotes admins who aren’t bots, except super admins, and never touches the admins of the community itself or of its announcement group.",
+            "section": "Community Governor",
+            "order": 20,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "show",
+                  "label": "Only show what differs"
+                },
+                {
+                  "value": "keep",
+                  "label": "Put it right"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "show",
+                  "label": "Only show what differs"
+                },
+                {
+                  "value": "keep",
+                  "label": "Put it right"
+                }
+              ],
+              "helpText": "Only show what differs: the panel below compares, and nothing changes. Put it right: Admin Assistant changes what differs, and only then does the community count as governed. It demotes admins who aren’t bots, except super admins, and never touches the admins of the community itself or of its announcement group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.identity.community.name",
+            "path": "identity.community.name",
+            "label": "Community name",
+            "description": "The community’s name. WhatsApp shows it on the announcement group too. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+            "section": "Community",
+            "order": 110,
+            "schema": {
+              "type": "string",
+              "max": 200
+            },
+            "ui": {
+              "widget": "text",
+              "textSurface": "group-name",
+              "helpText": "The community’s name. WhatsApp shows it on the announcement group too. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.identity.community.description",
+            "path": "identity.community.description",
+            "label": "Community description",
+            "description": "What people read about the community on its page. WhatsApp shows it in the announcement group too. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+            "section": "Community",
+            "order": 112,
+            "schema": {
+              "type": "string",
+              "max": 4096
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "templateDialect": "conditional-values-v2",
+              "templateActivation": "when-used",
+              "templateVariables": [
+                {
+                  "token": "community",
+                  "label": "Community name",
+                  "sampleValue": "Walking Club"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "community",
+                  "label": "Community name",
+                  "sampleValue": "Walking Club"
+                }
+              ],
+              "templateEmptyResult": "suppress",
+              "textSurface": "group-description",
+              "helpText": "What people read about the community on its page. WhatsApp shows it in the announcement group too. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.identity.community.picture",
+            "path": "identity.community.picture",
+            "label": "Community picture",
+            "description": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+            "section": "Community",
+            "order": 114,
+            "schema": {
+              "type": "string",
+              "max": 80
+            },
+            "ui": {
+              "widget": "builder",
+              "builderId": "generic.picture.v1",
+              "builderEndpoints": {
+                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+              },
+              "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.mainChat",
+            "path": "mainChat",
+            "label": "Main chat",
+            "description": "Where the posts of the announcement group can be repeated, for everyone to talk about them (the panel above says whose). Empty: the general chat WhatsApp made with the community, if it made one. A group another plugin makes, like the welcome group, the updates group or an event group, can’t be the main chat.",
+            "section": "Main chat",
+            "order": 130,
+            "schema": {
+              "type": "string",
+              "max": 200
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Group",
+              "placeholder": "The general chat WhatsApp made",
+              "helpText": "Where the posts of the announcement group can be repeated, for everyone to talk about them (the panel above says whose). Empty: the general chat WhatsApp made with the community, if it made one. A group another plugin makes, like the welcome group, the updates group or an event group, can’t be the main chat."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.identity.mainChat.name",
+            "path": "identity.mainChat.name",
+            "label": "Main chat name",
+            "description": "The main chat’s name. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+            "section": "Main chat",
+            "order": 132,
+            "schema": {
+              "type": "string",
+              "max": 200
+            },
+            "ui": {
+              "widget": "text",
+              "textSurface": "group-name",
+              "helpText": "The main chat’s name. WhatsApp keeps 100 characters: a longer name is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.identity.mainChat.description",
+            "path": "identity.mainChat.description",
+            "label": "Main chat description",
+            "description": "The main chat’s description. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+            "section": "Main chat",
+            "order": 134,
+            "schema": {
+              "type": "string",
+              "max": 4096
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "templateDialect": "conditional-values-v2",
+              "templateActivation": "when-used",
+              "templateVariables": [
+                {
+                  "token": "community",
+                  "label": "Community name",
+                  "sampleValue": "Walking Club"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "community",
+                  "label": "Community name",
+                  "sampleValue": "Walking Club"
+                }
+              ],
+              "templateEmptyResult": "suppress",
+              "textSurface": "group-description",
+              "helpText": "The main chat’s description. {community} is the community’s name. WhatsApp keeps 2,048 characters: a longer description is cut and ends with “…”. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.identity.mainChat.picture",
+            "path": "identity.mainChat.picture",
+            "label": "Main chat picture",
+            "description": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group.",
+            "section": "Main chat",
+            "order": 136,
+            "schema": {
+              "type": "string",
+              "max": 80
+            },
+            "ui": {
+              "widget": "builder",
+              "builderId": "generic.picture.v1",
+              "builderEndpoints": {
+                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+              },
+              "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.admission",
+            "path": "admission",
+            "label": "Newcomers",
+            "description": "Someone the community doesn’t know yet asks to join one of its groups. Automatic: the bots let them in once they went through the welcome group, or at once without the welcome gate. Moderators decide: people with the moderator role are told, and decide with /admin approve or /admin reject; with the welcome gate, on the request to enter the welcome group. Suspended and expelled people stay out either way.",
+            "section": "Admission",
+            "order": 200,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ],
+              "helpText": "Someone the community doesn’t know yet asks to join one of its groups. Automatic: the bots let them in once they went through the welcome group, or at once without the welcome gate. Moderators decide: people with the moderator role are told, and decide with /admin approve or /admin reject; with the welcome gate, on the request to enter the welcome group. Suspended and expelled people stay out either way."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.moving",
+            "path": "moving",
+            "label": "Members joining another group",
+            "description": "A member of the community asks to join another of its groups. Automatic: the bots let them in at once. Moderators decide: the moderators are told and decide with /admin approve or /admin reject. The welcome group and the updates group keep their own rules.",
+            "section": "Admission",
+            "order": 202,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ],
+              "helpText": "A member of the community asks to join another of its groups. Automatic: the bots let them in at once. Moderators decide: the moderators are told and decide with /admin approve or /admin reject. The welcome group and the updates group keep their own rules."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.outsiderGroups",
+            "path": "outsiderGroups",
+            "label": "Groups open to outsiders",
+            "description": "For groups people outside the community may join. Being in one doesn’t make someone a member of the community: Onboarding welcomes nobody who arrives there, and the welcome gate still has them come in through the welcome group.",
+            "section": "Admission",
+            "order": 204,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Group",
+              "helpText": "For groups people outside the community may join. Being in one doesn’t make someone a member of the community: Onboarding welcomes nobody who arrives there, and the welcome gate still has them come in through the welcome group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.gate.enabled",
+            "path": "gate.enabled",
+            "label": "Welcome gate",
+            "description": "On: Onboarding’s welcome group is the only way into the community. Admin Assistant decides every join request, tells people who asked to join another group the way in, and has newcomers leave the welcome group after their welcome. Needs Onboarding’s welcome group and Admin Assistant 1.17.0, and works only while the policy is put right. Off: newcomers join by any group’s link, as “Newcomers” says.",
+            "section": "Welcome gate",
+            "order": 210,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "On: Onboarding’s welcome group is the only way into the community. Admin Assistant decides every join request, tells people who asked to join another group the way in, and has newcomers leave the welcome group after their welcome. Needs Onboarding’s welcome group and Admin Assistant 1.17.0, and works only while the policy is put right. Off: newcomers join by any group’s link, as “Newcomers” says."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.gate.pendingDays",
+            "path": "gate.pendingDays",
+            "label": "Refuse waiting newcomers after",
+            "description": "A newcomer who never joins the welcome group has their request refused after this many days.",
+            "section": "Welcome gate",
+            "order": 212,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 90,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "A newcomer who never joins the welcome group has their request refused after this many days."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.gate.wrongDoor.privateWithinMinutes",
+            "path": "gate.wrongDoor.privateWithinMinutes",
+            "label": "Tell people the way in privately within",
+            "description": "Someone new who asks to join another group waits, and the bot tells them the welcome group’s link, or the member who added them. Privately, when WABP’s limits let that message go out within this many minutes; otherwise they are named in one announcement. 0: always the announcement.",
+            "section": "Welcome gate",
+            "order": 214,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 1440,
+              "unit": "minutes"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Someone new who asks to join another group waits, and the bot tells them the welcome group’s link, or the member who added them. Privately, when WABP’s limits let that message go out within this many minutes; otherwise they are named in one announcement. 0: always the announcement."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.gate.wrongDoor.announceEveryMinutes",
+            "path": "gate.wrongDoor.announceEveryMinutes",
+            "label": "Otherwise, announce them at most every",
+            "description": "Those who couldn’t be told privately are named together in the community’s announcement group, at most once in this many minutes (180 is three hours).",
+            "section": "Welcome gate",
+            "order": 216,
+            "schema": {
+              "type": "number",
+              "min": 60,
+              "max": 2880,
+              "unit": "minutes"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Those who couldn’t be told privately are named together in the community’s announcement group, at most once in this many minutes (180 is three hours)."
+            }
+          }
+        ],
+        "panels": [
+          {
+            "id": "communityGovernor",
+            "label": "Community Governor",
+            "section": "Community Governor",
+            "order": 30,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "governanceView",
+            "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
+            "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+            },
+            "relatedCommandIds": []
+          },
+          {
+            "id": "mainGroups",
+            "label": "Main groups",
+            "section": "Main groups",
+            "order": 100,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "governanceMainGroupsView",
+            "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
+            "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+            },
+            "relatedCommandIds": []
+          },
+          {
+            "id": "policy",
+            "label": "Policy and groups",
+            "section": "Policy and groups",
+            "order": 300,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "governancePolicyView",
+            "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
+            "helpText": "See each rule of the policy, and how every group of the community stands.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
+              "archiveSharing": "/api/v1/plugins/official.community-governor/:scopeId/operations/archiveSharing",
+              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "announcers",
+            "reason": "Set from the Main groups panel (who posts in the announcement group)."
+          }
+        ]
+      },
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-community-governor/releases/download/v0.12.0/official.community-governor-0.12.0.tgz"
+      },
+      "checksumSha256": "4af555580ce9646cf8915b0592961bfc82a0ac48e46e845c7f7dc44699695f53"
     }
   ]
 }
