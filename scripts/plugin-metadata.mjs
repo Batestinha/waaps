@@ -82,6 +82,7 @@ export function validateMemberSubscriptions(pluginId, version, { required = fals
 /** Validate metadata which can cause host actions before publishing WABS. */
 export function validateVersionMetadata(pluginId, version) {
   if (version.execution !== undefined) {
+    assert.ok(Array.isArray(version.cancellation?.workflows), 'Declare cancellation.workflows, using [] for no workflows');
     const { environments, version: contract } = version.execution;
     const allowed = ['background','console','integration','self','private','group','community'];
     assert.ok(contract === 1 && Array.isArray(environments) && environments.length && environments.every(e => allowed.includes(e))

@@ -104,7 +104,14 @@ group. Declare `kind: "bot"` in the package and runtime manifests. Include
 the same `execution` declaration there and in the WABS version metadata.
 
 ```json
-{ "coreApiRange": "^0.3.98", "execution": { "version": 1, "environments": ["self"] } }
+{
+  "coreApiRange": "^0.3.98",
+  "execution": { "version": 1, "environments": ["self"] },
+  "cancellation": { "workflows": [] },
+  "dependencies": [],
+  "integrations": [],
+  "memberSubscriptions": []
+}
 ```
 
 Choose only the environments the plugin handles. The available values are
