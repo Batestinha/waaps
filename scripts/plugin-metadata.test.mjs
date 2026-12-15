@@ -219,3 +219,11 @@ test('settings sections may name the page they share, as WABP reads it', async (
   assert.doesNotThrow(withPage('x'.repeat(60)));
   for (const page of ['', ' ', 'x'.repeat(61), 3]) assert.throws(withPage(page));
 });
+
+test('independent plugins declare environments without requiring a group or command', () => {
+  const validate = (environments, coreApiRange = '^0.3.98') =>
+    validateVersionMetadata('example.notes', { coreApiRange, execution: { version: 1, environments } });
+  for (const environment of ['self', 'private', 'background', 'integration', 'console', 'group', 'community']) validate([environment]);
+  for (const invalid of [[], ['private', 'private'], ['unknown']]) assert.throws(() => validate(invalid));
+  assert.throws(() => validate(['background'], '^0.3.97'));
+});

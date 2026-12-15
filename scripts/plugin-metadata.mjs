@@ -81,6 +81,15 @@ export function validateMemberSubscriptions(pluginId, version, { required = fals
 
 /** Validate metadata which can cause host actions before publishing WABS. */
 export function validateVersionMetadata(pluginId, version) {
+  if (version.execution !== undefined) {
+    const { environments, version: contract } = version.execution;
+    const allowed = ['background','console','integration','self','private','group','community'];
+    assert.ok(contract === 1 && Array.isArray(environments) && environments.length && environments.every(e => allowed.includes(e))
+      && new Set(environments).size === environments.length, 'Invalid execution environments');
+    const range = /^(?:[~^]|>=)?(\d+)\.(\d+)\.(\d+)$/.exec(version.coreApiRange);
+    assert.ok(range && (+range[1] > 0 || +range[2] > 3 || (+range[2] === 3 && +range[3] >= 98)),
+      'Execution v1 requires minimum Core API 0.3.98');
+  }
   if (version.operationCatalogVersion === 1) {
     const commands = (version.commands ?? []).map(command => command.trim().toLowerCase());
     assert.equal(new Set(commands).size, commands.length, 'Operation routes must be unique');

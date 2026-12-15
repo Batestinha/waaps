@@ -96,3 +96,19 @@ preserved when retiring the old signing metadata.
 ### Plugin language sources
 
 Publish the source-language text in the runtime manifest’s `defaultMessages`. WABP distributes target wording in its language packs. During release validation, pass a JSON projection of `pluginId`, `messageNamespace`, `descriptionKey`, `defaultMessages` and the package’s `operatorConsole.controls` declarations from the built package to `npm run check:language-source -- source.json`. The validator also accepts standard input. The SDK parser checks conditional syntax and verifies the variables used by each declared message. Empty optional template lines are supported.
+
+## Plugins without groups
+
+For WABP Core API 0.3.98 and later, a plugin may run entirely outside a
+group. Declare `kind: "bot"` in the package and runtime manifests. Include
+the same `execution` declaration there and in the WABS version metadata.
+
+```json
+{ "coreApiRange": "^0.3.98", "execution": { "version": 1, "environments": ["self"] } }
+```
+
+Choose only the environments the plugin handles. The available values are
+`self`, `private`, `group`, `community`, `background`, `console` and `integration`.
+Existing packages keep their original manifests. Publish a new immutable
+version when adding the contract. The SDK's BotExecutionContext supplies
+the authorised bot, unit, profile and optional interaction.
