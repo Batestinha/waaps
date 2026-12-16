@@ -40,6 +40,978 @@
       "withdrawnAt": "2026-11-30T14:15:00Z",
       "approvedBy": "e3 (lane coordinator, user's 11-22 withdrawal procedure)",
       "approval": "https://github.com/Batestinha/wabs/pull/64"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.5.4",
+      "checksumSha256": "8eb35c1e6f5a72f8c424a2b6d9efd1ddc3b17ab252a5dfe08a8f9e5f918766fb",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.5.3",
+      "checksumSha256": "b50e3260332acc383720ddddfc462ffe3bee6878b6c0e6639b9b5cdd5c068c84",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.5.2",
+      "checksumSha256": "8e1c33028dffd1d142667726b02f926bc6c979d346d90a66ed994144ba240c86",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.5.1",
+      "checksumSha256": "1f694fe03909b4a57b2e211a70eee9a61e6132749071ec779c7135ecb05c5263",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.5.0",
+      "checksumSha256": "ae2c61bcb3f8e83d621c66a578ad39e63823b36be11c20fd4c8082dfe2d099cc",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.4.1",
+      "checksumSha256": "fddb977ccbbf39c8dad512a71e1cd1633760390e987a229174c3cf938c3f85fa",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.4.0",
+      "checksumSha256": "420596375cf3ede7b3ae6d07204a946f48cfa2b278ea32860136bce8eca60ea9",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.3.0",
+      "checksumSha256": "aa26b9f5786f05770c7f41ee2691e646bba587c63c0e064e7811d72001435c85",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.2.0",
+      "checksumSha256": "2f055011a124e3a9864d11666b22f538846b50b43eba5c9d3a5daf2b707e1d09",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.1.2",
+      "checksumSha256": "414b49a96e1768e1dd4a14c142be1582d87392b25d8baa6561976655f58390d4",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.1.0",
+      "checksumSha256": "820600198557db5597d1f34127dc2483c299731a8e03297fcef311107da63e3e",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.0.8",
+      "checksumSha256": "2edebd502b4ad458c7e0a7344f81168285697e8cc6357e93952cf091b297b8ac",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.0.3",
+      "checksumSha256": "9eab8d5c8e4f639d418f7611cd50e15e392270fa6a4e7c66e9b30e958c51c1b3",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.0.2",
+      "checksumSha256": "e28d0bca824fc8f641c6b3e03f7a8f77c9990a4d5a5bfc4e6cda637b0e334082",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.0.1",
+      "checksumSha256": "ce57f2188c46df978b102d434f4213fe8282bfb1fe905440ff74ea57bb25d152",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-admin",
+      "version": "1.0.0",
+      "checksumSha256": "630ce61c35abf0b12837f825e338287acb45df85472432bc2fb9f9b21fdffc29",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.32.0",
+      "checksumSha256": "85681e6649e8a31ae620a51ed34f603467cace737e80afa08627514c1f0acbcf",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.31.1",
+      "checksumSha256": "31e1dcdf4cccf95517fc55f53da5dfbad646790406f2b53602280848ed5c5d68",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.31.0",
+      "checksumSha256": "babe35f4aa9bfd34d46a38918c86f2048329ef0c38b107963fb7d2e08c5c4383",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.30.0",
+      "checksumSha256": "09e1126eac25ce1e04cdba425ef7f5a50845bb4e4f8ab589e6ee9700d5f9d595",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.28.0",
+      "checksumSha256": "f5dfa03949e3e8a6458d9347346f6859be51f25e10a0f506d123127080be0f99",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.27.0",
+      "checksumSha256": "47616808fa0532d6e3ed3bc892078db3c5636c4cd012493b5f30f06681048d9e",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.26.3",
+      "checksumSha256": "7549e0707f3f47d81141b66a6506990fe24f7bca2fe9f44e769217f57e35ad06",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.26.2",
+      "checksumSha256": "a8fe360026cfda5ee76833e0688f16966a7941d540d3b28e2c21bf1d0686b122",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.26.1",
+      "checksumSha256": "730a772f35f5b37ff8c1d21359373cd52f95123628b6dd2dc15a221cdeb6c2b2",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.26.0",
+      "checksumSha256": "a8d4ed56c5441b3ff4627d732399d378bc983a459c9783bb8008f105a69d1da4",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.9",
+      "checksumSha256": "7813d2f476b8067b59e7e592aee1bf8efd9442c484c6b6e547fff3b8e56b0ec4",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.8",
+      "checksumSha256": "f856e9e84f77242ece1cdd2afa02218cc6f581f3d00ebcd81a985ba64b0335e0",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.7",
+      "checksumSha256": "e92194a5f54717d4492ad37d957d810487e9f6d71cdae46f08e34c47a0313111",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.6",
+      "checksumSha256": "e47d5431865f25ae8e075a74e2e1783d0bf2a0dfd482806d88cd4609dd31afea",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.3",
+      "checksumSha256": "0e49d9d19553d389354e827eb986ee33a5348fb9bd839450e6d9b2e60a77676e",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.2",
+      "checksumSha256": "1491fe388b6fedc2cba556fad546bf2b4f513f42657beacccfb57ff2775afa48",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.1",
+      "checksumSha256": "644ff1c7938fcd9d27dc1a18ff95bb564bc4c7536d89637fe80c495e55382147",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.25.0",
+      "checksumSha256": "08866716790951e90ba03c0b4109ec29c301def658fecf845fcb28e557fb4bc3",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.24.2",
+      "checksumSha256": "82204d97156debea16f2d2ce7144a7cc66785c0671d4f396fa6b4a542050cafa",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.24.1",
+      "checksumSha256": "a275fd01bce48822cc8536a70d0c6b6fbb211a2a607b1a48221a4c6c8286cb2c",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.24.0",
+      "checksumSha256": "2ccc727f2cfa9aaeb1dbb70ab91d71e375bc8a0e2251a59919d80ab18f431e02",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.23.0",
+      "checksumSha256": "8dc06d728b27bebb90f3abaa666c0257e9ac3b0f2cef2738fe526e2a214b0d06",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.22.3",
+      "checksumSha256": "bccddd6a86154737362b78c424157b1d8c349b8db7cbc68e219352a04f0a821e",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.22.2",
+      "checksumSha256": "27c6a6a24ccd3d1aa5f37e67682eaa78997a69c7935bda4a042c147707fc6615",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.22.1",
+      "checksumSha256": "f6bef7d8d6ed103880a7d38e6900705b31c9ae7a4ba828ffd3ddffa54c3bde19",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.22.0",
+      "checksumSha256": "03a804dafde62989080090bffad779ef57f6274da1080f7ef30682da8837db5d",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.21.0",
+      "checksumSha256": "99c1edc46e009ea53700b01241e03613c0add0ada8d66d1e7204435f9621d54c",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.20.2",
+      "checksumSha256": "52a0212e161ace683304a4f1bf5f9b7f14821dfdbd76b3a0341396c0452b3083",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.20.1",
+      "checksumSha256": "0554ffaab3ca5b9340acf6ddfcf07379fa86522a345377d03c4ce00080914f1f",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.20.0",
+      "checksumSha256": "b9dde5cd717ef415e1eda0481cce347c0982c8fbf18d4cd89d37adfc94ca8701",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.19.3",
+      "checksumSha256": "aae6465135a9872ff681e89fbb65c8ea559b9afc137a9b4a1c5360a2d0721cd3",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.19.2",
+      "checksumSha256": "710d81d5e8af4e3ed3a14e913c9342f9f714f4d0d7225054a6d8aa736eed58eb",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.19.1",
+      "checksumSha256": "1e4dc973095ff6f1274f45149b62edc374a1fd5186206cea981181151b0a0389",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.19.0",
+      "checksumSha256": "c9cf68c120fa77fb8bbd993dcd61e8434cf7f4e31cb7fdf47c0ac1e77d417fb3",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.18.0",
+      "checksumSha256": "db1b416c541e689408dc80891fd9c4b2e087d38d2f22a64f28934d8d1527f0f9",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.17.6",
+      "checksumSha256": "717d6995189c0b29712772b0b12d9426aad2d7b477da77ddf83b77c233fc285c",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.17.1",
+      "checksumSha256": "89500cfd7ffd5ea50beb189e9ef2a56478a62e3c45f6300cc487f1eac9aa22a9",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.17.0",
+      "checksumSha256": "7454789418e9460f8d2ba0c919d78e331214618b8be2f7cb8342f2410200de14",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.16.2",
+      "checksumSha256": "daa1ef063f9f60df4c3b7e89f7d81e84af323b936f0f07903de67f44490dca8b",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.16.1",
+      "checksumSha256": "bf5fb1568a1579cb72f5324f5e981d131ba865b4e3b14f6f970a938c7763f221",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.16.0",
+      "checksumSha256": "85697cf24deaf95bd00569872bd2fcc48df8828e3f02ee957832cc415db8c778",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.15.1",
+      "checksumSha256": "fa9d6d34f5afb15f56ae3862f4c83842b3388d821b54b49fff26586bdf9d6ad2",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-events",
+      "version": "0.15.0",
+      "checksumSha256": "5b4cc2b1150c47be144c9ebc0a567a01902fd1940a4fadcf60a289db92e237ac",
+      "reason": "Retired identity. Use official.event-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-governance",
+      "version": "0.1.0",
+      "checksumSha256": "7113c13415ce54d55e39efafeda3afb43d687e7cc98b724f40bf55765bda2676",
+      "reason": "Retired identity. Use official.community-governor instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.8",
+      "checksumSha256": "2682cb89adebecf648ebe592894ee57511f7f0812840a7c0e5a96c8dc7eeaa33",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.7",
+      "checksumSha256": "132b4dc79936381bcb67b9433e5f0357517ddc90cd8ca1812134daf411867787",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.6",
+      "checksumSha256": "8330840cf9c8af2671ecac33968a7030ae8c5693b066a2a3685c6465ac8f4e80",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.5",
+      "checksumSha256": "1b5e6e7d6b5c0df9a71bbc06ce6a14083a2765d8e1a87b67e48311fb74d219f3",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.4",
+      "checksumSha256": "cba62bb427237bcdd03a09c91fd818c0225940ab8e955a4b505e9899f21be34c",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.3",
+      "checksumSha256": "22a15e75ad63e0ad8825c921936fe01c02c853850addae871444cfa753a27c55",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.2",
+      "checksumSha256": "430953c62a2f38884ac736c02edb0d5f3fb62b668a9a01dbe182ab079cee3cce",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-permanent-member-tag",
+      "version": "0.1.1",
+      "checksumSha256": "db4fca2ee35c499a5e11e2d392d13c5c033c9717e4d7de487e7021fccf4b0d68",
+      "reason": "Retired identity. Use official.sticky-member-tags instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-subgroups",
+      "version": "0.1.4",
+      "checksumSha256": "a590e955190d91e1261f706c8cc6e62442598be594e3aa186546d72ca074632d",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-subgroups",
+      "version": "0.1.2",
+      "checksumSha256": "9b1b1cb3cb2a8217093f927c04665142ba6a3341e0405bbf30e50574697494c8",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.community-subgroups",
+      "version": "0.1.1",
+      "checksumSha256": "05dc5a8327a0b01280e207e4102752c854597b5f1ddfd2abfc5d6d861174e880",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.moderation",
+      "version": "0.2.2",
+      "checksumSha256": "5c81c69510d4ada514c32ae7cae1d57a0839fda7721bd004422b0a14e45d4f20",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.moderation",
+      "version": "0.2.1",
+      "checksumSha256": "e368250ab3427310c0315b4afbdbe35f8d4cff920c311862b5f7f45fbb136d11",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.moderation",
+      "version": "0.2.0",
+      "checksumSha256": "b0b9c6bd3d2c48a3a74b5cdf4d26feef8a6df73370e49c8397f679049a7487d5",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.moderation",
+      "version": "0.1.1",
+      "checksumSha256": "78151b084eec8aafaedd8ee4fab91977c3aa4ca0916e47a7c3d95dbc996a43e5",
+      "reason": "Retired identity. Use official.admin-assistant instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.11.0",
+      "checksumSha256": "5d44b27bcb945a205c8cbd21204bea520813498e2cd05791c2991139f7d12ee4",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.10.0",
+      "checksumSha256": "a0668d31323ee7730cf253f5648011f2085139bc3b14e482add734360218028f",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.9.0",
+      "checksumSha256": "6be6be11ee9073d951aca4aaf4990717891da6b9dde95d88350f3e074ff0c403",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.6",
+      "checksumSha256": "a8113f352f253703d034d68b26333de4639ed6b4881a770730368dac625d1837",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.5",
+      "checksumSha256": "9cdb67a32c865a309fc8f06a956e9d8bef65607e9d697f3fbc1f03c2e4b60a36",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.4",
+      "checksumSha256": "74130434359cc2599889c3c97163a2bdaee7f396cb310369a5b16143b15befb8",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.3",
+      "checksumSha256": "e95ed64c3aee498c4d8daca651ebcb44c11281b458d0e24e1f138495877dbc74",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.2",
+      "checksumSha256": "26be5b28f359a3020f54452372d0e3f53dd7e74c90c166bfe34dc14dc7bb39b2",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.1",
+      "checksumSha256": "619b436dcad755d804896d95b95a458ee1241e6c57527fcb4afee51d8ac6a472",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.8.0",
+      "checksumSha256": "4d42be725d65ba7daead2b1ba286664bfaa23b9cc86a1314674161d887174784",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.7.1",
+      "checksumSha256": "4d3e41cc62158703d2f7c4f6c4e43000578027aa7045d287ad85cd227f3561e1",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.7.0",
+      "checksumSha256": "310e523d5c87b701c3faff553c81729453461dbe94789a5acfbad0f3a379b05a",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.6.1",
+      "checksumSha256": "b68ed4f34c1de13f5f254622ca490b856bb1e9cc761b2742547764edb7f9cb07",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.6.0",
+      "checksumSha256": "bfa11f97de9be212820705446b70c389ad2471bb7c3cb381227ae7370c93ebda",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.5.2",
+      "checksumSha256": "293213e006c06ffbd7bfb7be73af7d05214c61e2066b83308be751d8b6d72a39",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.5.1",
+      "checksumSha256": "df26b1a7f6cf1f89d51c774517bbfef4e9cd996269109237b937c53dc22a1461",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.5.0",
+      "checksumSha256": "37a109e002c0e274d96541f8f6c3ba8f82398b1a00302892fc71a776182574a3",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.4.4",
+      "checksumSha256": "6872e9a611d3efd5d375f111194f433809d50cce3309f0b49b4bf314d6a089e6",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.send-group-history",
+      "version": "0.4.3",
+      "checksumSha256": "4f3bc48d7e06eb6fd973ba001691d79b75ac804534502b136536a5123037ed29",
+      "reason": "Retired identity. Use official.archive-courier instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-calendar",
+      "version": "1.1.1",
+      "checksumSha256": "3cca32612a0a4340174d5d9173daa25287b0ea4d376b657dbd63f8603e23a3f9",
+      "reason": "Retired identity. Use official.calendar instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-calendar",
+      "version": "1.1.0",
+      "checksumSha256": "00bc35b2d80a348760e3d8246cd747f0fbd355c67787e03ad183aa8be01f4b00",
+      "reason": "Retired identity. Use official.calendar instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-calendar",
+      "version": "1.0.2",
+      "checksumSha256": "ef681b35989a5265687d587db0402ed6db4a9c2cb6689a6095c73da35cfe1a04",
+      "reason": "Retired identity. Use official.calendar instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-calendar",
+      "version": "1.0.1",
+      "checksumSha256": "c9adcdd407295cc7ad25fc38e8c065fed616679135763b02af7068bfa5810be5",
+      "reason": "Retired identity. Use official.calendar instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-calendar",
+      "version": "1.0.0",
+      "checksumSha256": "857c5dc8113e4369719a64f16e9b6173ad13cb61de7942a45d2695557ef6f7c5",
+      "reason": "Retired identity. Use official.calendar instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.8.12",
+      "checksumSha256": "7979e92371e93e6043665ff8f53af41e847fda449f106941ffa00159e0415c1e",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.8.11",
+      "checksumSha256": "1a5196b6d9dd40cb4ae04d69fbe230be136d8f1928837a0dec1a89c5b9d52bd5",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.8.10",
+      "checksumSha256": "3a49a27a6723db3fdb33f97030f0bf5502d5ea5d2eceaeb8e63ab320bb1f4934",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.8.9",
+      "checksumSha256": "d3747fb39e608e4abe08d1158f93d153e153ba563242484bb07fad9d91c816de",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.8.8",
+      "checksumSha256": "a3bfdea7f1e6f9e5baa81fa3e22fc0c5a04ac3612192c7e9e61d7e034011f586",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.8.7",
+      "checksumSha256": "c56147339f28d39a8ac5e61bebaf8170f06849f4b05e60482b7b5778fc7e157c",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.7.1",
+      "checksumSha256": "2f1f2ad4ea40a462c98b00e809c6751ab9ea788c0697708487055f1e3d60514d",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.7.0",
+      "checksumSha256": "e835f1f01c9da73a9a2b09b1e0823f1710cb218cc701d9374dee4690c62d4f6a",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.workspace-connector",
+      "version": "0.6.1",
+      "checksumSha256": "947a97c660baeb18ca206b594d48bba30fd5bec0a2653666867906f188ffca70",
+      "reason": "Retired identity. Use official.integration-manager instead. Independent installation conflicts with the successor or its migration path.",
+      "withdrawnAt": "2026-12-16T11:05:18.107Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/215"
     }
   ]
 }

@@ -119,3 +119,20 @@ Choose only the environments the plugin handles. The available values are
 Existing packages keep their original manifests. Publish a new immutable
 version when adding the contract. The SDK's BotExecutionContext supplies
 the authorised bot, unit, profile and optional interaction.
+
+## Retired plugin identities
+
+Install the successor shown below. Existing data and historical service names
+are handled by WAAP's migration adapters. The former IDs cannot be reused.
+
+| Former official plugin ID | Current official plugin ID |
+| --- | --- |
+| community-admin | admin-assistant |
+| community-events | event-manager |
+| community-governance | community-governor |
+| community-permanent-member-tag | sticky-member-tags |
+| community-subgroups | admin-assistant |
+| moderation | admin-assistant |
+| send-group-history | archive-courier |
+| workspace-calendar | calendar |
+| workspace-connector | integration-manager |
