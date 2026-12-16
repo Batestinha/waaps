@@ -1,0 +1,1584 @@
+{
+  "pluginId": "official.nl-assistant",
+  "name": "AI Assistant",
+  "description": "Answers questions, explains available commands and proposes actions with confirmation.",
+  "author": {
+    "name": "Batestinha",
+    "url": "https://github.com/Batestinha"
+  },
+  "trust": "official",
+  "category": "productivity",
+  "tags": [
+    "assistant",
+    "ai",
+    "commands"
+  ],
+  "homepageUrl": "https://github.com/Batestinha/waap-plugin-nl-assistant",
+  "docsUrl": "https://github.com/Batestinha/waap-plugin-nl-assistant#readme",
+  "repository": "https://github.com/Batestinha/waap-plugin-nl-assistant",
+  "license": "MIT",
+  "dataStored": [
+    "Profile configuration, per-person access and quota settings, conversation context, approved tasks, personality feedback and audit records."
+  ],
+  "versions": [
+    {
+      "hostContracts": [
+        {
+          "contract": "host.conversation.v1"
+        },
+        {
+          "contract": "host.workflow-caller.assistant.v1"
+        }
+      ],
+      "version": "1.0.0",
+      "aiTasks": [
+        {
+          "id": "reply",
+          "operation": "text",
+          "requirement": "optional",
+          "tier": "balanced",
+          "descriptionKey": "official.nl-assistant.help.ask.summary"
+        },
+        {
+          "id": "classify-humour",
+          "operation": "structured",
+          "requirement": "optional",
+          "tier": "fast",
+          "descriptionKey": "official.nl-assistant.ai.humour"
+        }
+      ],
+      "coreApiRange": "^0.3.99",
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": "^1.0.0",
+          "description": "Offers eligible group administrative actions."
+        },
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": "*",
+          "description": "Offers workflows for editing and cancelling events."
+        },
+        {
+          "pluginId": "official.poll-assistant",
+          "versionRange": "*",
+          "description": "Lets members create polls through the assistant."
+        },
+        {
+          "pluginId": "official.weather",
+          "versionRange": "*",
+          "description": "Answers questions about current conditions and forecasts."
+        }
+      ],
+      "commands": [
+        "/assistant status",
+        "/assistant on",
+        "/assistant off",
+        "/assistant config",
+        "/assistant personality",
+        "/assistant quota"
+      ],
+      "help": {
+        "featureId": "assistant",
+        "titleKey": "official.nl-assistant.help.feature.title",
+        "summaryKey": "official.nl-assistant.help.feature.summary",
+        "order": 10,
+        "aliases": [
+          "Assistente de linguagem natural",
+          "Assistente",
+          "Natural Language Assistant",
+          "ai",
+          "chat",
+          "questions"
+        ],
+        "topics": [
+          {
+            "topicId": "ask-assistant",
+            "titleKey": "official.nl-assistant.help.ask.title",
+            "summaryKey": "official.nl-assistant.help.ask.summary",
+            "order": 10,
+            "instructionKeys": [
+              "official.nl-assistant.help.ask.private",
+              "official.nl-assistant.help.ask.privateContinue",
+              "official.nl-assistant.help.ask.groupStart",
+              "official.nl-assistant.help.ask.groupContinue",
+              "official.nl-assistant.help.ask.confirmation",
+              "official.nl-assistant.help.ask.cancel",
+              "official.nl-assistant.help.ask.help"
+            ],
+            "exampleKeys": [
+              "official.nl-assistant.help.ask.example.group",
+              "official.nl-assistant.help.ask.example.private"
+            ],
+            "keywords": [
+              "ask",
+              "mention",
+              "reply",
+              "private",
+              "conversation"
+            ],
+            "availability": {
+              "invocation": "either",
+              "requiredAccessPlane": "group_member",
+              "permission": "assistant.allowed",
+              "requiresCurrentManagedGroupMembership": true,
+              "currentManagedGroupMembershipMode": "effective_scope",
+              "allowCurrentManagedGroupMemberConfigPath": "access.allowScopeMemberMentions",
+              "requiredConfigBooleanPath": "enabled"
+            },
+            "configBooleanInstructions": [
+              {
+                "configPath": "allowCommandExecution",
+                "trueKey": "official.nl-assistant.help.ask.executionEnabled",
+                "falseKey": "official.nl-assistant.help.ask.executionDisabled"
+              }
+            ]
+          },
+          {
+            "topicId": "manage-assistant",
+            "titleKey": "official.nl-assistant.help.manage.title",
+            "summaryKey": "official.nl-assistant.help.manage.summary",
+            "order": 20,
+            "commands": [
+              "/assistant status",
+              "/assistant on",
+              "/assistant off",
+              "/assistant config",
+              "/assistant personality",
+              "/assistant quota"
+            ],
+            "instructionKeys": [
+              "official.nl-assistant.help.manage.instruction"
+            ],
+            "exampleKeys": [
+              "official.nl-assistant.help.manage.example"
+            ],
+            "keywords": [
+              "status",
+              "enable",
+              "disable",
+              "configuration",
+              "quota"
+            ],
+            "availability": {
+              "invocation": "group_only",
+              "permission": "plugin.configure"
+            }
+          }
+        ]
+      },
+      "memberSubscriptions": [],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.nl-assistant.ask",
+          "action": "assistant.allowed",
+          "title": "Ask the assistant",
+          "description": "Start and continue a conversation with the assistant.",
+          "titleKey": "official.nl-assistant.help.ask.title",
+          "descriptionKey": "official.nl-assistant.help.ask.summary",
+          "defaultAccess": "explicit",
+          "requiresScopeMembership": true,
+          "allowScopeMembersConfigPath": "access.allowScopeMemberMentions"
+        }
+      ],
+      "eventSubscriptions": [
+        "message",
+        "plugin.job"
+      ],
+      "requiredPermissions": [
+        "plugin.configure",
+        "assistant.allowed"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [
+        "reflect-on-reply"
+      ],
+      "cancellation": {
+        "workflows": [
+          {
+            "id": "assistant-run",
+            "description": "In-flight assistant model runs and pending assistant tool approvals.",
+            "mode": "core-owned",
+            "scope": "actor-chat",
+            "commands": [],
+            "cancellableStates": [
+              "running",
+              "pending-approval"
+            ],
+            "terminalStates": [
+              "completed",
+              "cancelled",
+              "failed"
+            ],
+            "effects": [
+              "abort-run",
+              "clear-pending-tool-approval"
+            ]
+          }
+        ]
+      },
+      "assistant": {
+        "summary": "Natural-language assistant that answers scoped operations questions and can call audited runtime tools from supplied context.",
+        "useCases": [
+          "Answer what the bot can do in the current group or platform scope.",
+          "Explain why a plugin capability is unavailable.",
+          "Call safe read-only tools and request confirmation for elevated runtime tools.",
+          "Look up current public pages and files when web search is enabled for the scope."
+        ],
+        "prerequisites": [
+          "enabled=true in the target scope.",
+          "External natural-language behavior uses the ordered assistant account list: API accounts for OpenAI, Anthropic, Google Gemini, OpenRouter, and Ollama, and subscription accounts for OpenAI and Anthropic.",
+          "Elevated tool execution still goes through confirmation, permissions, capability checks, and audit."
+        ],
+        "limitations": [
+          "The assistant should only use supplied runtime context and tool results and must not claim changes were applied before tool execution.",
+          "Web search is off until the scope enables it and the bot has the chosen service configured. Keyed services need their own key. SearXNG needs its own address. It returns links and snippets and does not download files.",
+          "Assistant self-configuration, permission administration, owner/subowner administration, and plugin lifecycle mutations are not assistant-executable."
+        ],
+        "workflows": [
+          {
+            "intent": "assistant_status",
+            "description": "Inspect whether assistant replies, confirmation, execution, and model provider are enabled.",
+            "commands": [
+              "/assistant status"
+            ]
+          },
+          {
+            "intent": "assistant_configure",
+            "description": "Enable, disable, or configure assistant behavior for the scope.",
+            "commands": [
+              "/assistant on",
+              "/assistant off",
+              "/assistant config"
+            ]
+          },
+          {
+            "intent": "assistant_quota",
+            "description": "Inspect or override assistant request quotas for a user.",
+            "commands": [
+              "/assistant quota"
+            ]
+          }
+        ]
+      },
+      "operatorConsole": {
+        "controls": [
+          {
+            "id": "plugin.official.nl-assistant.enabled",
+            "label": "Enabled",
+            "description": "Enable the assistant in this Bot Profile.",
+            "section": "General",
+            "order": 10,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Enable the assistant in this Bot Profile.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "enabled"
+          },
+          {
+            "id": "plugin.official.nl-assistant.personalMessages",
+            "label": "Personal conversations",
+            "description": "Answer in self-chat and private-only profiles without group access or administrative tools.",
+            "section": "General",
+            "order": 15,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Answer in self-chat and private-only profiles without group access or administrative tools.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "personalMessages"
+          },
+          {
+            "id": "plugin.official.nl-assistant.respondToMentions",
+            "label": "Group mention replies",
+            "description": "Respond in group chat when the bot is mentioned. A plain mention starts a new assistant thread; a mention plus a reply to a bot assistant message continues from the quoted point.",
+            "section": "General",
+            "order": 20,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Respond in group chat when the bot is mentioned. A plain mention starts a new assistant thread; a mention plus a reply to a bot assistant message continues from the quoted point.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "respondToMentions"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.tone",
+            "label": "Base style and tone",
+            "description": "Choose the overall tone of replies.",
+            "section": "Personality",
+            "order": 47,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Default"
+                },
+                {
+                  "value": "conversational",
+                  "label": "Conversational"
+                },
+                {
+                  "value": "professional",
+                  "label": "Professional"
+                },
+                {
+                  "value": "direct",
+                  "label": "Direct"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose the overall tone of replies.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.tone"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.warmth",
+            "label": "Warmth",
+            "description": "Choose how friendly replies sound.",
+            "section": "Personality",
+            "order": 48,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Default"
+                },
+                {
+                  "value": "reserved",
+                  "label": "Reserved"
+                },
+                {
+                  "value": "balanced",
+                  "label": "Balanced"
+                },
+                {
+                  "value": "warm",
+                  "label": "Warm"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose how friendly replies sound.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.warmth"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.enthusiasm",
+            "label": "Enthusiasm",
+            "description": "Choose how upbeat replies sound.",
+            "section": "Personality",
+            "order": 49,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Default"
+                },
+                {
+                  "value": "understated",
+                  "label": "Understated"
+                },
+                {
+                  "value": "balanced",
+                  "label": "Balanced"
+                },
+                {
+                  "value": "upbeat",
+                  "label": "Upbeat"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose how upbeat replies sound.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.enthusiasm"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.emoji",
+            "label": "Emoji",
+            "description": "Choose how often replies use emoji.",
+            "section": "Personality",
+            "order": 50,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Default"
+                },
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "sparingly",
+                  "label": "Sparingly"
+                },
+                {
+                  "value": "helpful",
+                  "label": "When helpful"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose how often replies use emoji.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.emoji"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.visuals",
+            "label": "Visual answers",
+            "description": "Prefer chart images for useful numeric comparisons, with a readable text answer.",
+            "section": "Personality",
+            "order": 51,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Standard"
+                },
+                {
+                  "value": "prefer",
+                  "label": "Prefer visuals"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Prefer chart images for useful numeric comparisons, with a readable text answer.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.visuals"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.headings",
+            "label": "Headings",
+            "description": "Choose how often replies use short, bold section headings.",
+            "section": "Personality",
+            "order": 52,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "sparingly",
+                  "label": "Sparingly"
+                },
+                {
+                  "value": "often",
+                  "label": "Often"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose how often replies use short, bold section headings.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.headings"
+          },
+          {
+            "id": "plugin.official.nl-assistant.replyStyle.lists",
+            "label": "Lists",
+            "description": "Choose how often replies use bullets or numbered steps.",
+            "section": "Personality",
+            "order": 53,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "default",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "sparingly",
+                  "label": "Sparingly"
+                },
+                {
+                  "value": "often",
+                  "label": "Often"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose how often replies use bullets or numbered steps.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "replyStyle.lists"
+          },
+          {
+            "id": "plugin.official.nl-assistant.maxWorkflowTurns",
+            "label": "Task turn limit",
+            "description": "Maximum model turns before an unfinished task is saved and paused.",
+            "section": "Model",
+            "order": 115,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 1,
+              "max": 128
+            },
+            "ui": {
+              "helpText": "Maximum model turns before an unfinished task is saved and paused.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "maxWorkflowTurns"
+          },
+          {
+            "id": "plugin.official.nl-assistant.allowCommandExecution",
+            "label": "Allow command tool",
+            "description": "Allow the assistant to execute known slash commands through the normal parser, guard, access-plane checks, rate limits, response dispatch, and audit path. Unavailable or blocked command families are rejected.",
+            "section": "General",
+            "order": 40,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Allow the assistant to execute known slash commands through the normal parser, guard, access-plane checks, rate limits, response dispatch, and audit path. Unavailable or blocked command families are rejected.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "allowCommandExecution"
+          },
+          {
+            "id": "plugin.official.nl-assistant.access.allowScopeMemberMentions",
+            "label": "Every member may use the assistant",
+            "description": "Let current members of the groups covered by this Bot Profile use the assistant.",
+            "section": "General",
+            "order": 45,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Let current members of the groups covered by this Bot Profile use the assistant.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "access.allowScopeMemberMentions"
+          },
+          {
+            "id": "plugin.official.nl-assistant.acknowledgement.enabled",
+            "label": "Send acknowledgement",
+            "description": "Send a short quoted message when an assistant request is accepted.",
+            "section": "Replies",
+            "order": 50,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Send a short quoted message when an assistant request is accepted.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "acknowledgement.enabled"
+          },
+          {
+            "id": "plugin.official.nl-assistant.acknowledgement.delaySeconds",
+            "label": "Acknowledgement delay",
+            "description": "Seconds to wait before telling the requester the assistant is still thinking.",
+            "section": "Replies",
+            "order": 55,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 120
+            },
+            "ui": {
+              "helpText": "Seconds to wait before telling the requester the assistant is still thinking.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "acknowledgement.delaySeconds"
+          },
+          {
+            "id": "plugin.official.nl-assistant.model.provider",
+            "label": "Reply mode",
+            "description": "Choose how the assistant answers in this Bot Profile.",
+            "section": "Model",
+            "order": 60,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "deterministic",
+                  "label": "deterministic"
+                },
+                {
+                  "value": "accounts",
+                  "label": "accounts"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose how the assistant answers in this Bot Profile.",
+              "widget": "select",
+              "options": [
+                {
+                  "value": "deterministic",
+                  "label": "deterministic"
+                },
+                {
+                  "value": "accounts",
+                  "label": "accounts"
+                }
+              ]
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "model.provider"
+          },
+          {
+            "id": "plugin.official.nl-assistant.acknowledgement.text",
+            "label": "First acknowledgement text",
+            "description": "The first acknowledgement variant. The assistant shuffles this with any additional texts after the delay while a request is still unfinished. Leave all texts blank for the localized default.",
+            "section": "Replies",
+            "order": 70,
+            "configurable": true,
+            "schema": {
+              "type": "string",
+              "max": 500
+            },
+            "ui": {
+              "helpText": "The first acknowledgement variant. The assistant shuffles this with any additional texts after the delay while a request is still unfinished. Leave all texts blank for the localized default.",
+              "widget": "text",
+              "placeholder": "I received your request and started thinking.",
+              "multiline": true,
+              "templateDialect": "conditional-values-v2",
+              "templateMentions": {
+                "people": true,
+                "groups": true,
+                "all": true,
+                "targets": [
+                  {
+                    "id": "sender",
+                    "label": "Sender"
+                  },
+                  {
+                    "id": "currentGroup",
+                    "label": "Current group"
+                  }
+                ]
+              },
+              "templateActivation": "when-used",
+              "templateVariables": [
+                {
+                  "token": "senderDisplayName",
+                  "label": "Sender display name",
+                  "sampleValue": "Bruno"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "senderDisplayName",
+                  "label": "Sender display name",
+                  "sampleValue": "Bruno"
+                },
+                {
+                  "token": "isGroup",
+                  "label": "Group chat",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isPrivate",
+                  "label": "Private chat",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isMention",
+                  "label": "Mention request",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isDirect",
+                  "label": "Direct request",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isQuote",
+                  "label": "Quoted continuation",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                }
+              ],
+              "templateEmptyResult": "suppress"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "acknowledgement.text"
+          },
+          {
+            "id": "plugin.official.nl-assistant.acknowledgement.texts",
+            "label": "Additional acknowledgement texts",
+            "description": "Add up to 19 more acknowledgement variants. The assistant plays each configured text once in a shuffled cycle before repeating, and avoids repeating the same text at the cycle boundary.",
+            "section": "Replies",
+            "order": 75,
+            "configurable": true,
+            "schema": {
+              "type": "array",
+              "max": 19,
+              "items": {
+                "type": "string",
+                "max": 500
+              }
+            },
+            "ui": {
+              "helpText": "Add up to 19 more acknowledgement variants. The assistant plays each configured text once in a shuffled cycle before repeating, and avoids repeating the same text at the cycle boundary.",
+              "widget": "text",
+              "placeholder": "Another short acknowledgement",
+              "multiline": true
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "acknowledgement.texts"
+          },
+          {
+            "id": "plugin.official.nl-assistant.model.reasoningEffort",
+            "label": "Reasoning effort",
+            "description": "Auto chooses low effort for quick replies, medium for everyday questions and high for analysis or multi-step work. Account overrides take precedence.",
+            "section": "Model",
+            "order": 80,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "auto",
+                  "label": "Auto (by prompt)"
+                },
+                {
+                  "value": "minimal",
+                  "label": "minimal"
+                },
+                {
+                  "value": "low",
+                  "label": "low"
+                },
+                {
+                  "value": "medium",
+                  "label": "medium"
+                },
+                {
+                  "value": "high",
+                  "label": "high"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Auto chooses low effort for quick replies, medium for everyday questions and high for analysis or multi-step work. Account overrides take precedence.",
+              "widget": "select"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "model.reasoningEffort"
+          },
+          {
+            "id": "plugin.official.nl-assistant.model.turnTimeoutSeconds",
+            "label": "Model turn timeout",
+            "description": "Maximum seconds for one model turn before the durable worker retries it.",
+            "section": "Model",
+            "order": 90,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 180
+            },
+            "ui": {
+              "helpText": "Maximum seconds for one model turn before the durable worker retries it.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "model.turnTimeoutSeconds"
+          },
+          {
+            "id": "plugin.official.nl-assistant.maxQuestionLength",
+            "label": "Max question length",
+            "description": "Maximum accepted question length.",
+            "section": "Model",
+            "order": 110,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 1,
+              "max": 4000
+            },
+            "ui": {
+              "helpText": "Maximum accepted question length.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "maxQuestionLength"
+          },
+          {
+            "id": "plugin.official.nl-assistant.ambientContext.enabled",
+            "label": "Ambient context",
+            "description": "Include the latest group messages as optional candidate context when the assistant is prompted in the group. In a private chat the assistant always sees that chat's latest messages, photos included.",
+            "section": "Context",
+            "order": 120,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Include the latest group messages as optional candidate context when the assistant is prompted in the group. In a private chat the assistant always sees that chat's latest messages, photos included.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "ambientContext.enabled"
+          },
+          {
+            "id": "plugin.official.nl-assistant.ambientContext.maxMessages",
+            "label": "Ambient messages",
+            "description": "Maximum messages of the group, or of a private chat, supplied as optional assistant context. Messages are selected by count; their age is a relevance signal, not an exclusion rule.",
+            "section": "Context",
+            "order": 130,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 0,
+              "max": 200
+            },
+            "ui": {
+              "helpText": "Maximum messages of the group, or of a private chat, supplied as optional assistant context. Messages are selected by count; their age is a relevance signal, not an exclusion rule.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "ambientContext.maxMessages"
+          },
+          {
+            "id": "plugin.official.nl-assistant.ambientContext.maxMessageCharacters",
+            "label": "Ambient message length",
+            "description": "Maximum characters retained from each ambient message.",
+            "section": "Context",
+            "order": 140,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 1,
+              "max": 1000
+            },
+            "ui": {
+              "helpText": "Maximum characters retained from each ambient message.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "ambientContext.maxMessageCharacters"
+          },
+          {
+            "id": "plugin.official.nl-assistant.web.enabled",
+            "label": "Web search",
+            "description": "Let the assistant look up current public pages when the chat does not already contain the answer. Results are titles, links, and snippets. Off by default.",
+            "section": "Web search",
+            "order": 145,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Let the assistant look up current public pages when the chat does not already contain the answer. Results are titles, links, and snippets. Off by default.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "web.enabled"
+          },
+          {
+            "id": "plugin.official.nl-assistant.web.maxResults",
+            "label": "Web search results",
+            "description": "Maximum public pages returned by one search.",
+            "section": "Web search",
+            "order": 146,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 1,
+              "max": 8
+            },
+            "ui": {
+              "helpText": "Maximum public pages returned by one search.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "web.maxResults"
+          },
+          {
+            "id": "plugin.official.nl-assistant.web.maxSearchesPerRun",
+            "label": "Web searches per reply",
+            "description": "Maximum searches the assistant may run while answering one message.",
+            "section": "Web search",
+            "order": 147,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 1,
+              "max": 4
+            },
+            "ui": {
+              "helpText": "Maximum searches the assistant may run while answering one message.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "web.maxSearchesPerRun"
+          },
+          {
+            "id": "plugin.official.nl-assistant.quota.enabled",
+            "label": "Quota enabled",
+            "description": "Enable assistant quota enforcement and usage metering for external model providers.",
+            "section": "Quota",
+            "order": 160,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Enable assistant quota enforcement and usage metering for external model providers.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "quota.enabled"
+          },
+          {
+            "id": "plugin.official.nl-assistant.quota.mode",
+            "label": "Quota mode",
+            "description": "Choose whether external-provider quota breaches block requests or only write audit records.",
+            "section": "Quota",
+            "order": 170,
+            "configurable": true,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "enforce",
+                  "label": "enforce"
+                },
+                {
+                  "value": "audit",
+                  "label": "audit"
+                }
+              ]
+            },
+            "ui": {
+              "helpText": "Choose whether external-provider quota breaches block requests or only write audit records.",
+              "widget": "segmented"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "quota.mode"
+          },
+          {
+            "id": "plugin.official.nl-assistant.quota.accountDailyLimit",
+            "label": "Account daily limit",
+            "description": "Daily external-provider assistant requests per account.",
+            "section": "Quota",
+            "order": 180,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 0,
+              "max": 1000000
+            },
+            "ui": {
+              "helpText": "Daily external-provider assistant requests per account.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "quota.accountDailyLimit"
+          },
+          {
+            "id": "plugin.official.nl-assistant.quota.accountMonthlyLimit",
+            "label": "Account monthly limit",
+            "description": "Monthly external-provider assistant requests per account.",
+            "section": "Quota",
+            "order": 190,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 0,
+              "max": 10000000
+            },
+            "ui": {
+              "helpText": "Monthly external-provider assistant requests per account.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "quota.accountMonthlyLimit"
+          },
+          {
+            "id": "plugin.official.nl-assistant.quota.scopeDailyLimit",
+            "label": "Bot Profile daily limit",
+            "description": "Limit daily assistant requests sent to an external provider in this Bot Profile. Leave blank for no limit at this level.",
+            "section": "Quota",
+            "order": 200,
+            "configurable": true,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 0,
+              "max": 1000000
+            },
+            "ui": {
+              "helpText": "Limit daily assistant requests sent to an external provider in this Bot Profile. Leave blank for no limit at this level.",
+              "widget": "number"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "quota.scopeDailyLimit"
+          },
+          {
+            "id": "plugin.official.nl-assistant.audit.storeQuestionText",
+            "label": "Store question text",
+            "description": "Store assistant question text for audit. This has privacy impact.",
+            "section": "General",
+            "order": 210,
+            "configurable": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "helpText": "Store assistant question text for audit. This has privacy impact.",
+              "widget": "toggle"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "audit.storeQuestionText"
+          },
+          {
+            "id": "plugin.official.nl-assistant.failure.text",
+            "label": "Failure text",
+            "description": "Message sent when the assistant provider or runtime call fails. Leave blank for the localized default.",
+            "section": "Replies",
+            "order": 220,
+            "configurable": true,
+            "schema": {
+              "type": "string",
+              "max": 1000
+            },
+            "ui": {
+              "helpText": "Message sent when the assistant provider or runtime call fails. Leave blank for the localized default.",
+              "widget": "text",
+              "placeholder": "I could not complete that assistant request. Please try again later.",
+              "multiline": true,
+              "templateDialect": "conditional-values-v2",
+              "templateMentions": {
+                "people": true,
+                "groups": true,
+                "all": true,
+                "targets": [
+                  {
+                    "id": "sender",
+                    "label": "Sender"
+                  },
+                  {
+                    "id": "currentGroup",
+                    "label": "Current group"
+                  }
+                ]
+              },
+              "templateActivation": "when-used",
+              "templateVariables": [
+                {
+                  "token": "senderDisplayName",
+                  "label": "Sender display name",
+                  "sampleValue": "Bruno"
+                }
+              ],
+              "templateConditionVariables": [
+                {
+                  "token": "senderDisplayName",
+                  "label": "Sender display name",
+                  "sampleValue": "Bruno"
+                },
+                {
+                  "token": "isGroup",
+                  "label": "Group chat",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isPrivate",
+                  "label": "Private chat",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isMention",
+                  "label": "Mention request",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isDirect",
+                  "label": "Direct request",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                },
+                {
+                  "token": "isQuote",
+                  "label": "Quoted continuation",
+                  "sampleValue": "true",
+                  "valueType": "boolean",
+                  "conditionSampleValue": true
+                }
+              ],
+              "templateEmptyResult": "reject"
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [
+              "/assistant config",
+              "/assistant quota"
+            ],
+            "relatedActionIds": [],
+            "pluginId": "official.nl-assistant",
+            "path": "failure.text"
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "access.allowedPeopleByUnit",
+            "reason": "People and roles manages the per-unit access list."
+          },
+          {
+            "path": "requireConfirmation",
+            "reason": "Retained for compatibility with saved profiles. Actions always confirm the complete proposal."
+          }
+        ],
+        "configPaths": [
+          "enabled",
+          "personalMessages",
+          "respondToMentions",
+          "replyStyle.tone",
+          "replyStyle.warmth",
+          "replyStyle.enthusiasm",
+          "replyStyle.emoji",
+          "replyStyle.visuals",
+          "replyStyle.headings",
+          "replyStyle.lists",
+          "maxWorkflowTurns",
+          "allowCommandExecution",
+          "access.allowScopeMemberMentions",
+          "acknowledgement.enabled",
+          "acknowledgement.delaySeconds",
+          "model.provider",
+          "acknowledgement.text",
+          "acknowledgement.texts",
+          "model.reasoningEffort",
+          "model.turnTimeoutSeconds",
+          "maxQuestionLength",
+          "ambientContext.enabled",
+          "ambientContext.maxMessages",
+          "ambientContext.maxMessageCharacters",
+          "web.enabled",
+          "web.maxResults",
+          "web.maxSearchesPerRun",
+          "quota.enabled",
+          "quota.mode",
+          "quota.accountDailyLimit",
+          "quota.accountMonthlyLimit",
+          "quota.scopeDailyLimit",
+          "audit.storeQuestionText",
+          "failure.text",
+          "access.allowedPeopleByUnit",
+          "requireConfirmation"
+        ]
+      },
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/waap-plugin-nl-assistant/releases/download/v1.0.0/waaps-plugin-nl-assistant-1.0.0.tgz"
+      },
+      "checksumSha256": "fb309dc9aea83a0759df5544c9dd5e9c7a588b61d62735b588cd30435ee3eed8"
+    }
+  ]
+}
