@@ -84,7 +84,7 @@ The JSON schema includes repository links, scope clocks, console operations, con
 
 New plugin versions declare `memberSubscriptions`, using an empty array when there are no member offers. Each offer names an owned service and label, a local ID, and its scope. Internal offers declare their choices and implement `read` and `set`. External offers implement `read` and direct members to the provider’s authenticated management page. WAAP discovers these offers for the private `/subscriptions` menu.
 
-Published versions are immutable. Release validation compares the candidate index with the previous published index using `npm run check -- --previous <previous-index.json>`; corrections require a new version. WAAP bundles AI Assistant. Each standalone plugin publishes its source and release archives in its own repository. WAAPS lists packages after validation and publication.
+Published versions are immutable. Release validation compares the candidate index with the previous published index using `npm run check -- --previous <previous-index.json>`; corrections require a new version. WAAPS distributes AI Assistant for compatible WAAP releases. Each standalone plugin publishes its source and release archives in its own repository. WAAPS lists packages after validation and publication.
 
 Packages are ordinary HTTPS archives with a required SHA-256 checksum. Publishing,
 installation, and runtime loading do not use signing keys or signatures. Publish

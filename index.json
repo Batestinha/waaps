@@ -544185,7 +544185,7 @@
               "descriptionKey": "official.nl-assistant.ai.humour"
             }
           ],
-          "coreApiRange": "^0.3.99",
+          "coreApiRange": "^0.3.100",
           "integrations": [
             {
               "pluginId": "official.admin-assistant",
@@ -545730,7 +545730,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/waap-plugin-nl-assistant/releases/download/v1.0.0/waaps-plugin-nl-assistant-1.0.0.tgz"
           },
-          "checksumSha256": "4242009d103fa8649eb8bf64cba8b00f8c0e47f1bfc7834e9b607e94e8ae3c4e"
+          "checksumSha256": "61c81dde4ef84b80139a9222f1c09ffd2cb5b3ef0ab8002ca7169aedc4233d34"
         }
       ]
     },
