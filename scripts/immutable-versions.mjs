@@ -15,7 +15,17 @@ function packageContract(version) {
     if (Object.keys(operatorConsoleContributions).some(key => Object.hasOwn(contract.operatorConsole ?? {}, key))) {
       throw new Error('Duplicate operator console contributions in a published version');
     }
-    contract.operatorConsole = { ...contract.operatorConsole, ...operatorConsoleContributions };
+    const { panelPurposes, ...contributions } = operatorConsoleContributions;
+    contract.operatorConsole = { ...contract.operatorConsole, ...contributions };
+    if (panelPurposes) {
+      const remaining = new Set(Object.keys(panelPurposes));
+      contract.operatorConsole.panels = contract.operatorConsole.panels.map(panel => {
+        if (!remaining.delete(panel.id)) return panel;
+        if (panel.purpose !== undefined) throw new Error('Duplicate panel purpose');
+        return { ...panel, purpose: panelPurposes[panel.id] };
+      });
+      if (remaining.size) throw new Error('Unknown panel purpose reference');
+    }
   }
   return canonical(contract);
 }

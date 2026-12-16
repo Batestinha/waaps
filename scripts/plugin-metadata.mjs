@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { validatePluginAiTasks } from '@waaps/plugin-sdk/ai';
-import { operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@waaps/plugin-sdk/operator-console-tools';
+import { consoleExtensionId, validateConsolePanelPurposes, operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@waaps/plugin-sdk/operator-console-tools';
 
 const operationId = /^[a-z][a-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)+$/u;
 const configPath = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/u;
@@ -11,9 +11,18 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 
 export function projectIndexVersion(version) {
   if (!version.operatorConsole) return version;
+  // Older cores parse all versions before selecting a compatible archive and
+  // reject unknown keys inside panels. Keep purposes alongside the v1 projection.
+  const purposes = Object.fromEntries((version.operatorConsole.panels ?? [])
+    .filter(panel => panel.purpose !== undefined).map(panel => [panel.id, panel.purpose]));
+  if (Object.keys(purposes).length) {
+    const panels = version.operatorConsole.panels.map(({ purpose, ...panel }) => panel);
+    const projected = projectIndexVersion({ ...version, operatorConsole: { ...version.operatorConsole, panels } });
+    return { ...projected, operatorConsoleContributions: { ...projected.operatorConsoleContributions, panelPurposes: purposes } };
+  }
   const { tools, workQueues, historicalRelationships, ...operatorConsole } = version.operatorConsole;
   // The host validates these references within operatorConsole.
-  if ([...(operatorConsole.chatPanels ?? []), ...(operatorConsole.chatSettings ?? [])].some(item => item.toolId)) return version;
+  if (operatorConsole.extensions || [...(operatorConsole.chatPanels ?? []), ...(operatorConsole.chatSettings ?? [])].some(item => item.toolId)) return version;
   if (tools === undefined && workQueues === undefined && historicalRelationships === undefined) return version;
   return {
     ...version,
@@ -80,7 +89,7 @@ export function validateMemberSubscriptions(pluginId, version, { required = fals
 }
 
 /** Validate metadata which can cause host actions before publishing waaps. */
-export function validateVersionMetadata(pluginId, version) {
+export function validateVersionMetadata(pluginId, version, { publishing = false } = {}) {
   if (version.execution !== undefined) {
     assert.ok(Array.isArray(version.cancellation?.workflows), 'Declare cancellation.workflows, using [] for no workflows');
     const { environments, version: contract } = version.execution;
@@ -150,7 +159,7 @@ export function validateVersionMetadata(pluginId, version) {
     assert.ok(operationId.test(operation.operationId) && operation.operationId.startsWith(`${pluginId}.`), 'Console operation must belong to its plugin');
     assert.ok(!declared.has(operation.operationId), 'Duplicate console operation');
     assert.ok(['read', 'mutation'].includes(operation.access), 'Invalid console access');
-    assert.ok(['operator', 'resource-token'].includes(operation.authorization), 'Invalid console authorization');
+    assert.ok(['operator', 'resource-token', 'installation-operator'].includes(operation.authorization), 'Invalid console authorization');
     assert.ok(operation.authorization !== 'resource-token' || operation.access === 'read', 'Resource-token operations must be read-only');
     assert.ok(nonempty(operation.description), 'Console operation needs a description');
     assert.ok(Object.keys(operation).every(key => ['operationId', 'access', 'authorization', 'description'].includes(key)), 'Unknown console operation metadata');
@@ -196,7 +205,9 @@ export function validateVersionMetadata(pluginId, version) {
   }
   const metadata = version.operatorConsole;
   if (metadata) {
-    const tools = operatorConsoleToolSchema.array().parse(metadata.tools ?? []);
+    assert.ok(!(metadata.extensions && metadata.tools), 'Declare console extensions once');
+    const tools = operatorConsoleToolSchema.array().parse(metadata.extensions ?? metadata.tools ?? []);
+    validateConsolePanelPurposes(metadata, version.coreApiRange, publishing);
     const queues = operatorConsoleQueueSchema.array().parse(metadata.workQueues ?? []);
     const relationships = operatorConsoleRelationshipSchema.array().parse(metadata.historicalRelationships ?? []);
     for (const contributions of [tools, queues, relationships]) {
@@ -206,8 +217,21 @@ export function validateVersionMetadata(pluginId, version) {
     for (const tool of tools) {
       assert.ok(tool.panelIds.every(id => panelIds.has(id)), `Console tool ${tool.id} needs declared panels`);
     }
+    const prefix = `/api/v1/plugins/${pluginId}/:scopeId/operations/`;
+    for (const extension of metadata.extensions ?? []) {
+      if (extension.targets.length !== 1 || extension.targets[0] !== 'installation') continue;
+      for (const id of extension.panelIds) {
+        const panel = metadata.panels.find(candidate => candidate.id === id);
+        assert.ok(panel.builderId === 'generic.console-view.v1' &&
+          panel.builderEndpoints?.state?.split('?')[0] === prefix + panel.stateOperation &&
+          declared.get(`${pluginId}.${panel.stateOperation}`)?.access === 'read' &&
+          Object.values(panel.builderEndpoints).every(url => url.startsWith(prefix) &&
+            declared.get(pluginId + '.' + url.slice(prefix.length).split('?')[0])?.authorization === 'installation-operator'),
+          'Installation panels require owned installation-operator endpoints');
+      }
+    }
     for (const queue of queues) {
-      assert.ok(tools.some(tool => tool.id === queue.toolId), `Console queue ${queue.id} needs a declared tool`);
+      assert.ok(tools.some(tool => tool.id === consoleExtensionId(queue)), `Console queue ${queue.id} needs a declared tool`);
     }
     for (const contribution of [...queues, ...relationships]) {
       assert.equal(declared.get(`${pluginId}.${contribution.stateOperation}`)?.access, 'read',

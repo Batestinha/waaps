@@ -80,6 +80,8 @@ npm run check
 
 `npm run build` regenerates `index.json`. `npm run check` validates entries and fails if `index.json` is stale.
 
+For new versions with console extensions, declare `purpose` on every referenced panel and set the minimum Core API to 0.3.101 or newer. Use `configuration` for panels that edit settings or persistent permissions, including panels that also offer one-off actions. Use `task` for operational work. Check that the plugin workspace exposes each setting without opening a chat. Existing versions keep their published declarations.
+
 The JSON schema includes repository links, scope clocks, console operations, configuration effects, service contracts, plugin databases and operator-owned migrations. Validation also checks ownership and authorization across declarations. It preserves published metadata without adding defaults or rewriting versions.
 
 New plugin versions declare `memberSubscriptions`, using an empty array when there are no member offers. Each offer names an owned service and label, a local ID, and its scope. Internal offers declare their choices and implement `read` and `set`. External offers implement `read` and direct members to the provider’s authenticated management page. WAAP discovers these offers for the private `/subscriptions` menu.

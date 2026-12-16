@@ -473,7 +473,8 @@
                 "authorization": {
                   "enum": [
                     "operator",
-                    "resource-token"
+                    "resource-token",
+                    "installation-operator"
                   ]
                 },
                 "description": {
@@ -804,6 +805,11 @@
                   "type": "object"
                 }
               },
+              "panels": {
+                "type": "array",
+                "items": { "type": "object", "properties": { "purpose": { "enum": ["configuration", "task"] } } }
+              },
+              "extensions": { "type": "array", "items": { "$ref": "#/$defs/consoleTool" } },
               "tools": {
                 "type": "array",
                 "items": { "$ref": "#/$defs/consoleTool" }
@@ -881,6 +887,7 @@
             "minProperties": 1,
             "additionalProperties": false,
             "properties": {
+              "panelPurposes": { "type": "object", "additionalProperties": { "enum": ["configuration", "task"] } },
               "tools": { "type": "array", "items": { "$ref": "#/$defs/consoleTool" } },
               "workQueues": { "type": "array", "items": { "$ref": "#/$defs/consoleWorkQueue" } },
               "historicalRelationships": { "type": "array", "items": { "$ref": "#/$defs/consoleRelationship" } }
@@ -1142,11 +1149,13 @@
     "consoleWorkQueue": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "label", "stateOperation", "toolId"],
+      "required": ["id", "label", "stateOperation"],
+      "oneOf": [{ "properties": { "toolId": {} }, "required": ["toolId"] }, { "properties": { "extensionId": {} }, "required": ["extensionId"] }],
       "properties": {
         "id": { "$ref": "#/$defs/consoleContributionId" },
         "label": { "$ref": "#/$defs/consoleContributionLabel" },
         "stateOperation": { "$ref": "#/$defs/consoleContributionReadOperation" },
+        "extensionId": { "$ref": "#/$defs/consoleContributionId" },
         "toolId": { "$ref": "#/$defs/consoleContributionId" }
       }
     },

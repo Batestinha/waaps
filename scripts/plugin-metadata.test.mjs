@@ -230,3 +230,37 @@ test('independent plugins declare environments without requiring a group or comm
   for (const invalid of [[], ['private', 'private'], ['unknown']]) assert.throws(() => validate(invalid));
   assert.throws(() => validate(['background'], '^0.3.97'));
 });
+
+test('new extension panels declare purpose and keep the v1 index readable', () => {
+  for (const key of ['extensions', 'tools']) {
+    const version = { version: '1.0.0', coreApiRange: '^0.3.93', operatorConsole: {
+      panels: [{ id: 'editor' }], [key]: [{ id: 'garden', label: 'Garden', targets: ['group'], panelIds: ['editor'] }]
+    } };
+    const check = () => validateVersionMetadata('example.garden', version, { publishing: true });
+    validateVersionMetadata('example.garden', version);
+    assert.throws(check, /purpose/);
+    version.operatorConsole.panels[0].purpose = 'configuration';
+    assert.throws(check, /minimum Core API/);
+    version.coreApiRange = '^0.3.101';
+    check();
+    const projected = projectIndexVersion(version);
+    assert.deepEqual(projected.operatorConsole.panels, [{ id: 'editor' }]);
+    assert.deepEqual(projected.operatorConsoleContributions.panelPurposes, { editor: 'configuration' });
+    const index = row => ({ schemaVersion: 1, plugins: [{ pluginId: 'example.garden', versions: [row] }] });
+    assertPublishedVersionsUnchanged(index(version), index(projected));
+    version.operatorConsole.panels[0].purpose = 'task';
+    assert.throws(() => assertPublishedVersionsUnchanged(index(projected), index(version)), /changed/);
+  }
+});
+
+test('installation configuration retains its own authorization', () => {
+  const operation = { operationId: 'example.garden.read', description: 'Read', access: 'read', authorization: 'installation-operator' };
+  const entry = { coreApiRange: '^0.3.101', consoleOperations: [operation], operatorConsole: {
+    extensions: [{ id: 'access', label: 'Access', targets: ['installation'], panelIds: ['editor'] }],
+    panels: [{ id: 'editor', purpose: 'configuration', builderId: 'generic.console-view.v1', stateOperation: 'read',
+      builderEndpoints: { state: '/api/v1/plugins/example.garden/:scopeId/operations/read' } }]
+  } };
+  validateVersionMetadata('example.garden', entry, { publishing: true });
+  operation.authorization = 'operator';
+  assert.throws(() => validateVersionMetadata('example.garden', entry), /installation-operator/);
+});

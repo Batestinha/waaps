@@ -120,7 +120,7 @@ function validatePluginEntry(entry, file) {
     validateVersion(version, prefix, versions);
     validatePluginRelationships(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
     validateMemberSubscriptions(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
-    validateVersionMetadata(entry.pluginId, version);
+    validateVersionMetadata(entry.pluginId, version, { publishing: !publishedVersions.get(entry.pluginId)?.has(version.version) });
   }
 }
 
