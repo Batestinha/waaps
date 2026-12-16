@@ -1,4 +1,4 @@
-# waaps
+# WAAPS
 
 Plugin Store for WAAP
 
@@ -6,7 +6,7 @@ Plugin Store for WAAP
 https://batestinha.github.io/waaps/index.json
 ```
 
-waaps is static metadata. It cannot install, trust, enable, configure, or update a bot remotely. Bot owners select plugins in their own operator console. An owner-authorized update controller may advance installed versions only through validated immutable releases. waaps metadata alone never grants installation, trust or deployment authority.
+WAAPS is static metadata. It cannot install, trust, enable, configure, or update a bot remotely. Bot owners select plugins in their own operator console. An owner-authorized update controller may advance installed versions only through validated immutable releases. WAAPS metadata alone never grants installation, trust or deployment authority.
 
 Earlier installations can still read [the original index](https://batestinha.github.io/wabs/index.json). The account Pages workflow mirrors successful releases. After publication, run `node scripts/verify-pages.mjs` to compare both indexes and withdrawal lists with the release.
 
@@ -22,7 +22,7 @@ Earlier installations can still read [the original index](https://batestinha.git
 
 ## Add A Plugin
 
-1. Package your plugin with a valid `wa-plugin.json` (`"schemaVersion": 2`), which declares the plugin's title (`name`) and `author`. waap refuses packages that don't.
+1. Package your plugin with a valid `wa-plugin.json` (`"schemaVersion": 2`), which declares the plugin's title (`name`) and `author`. WAAP refuses packages that don't.
 2. Publish a release asset, usually a `.tgz` archive.
 3. Add `plugins/<pluginId>.json` using the schema in `schemas/plugin-entry.schema.json`. Copy `name` and `author` exactly from the newest package's `wa-plugin.json`.
 4. Run:
@@ -33,13 +33,13 @@ npm run build
 npm run check
 ```
 
-5. Open a pull request. Validate the generated index against waap’s own schema with `scripts/check-with-waap.ts` from a trusted platform checkout. The public workflow runs this step when the platform source is public. One invalid version can prevent all installs and updates.
+5. Open a pull request. Validate the generated index against WAAP’s own schema with `scripts/check-with-waap.ts` from a trusted platform checkout. The public workflow runs this step when the platform source is public. One invalid version can prevent all installs and updates.
 
 See [docs/submitting-plugins.md](docs/submitting-plugins.md) for review requirements.
 
 ## Withdraw A Published Version
 
-Published versions never change. Fix a mistake by publishing a new version. Withdraw a version only when it must not be offered at all: it can't be installed, it breaks waaps, or it's unsafe.
+Published versions never change. Fix a mistake by publishing a new version. Withdraw a version only when it must not be offered at all: it can't be installed, it breaks WAAPS, or it's unsafe.
 
 1. Publish the replacement version first, when there is one.
 2. In one pull request:
@@ -66,7 +66,7 @@ The rules CI enforces:
 - **Exact bytes.** A version may leave the index only when a record names its exact checksum. Nothing else about a published version may change.
 - **Append-only records.** Earlier records can't be edited, reordered or removed.
 - **Burned version numbers.** A withdrawn number can never be published again, with any content.
-- **Archives stay.** The release asset stays where it was published. Installations that already hold those bytes keep them; waap only stops offering the version.
+- **Archives stay.** The release asset stays where it was published. Installations that already hold those bytes keep them; WAAP only stops offering the version.
 
 `withdrawals.json` is published next to `index.json`.
 
@@ -82,26 +82,26 @@ npm run check
 
 The JSON schema includes repository links, scope clocks, console operations, configuration effects, service contracts, plugin databases and operator-owned migrations. Validation also checks ownership and authorization across declarations. It preserves published metadata without adding defaults or rewriting versions.
 
-New plugin versions declare `memberSubscriptions`, using an empty array when there are no member offers. Each offer names an owned service and label, a local ID, and its scope. Internal offers declare their choices and implement `read` and `set`. External offers implement `read` and direct members to the provider’s authenticated management page. waap discovers these offers for the private `/subscriptions` menu.
+New plugin versions declare `memberSubscriptions`, using an empty array when there are no member offers. Each offer names an owned service and label, a local ID, and its scope. Internal offers declare their choices and implement `read` and `set`. External offers implement `read` and direct members to the provider’s authenticated management page. WAAP discovers these offers for the private `/subscriptions` menu.
 
-Published versions are immutable. Release validation compares the candidate index with the previous published index using `npm run check -- --previous <previous-index.json>`; corrections require a new version. waap bundles AI Assistant. Each standalone plugin publishes its source and release archives in its own repository. waaps lists packages after validation and publication.
+Published versions are immutable. Release validation compares the candidate index with the previous published index using `npm run check -- --previous <previous-index.json>`; corrections require a new version. WAAP bundles AI Assistant. Each standalone plugin publishes its source and release archives in its own repository. WAAPS lists packages after validation and publication.
 
 Packages are ordinary HTTPS archives with a required SHA-256 checksum. Publishing,
 installation, and runtime loading do not use signing keys or signatures. Publish
 the exact CI-built archive as an immutable release asset, include its SHA-256 in
-the waaps entry, and run `npm test`, `npm run build`, and the previous-index
+the WAAPS entry, and run `npm test`, `npm run build`, and the previous-index
 immutability check. Existing archive URLs, checksums, and plugin contracts are
 preserved when retiring the old signing metadata.
 
 ### Plugin language sources
 
-Publish the source-language text in the runtime manifest’s `defaultMessages`. waap distributes target wording in its language packs. During release validation, pass a JSON projection of `pluginId`, `messageNamespace`, `descriptionKey`, `defaultMessages` and the package’s `operatorConsole.controls` declarations from the built package to `npm run check:language-source -- source.json`. The validator also accepts standard input. The SDK parser checks conditional syntax and verifies the variables used by each declared message. Empty optional template lines are supported.
+Publish the source-language text in the runtime manifest’s `defaultMessages`. WAAP distributes target wording in its language packs. During release validation, pass a JSON projection of `pluginId`, `messageNamespace`, `descriptionKey`, `defaultMessages` and the package’s `operatorConsole.controls` declarations from the built package to `npm run check:language-source -- source.json`. The validator also accepts standard input. The SDK parser checks conditional syntax and verifies the variables used by each declared message. Empty optional template lines are supported.
 
 ## Plugins without groups
 
-For waap Core API 0.3.98 and later, a plugin may run entirely outside a
+For WAAP Core API 0.3.98 and later, a plugin may run entirely outside a
 group. Declare `kind: "bot"` in the package and runtime manifests. Include
-the same `execution` declaration there and in the waaps version metadata.
+the same `execution` declaration there and in the WAAPS version metadata.
 
 ```json
 {

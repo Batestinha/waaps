@@ -12,7 +12,7 @@ const pluginsDir = path.join(root, 'plugins');
 const indexPath = path.join(root, 'index.json');
 const withdrawalsPath = path.join(root, 'withdrawals.json');
 const checkOnly = process.argv.includes('--check');
-const registryName = 'waaps';
+const registryName = 'WAAPS';
 
 const pluginIdPattern = /^[a-z0-9][a-z0-9._-]*[a-z0-9]$/;
 const semverPattern = /^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$/;
@@ -34,7 +34,7 @@ const plugins = await loadPluginEntries();
 const listed = new Map(plugins.map(entry => [entry.pluginId, entry]));
 for (const entry of plugins) {
   if (entry.supersededBy && (!listed.has(entry.supersededBy) || listed.get(entry.supersededBy).supersededBy)) {
-    throw new Error(`${entry.pluginId} must name a current replacement in waaps`);
+    throw new Error(`${entry.pluginId} must name a current replacement in WAAPS`);
   }
 }
 const withdrawals = validateWithdrawals(JSON.parse(await readFile(withdrawalsPath, 'utf8')));
@@ -62,7 +62,7 @@ if (checkOnly) {
   if (existing !== output) {
     throw new Error('index.json is stale. Run npm run build and commit the result.');
   }
-  console.log(`waaps is valid: ${plugins.length} plugin(s).`);
+  console.log(`WAAPS is valid: ${plugins.length} plugin(s).`);
 } else {
   await writeFile(indexPath, output, 'utf8');
   console.log(`Wrote index.json with ${plugins.length} plugin(s).`);
