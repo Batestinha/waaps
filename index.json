@@ -544464,6 +544464,50 @@
                 "path": "respondToMentions"
               },
               {
+                "id": "plugin.official.nl-assistant.personality",
+                "label": "Shared personality",
+                "description": "Manage one personality for the groups covered by this Bot Profile and their members’ private chats.",
+                "section": "Personality",
+                "order": 46,
+                "configurable": false,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "REVIEW",
+                      "label": "Review · collect feedback for inspection"
+                    },
+                    {
+                      "value": "ACTIVE",
+                      "label": "Active · learn in covered groups and apply habits in groups and members’ private chats"
+                    },
+                    {
+                      "value": "PAUSED",
+                      "label": "Paused · suspend learning and use while keeping evidence"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "builder",
+                  "helpText": "Review feedback and choose when to apply it.",
+                  "builderId": "official.nl-assistant.personality.v1",
+                  "builderEndpoints": {
+                    "state": "/api/v1/plugins/official.nl-assistant/:scopeId/personality"
+                  }
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [
+                  "/assistant personality"
+                ],
+                "relatedActionIds": [],
+                "pluginId": "official.nl-assistant",
+                "path": "personality"
+              },
+              {
                 "id": "plugin.official.nl-assistant.replyStyle.tone",
                 "label": "Base style and tone",
                 "description": "Choose the overall tone of replies.",
@@ -544924,17 +544968,8 @@
                 },
                 "ui": {
                   "helpText": "Choose how the assistant answers in this Bot Profile.",
-                  "widget": "select",
-                  "options": [
-                    {
-                      "value": "deterministic",
-                      "label": "deterministic"
-                    },
-                    {
-                      "value": "accounts",
-                      "label": "accounts"
-                    }
-                  ]
+                  "widget": "builder",
+                  "builderId": "official.nl-assistant.reply-mode.v1"
                 },
                 "dangerous": false,
                 "sensitivity": {
@@ -545655,6 +545690,7 @@
               "enabled",
               "personalMessages",
               "respondToMentions",
+              "personality",
               "replyStyle.tone",
               "replyStyle.warmth",
               "replyStyle.enthusiasm",
@@ -545694,7 +545730,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/waap-plugin-nl-assistant/releases/download/v1.0.0/waaps-plugin-nl-assistant-1.0.0.tgz"
           },
-          "checksumSha256": "fb309dc9aea83a0759df5544c9dd5e9c7a588b61d62735b588cd30435ee3eed8"
+          "checksumSha256": "4242009d103fa8649eb8bf64cba8b00f8c0e47f1bfc7834e9b607e94e8ae3c4e"
         }
       ]
     },
