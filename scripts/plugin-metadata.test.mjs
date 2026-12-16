@@ -207,7 +207,7 @@ test('requires reachable settings text and rejects duplicate placements', () => 
   }
 });
 
-test('settings sections may name the page they share, as WABP reads it', async () => {
+test('settings sections may name the page they share, as waap reads it', async () => {
   const entry = JSON.parse(await readFile(new URL('../plugins/official.community-governor.json', import.meta.url), 'utf8'));
   const version = structuredClone(entry.versions.at(-1));
   const withPage = page => {

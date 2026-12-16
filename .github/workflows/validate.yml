@@ -1,4 +1,4 @@
-name: Validate WABS
+name: Validate waaps
 
 on:
   pull_request:
@@ -24,23 +24,23 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
-      # WABP parses the whole index strictly; one version it refuses breaks every install and update.
-      # wabp-platform is readable here only while it is public. When WABS is private this check is skipped; run
-      # scripts/check-with-wabp.ts by hand from a WABP checkout before merging.
+      # waap parses the whole index strictly; one version it refuses breaks every install and update.
+      # The private platform must only be read in a trusted, isolated check.
+      # For private source, run scripts/check-with-waap.ts from the maintainer checkout.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        if: ${{ !github.event.repository.private }}
+        if: ${{ vars.WAAP_PLATFORM_PUBLIC == 'true' }}
         with:
-          repository: Batestinha/wabp-platform
+          repository: Batestinha/waap-platform
           ref: main
-          path: wabp
+          path: waap
           persist-credentials: false
-      - name: Parse the index with WABP's index schema
-        if: ${{ !github.event.repository.private }}
-        working-directory: wabp
+      - name: Parse the index with waap's index schema
+        if: ${{ vars.WAAP_PLATFORM_PUBLIC == 'true' }}
+        working-directory: waap
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          cp ../scripts/check-with-wabp.ts ./check-with-wabp.ts
-          npx tsx check-with-wabp.ts ../index.json
+          cp ../scripts/check-with-waap.ts ./check-with-waap.ts
+          npx tsx check-with-waap.ts ../index.json
       - name: Withdrawals need an approval label
         if: github.event_name == 'pull_request'
         env:

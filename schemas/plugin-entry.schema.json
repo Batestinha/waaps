@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://batestinha.github.io/wabs/schemas/plugin-entry.schema.json",
-  "title": "WABS Plugin Entry",
+  "$id": "https://batestinha.github.io/waaps/schemas/plugin-entry.schema.json",
+  "title": "waaps Plugin Entry",
   "type": "object",
   "required": [
     "pluginId",
@@ -730,7 +730,7 @@
                   }
                 },
                 "textVariableSets": {
-                  "description": "WABP Core API 0.3.73: text variables other plugins' texts may use, filled by a read method of this service.",
+                  "description": "waap Core API 0.3.73: text variables other plugins' texts may use, filled by a read method of this service.",
                   "type": "array", "maxItems": 16,
                   "items": {
                     "type": "object", "additionalProperties": false,
@@ -875,7 +875,7 @@
             "additionalProperties": true
           },
           "operatorConsoleContributions": {
-            "description": "Contextual console metadata projected from an entry for the WABS v1 index.",
+            "description": "Contextual console metadata projected from an entry for the waaps v1 index.",
             "readOnly": true,
             "type": "object",
             "minProperties": 1,
@@ -1048,7 +1048,7 @@
           },
           "hostContracts": {
             "type": "array",
-            "description": "Host roles this version fills (WABP Core API 0.3.47+): the host finds providers by contract, not by plugin id. Older hosts ignore it.",
+            "description": "Host roles this version fills (waap Core API 0.3.47+): the host finds providers by contract, not by plugin id. Older hosts ignore it.",
             "items": {
               "type": "object",
               "additionalProperties": false,

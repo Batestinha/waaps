@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { validatePluginAiTasks } from '@wabs/plugin-sdk/ai';
-import { valueTemplateReferences } from '@wabs/plugin-sdk/templates';
+import { validatePluginAiTasks } from '@waaps/plugin-sdk/ai';
+import { valueTemplateReferences } from '@waaps/plugin-sdk/templates';
 
 /** Accept a publisher's manifest data without loading any plugin code. */
 export function checkLanguageSource({ pluginId, messageNamespace, descriptionKey, defaultMessages, operatorConsole, aiTasks, coreApiRange }) {

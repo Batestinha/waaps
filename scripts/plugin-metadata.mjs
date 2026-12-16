@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { validatePluginAiTasks } from '@wabs/plugin-sdk/ai';
-import { operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@wabs/plugin-sdk/operator-console-tools';
+import { validatePluginAiTasks } from '@waaps/plugin-sdk/ai';
+import { operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@waaps/plugin-sdk/operator-console-tools';
 
 const operationId = /^[a-z][a-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)+$/u;
 const configPath = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/u;
@@ -79,7 +79,7 @@ export function validateMemberSubscriptions(pluginId, version, { required = fals
   }
 }
 
-/** Validate metadata which can cause host actions before publishing WABS. */
+/** Validate metadata which can cause host actions before publishing waaps. */
 export function validateVersionMetadata(pluginId, version) {
   if (version.execution !== undefined) {
     assert.ok(Array.isArray(version.cancellation?.workflows), 'Declare cancellation.workflows, using [] for no workflows');
