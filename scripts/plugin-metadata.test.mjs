@@ -264,3 +264,11 @@ test('installation configuration retains its own authorization', () => {
   operation.authorization = 'operator';
   assert.throws(() => validateVersionMetadata('example.garden', entry), /installation-operator/);
 });
+
+test('publishing rejects unsupported and misplaced chat tasks', () => {
+  for (const task of ['unknown', 'contact']) {
+    assert.throws(() => validateVersionMetadata('example.garden', { operatorConsole: {
+      chatPanels: [{ id: 'reports', title: 'Reports', targets: ['group'], placement: 'profile', task }]
+    } }, { publishing: true }), /chat task/i);
+  }
+});

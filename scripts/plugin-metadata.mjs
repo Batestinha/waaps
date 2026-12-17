@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { validatePluginAiTasks } from '@waaps/plugin-sdk/ai';
-import { consoleExtensionId, validateConsolePanelPurposes, operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@waaps/plugin-sdk/operator-console-tools';
+import { chatPanelSchema, chatSettingsSectionSchema, consoleExtensionId, validateConsolePanelPurposes, operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@waaps/plugin-sdk/operator-console-tools';
 
 const operationId = /^[a-z][a-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)+$/u;
 const configPath = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/u;
@@ -205,6 +205,12 @@ export function validateVersionMetadata(pluginId, version, { publishing = false 
   }
   const metadata = version.operatorConsole;
   if (metadata) {
+    if (publishing) {
+      for (const [slots, schema] of [[metadata.chatPanels, chatPanelSchema], [metadata.chatSettings, chatSettingsSectionSchema]]) {
+        const declarations = schema.array().parse(slots ?? []);
+        assert.equal(new Set(declarations.map(d => d.id)).size, declarations.length, "Duplicate chat task declaration");
+      }
+    }
     assert.ok(!(metadata.extensions && metadata.tools), 'Declare console extensions once');
     const tools = operatorConsoleToolSchema.array().parse(metadata.extensions ?? metadata.tools ?? []);
     validateConsolePanelPurposes(metadata, version.coreApiRange, publishing);
