@@ -1,3 +1,4 @@
+import { migratedContract } from './migrations/unit-routes.mjs';
 import { withdrawalFor } from './withdrawals.mjs';
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -47,7 +48,7 @@ export function assertPublishedVersionsUnchanged(previous, next, withdrawals = {
     for (const version of plugin.versions) {
       const found = replacement.versions.find(item => item.version === version.version);
       if (!found && withdrawalFor(withdrawals, plugin.pluginId, version)) continue;
-      if (!found || JSON.stringify(packageContract(found)) !== JSON.stringify(packageContract(version))) {
+      if (!found || JSON.stringify(packageContract(found)) !== JSON.stringify(packageContract(migratedContract(version, plugin.pluginId)))) {
         throw new Error(`Published version was removed or changed: ${plugin.pluginId}@${version.version}`);
       }
     }

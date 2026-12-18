@@ -1138,8 +1138,8 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -1421,8 +1421,8 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -1705,8 +1705,8 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -2034,8 +2034,8 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -2415,8 +2415,8 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -2800,9 +2800,9 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           }
@@ -3195,9 +3195,9 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           }
@@ -3590,9 +3590,9 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           }
@@ -4061,9 +4061,9 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           }
@@ -4567,9 +4567,9 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           }
@@ -5105,9 +5105,9 @@
             "description": "The community’s policy, why each rule is there, and how each group is.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           }
@@ -5588,9 +5588,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -5720,9 +5720,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -5904,8 +5904,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -5919,8 +5919,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -5934,8 +5934,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -6412,9 +6412,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -6544,9 +6544,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -6728,8 +6728,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -6743,8 +6743,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -6758,8 +6758,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -7227,9 +7227,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -7323,9 +7323,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -7507,8 +7507,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -7522,8 +7522,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -7537,8 +7537,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -8034,9 +8034,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -8130,9 +8130,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -8314,8 +8314,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -8329,8 +8329,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -8344,8 +8344,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -8841,9 +8841,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -8937,9 +8937,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -9121,8 +9121,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -9136,8 +9136,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -9151,8 +9151,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -9635,9 +9635,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -9731,9 +9731,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -9915,8 +9915,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -9930,8 +9930,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -9945,8 +9945,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -10480,9 +10480,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -10576,9 +10576,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -10760,8 +10760,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -10775,8 +10775,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -10790,8 +10790,8 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -11406,9 +11406,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -11502,9 +11502,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -11686,8 +11686,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -11701,8 +11701,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -11716,9 +11716,9 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "archiveSharing": "/api/v1/plugins/official.community-governor/:scopeId/operations/archiveSharing",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "archiveSharing": "/api/v1/plugins/official.community-governor/:unitId/operations/archiveSharing",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -12333,9 +12333,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -12429,9 +12429,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -12613,8 +12613,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -12628,8 +12628,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -12643,9 +12643,9 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "archiveSharing": "/api/v1/plugins/official.community-governor/:scopeId/operations/archiveSharing",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "archiveSharing": "/api/v1/plugins/official.community-governor/:unitId/operations/archiveSharing",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -13260,9 +13260,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -13356,9 +13356,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -13540,8 +13540,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -13555,8 +13555,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -13570,9 +13570,9 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "archiveSharing": "/api/v1/plugins/official.community-governor/:scopeId/operations/archiveSharing",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "archiveSharing": "/api/v1/plugins/official.community-governor/:unitId/operations/archiveSharing",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }
@@ -14198,9 +14198,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The community’s picture. WhatsApp shows it on the announcement group too. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -14294,9 +14294,9 @@
               "widget": "builder",
               "builderId": "generic.picture.v1",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.community-governor/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.community-governor/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.community-governor/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.community-governor/:unitId/operations/picturePhoto"
               },
               "helpText": "The main chat’s picture. A Material icon drawn black on light grey, or a photo you upload. Empty: left as it is in WhatsApp. A change is written to WhatsApp once, and WhatsApp tells the group."
             }
@@ -14478,8 +14478,8 @@
             "description": "Whether the community is governed, how it stands, and what only you can arrange in WhatsApp.",
             "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           },
@@ -14493,8 +14493,8 @@
             "description": "The community’s main groups, whether their names, descriptions and pictures are set, and who posts in the announcement group.",
             "helpText": "See the community’s main groups, and decide who posts in the announcement group and is repeated in the main chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroupsView",
-              "mainGroups": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceMainGroups"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroupsView",
+              "mainGroups": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceMainGroups"
             },
             "relatedCommandIds": []
           },
@@ -14508,9 +14508,9 @@
             "description": "The community’s rules and why each is there, the groups other plugins look after, and how each group is.",
             "helpText": "See each rule of the policy, and how every group of the community stands.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governancePolicyView",
-              "archiveSharing": "/api/v1/plugins/official.community-governor/:scopeId/operations/archiveSharing",
-              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+              "state": "/api/v1/plugins/official.community-governor/:unitId/operations/governancePolicyView",
+              "archiveSharing": "/api/v1/plugins/official.community-governor/:unitId/operations/archiveSharing",
+              "check": "/api/v1/plugins/official.community-governor/:unitId/operations/governanceCheck"
             },
             "relatedCommandIds": []
           }

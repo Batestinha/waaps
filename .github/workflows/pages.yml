@@ -50,7 +50,9 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
+          mkdir -p _site/v2
           cp index.json _site/index.json
+          cp index.json withdrawals.json _site/v2/
           cp withdrawals.json _site/withdrawals.json
           mkdir -p _site/icons
           cp icons/sticker-thief.svg _site/icons/sticker-thief.svg

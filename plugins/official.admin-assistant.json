@@ -58672,7 +58672,7 @@
             "description": "Review pending join requests for the selected chat.",
             "helpText": "Review pending join requests for the selected chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/joinRequests"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/joinRequests"
             },
             "relatedCommandIds": []
           },
@@ -58686,7 +58686,7 @@
             "description": "Inspect active moderation cases and their affected chats.",
             "helpText": "Inspect active moderation cases and their affected chats.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/moderationCases"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/moderationCases"
             },
             "relatedCommandIds": []
           }
@@ -61339,7 +61339,7 @@
             "description": "Review pending join requests for the selected chat.",
             "helpText": "Review pending join requests for the selected chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/joinRequests"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/joinRequests"
             },
             "relatedCommandIds": []
           },
@@ -61353,7 +61353,7 @@
             "description": "Inspect active moderation cases and their affected chats.",
             "helpText": "Inspect active moderation cases and their affected chats.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/moderationCases"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/moderationCases"
             },
             "relatedCommandIds": []
           }
@@ -64006,7 +64006,7 @@
             "description": "Review pending join requests for the selected chat.",
             "helpText": "Review pending join requests for the selected chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/joinRequests"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/joinRequests"
             },
             "relatedCommandIds": []
           },
@@ -64020,7 +64020,7 @@
             "description": "Inspect active moderation cases and their affected chats.",
             "helpText": "Inspect active moderation cases and their affected chats.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/moderationCases"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/moderationCases"
             },
             "relatedCommandIds": []
           }
@@ -66673,7 +66673,7 @@
             "description": "Review pending join requests for the selected chat.",
             "helpText": "Review pending join requests for the selected chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/joinRequests"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/joinRequests"
             },
             "relatedCommandIds": []
           },
@@ -66687,7 +66687,7 @@
             "description": "Inspect active moderation cases and their affected chats.",
             "helpText": "Inspect active moderation cases and their affected chats.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/moderationCases"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/moderationCases"
             },
             "relatedCommandIds": []
           }
@@ -69531,7 +69531,7 @@
             "description": "Review pending join requests for the selected chat.",
             "helpText": "Review pending join requests for the selected chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/joinRequests"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/joinRequests"
             },
             "relatedCommandIds": []
           },
@@ -69545,7 +69545,7 @@
             "description": "Inspect active moderation cases and their affected chats.",
             "helpText": "Inspect active moderation cases and their affected chats.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.admin-assistant/:scopeId/operations/moderationCases"
+              "state": "/api/v1/plugins/official.admin-assistant/:unitId/operations/moderationCases"
             },
             "relatedCommandIds": []
           }

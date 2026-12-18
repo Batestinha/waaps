@@ -5683,7 +5683,7 @@
             "description": "Review Gallery uploads waiting for Integration Manager to retry.",
             "helpText": "Review Gallery uploads waiting for Integration Manager to retry.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.piwigo-gallery/:scopeId/operations/uploadView"
+              "state": "/api/v1/plugins/official.piwigo-gallery/:unitId/operations/uploadView"
             },
             "relatedCommandIds": []
           }
@@ -6006,7 +6006,7 @@
             "description": "Review Gallery uploads waiting for Integration Manager to retry.",
             "helpText": "Review Gallery uploads waiting for Integration Manager to retry.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.piwigo-gallery/:scopeId/operations/uploadView"
+              "state": "/api/v1/plugins/official.piwigo-gallery/:unitId/operations/uploadView"
             },
             "relatedCommandIds": []
           }

@@ -10702,7 +10702,7 @@
             "description": "Inspect connection configuration and enabled workspace capabilities.",
             "helpText": "Inspect connection configuration and enabled workspace capabilities.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+              "state": "/api/v1/plugins/official.integration-manager/:unitId/operations/connectionView"
             },
             "relatedCommandIds": []
           }
@@ -11254,7 +11254,7 @@
             "description": "Inspect connection configuration and enabled workspace capabilities.",
             "helpText": "Inspect connection configuration and enabled workspace capabilities.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+              "state": "/api/v1/plugins/official.integration-manager/:unitId/operations/connectionView"
             },
             "relatedCommandIds": []
           }
@@ -11806,7 +11806,7 @@
             "description": "Inspect connection configuration and enabled workspace capabilities.",
             "helpText": "Inspect connection configuration and enabled workspace capabilities.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+              "state": "/api/v1/plugins/official.integration-manager/:unitId/operations/connectionView"
             },
             "relatedCommandIds": []
           }
@@ -12358,7 +12358,7 @@
             "description": "Inspect connection configuration and enabled workspace capabilities.",
             "helpText": "Inspect connection configuration and enabled workspace capabilities.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+              "state": "/api/v1/plugins/official.integration-manager/:unitId/operations/connectionView"
             },
             "relatedCommandIds": []
           }
@@ -12910,7 +12910,7 @@
             "description": "Inspect connection configuration and enabled workspace capabilities.",
             "helpText": "Inspect connection configuration and enabled workspace capabilities.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+              "state": "/api/v1/plugins/official.integration-manager/:unitId/operations/connectionView"
             },
             "relatedCommandIds": []
           }
@@ -13491,7 +13491,7 @@
             "description": "Inspect connection configuration and enabled workspace capabilities.",
             "helpText": "Inspect connection configuration and enabled workspace capabilities.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.integration-manager/:scopeId/operations/connectionView"
+              "state": "/api/v1/plugins/official.integration-manager/:unitId/operations/connectionView"
             },
             "relatedCommandIds": []
           }

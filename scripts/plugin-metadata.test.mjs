@@ -258,11 +258,8 @@ test('installation configuration retains its own authorization', () => {
   const entry = { coreApiRange: '^0.3.101', consoleOperations: [operation], operatorConsole: {
     extensions: [{ id: 'access', label: 'Access', targets: ['installation'], panelIds: ['editor'] }],
     panels: [{ id: 'editor', purpose: 'configuration', builderId: 'generic.console-view.v1', stateOperation: 'read',
-      builderEndpoints: { state: '/api/v1/plugins/example.garden/:scopeId/operations/read' } }]
+      builderEndpoints: { state: '/api/v1/plugins/example.garden/:unitId/operations/read' } }]
   } };
-  validateVersionMetadata('example.garden', entry, { publishing: true });
-  entry.sdkVersion = '0.3.117';
-  entry.operatorConsole.panels[0].builderEndpoints.state = '/api/v1/plugins/example.garden/:unitId/operations/read';
   validateVersionMetadata('example.garden', entry, { publishing: true });
   operation.authorization = 'operator';
   assert.throws(() => validateVersionMetadata('example.garden', entry), /installation-operator/);

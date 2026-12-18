@@ -1237,11 +1237,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -1867,11 +1867,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -2530,11 +2530,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -3171,11 +3171,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -3812,11 +3812,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -4508,11 +4508,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -5204,11 +5204,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -5900,11 +5900,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -6546,11 +6546,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -7174,11 +7174,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -7802,11 +7802,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -8430,11 +8430,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -9058,11 +9058,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -9727,11 +9727,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -10397,11 +10397,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -11067,11 +11067,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -11753,11 +11753,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -12494,11 +12494,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -13125,11 +13125,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []
@@ -13792,11 +13792,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "historyPanelView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
-              "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
-              "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
-              "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
-              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+              "state": "/api/v1/plugins/official.archive-courier/:unitId/operations/historyPanelView",
+              "sizes": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySizes?chatId=:chatId",
+              "send": "/api/v1/plugins/official.archive-courier/:unitId/operations/historySend",
+              "formats": "/api/v1/plugins/official.archive-courier/:unitId/operations/saveHistoryFormats",
+              "ensurePolicy": "/api/v1/plugins/official.archive-courier/:unitId/operations/ensureSendGroupHistoryPolicy",
               "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
             },
             "relatedCommandIds": []

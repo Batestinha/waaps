@@ -1,3 +1,4 @@
+import { validateUnitContract } from './unit-contract.mjs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
@@ -117,6 +118,7 @@ function validatePluginEntry(entry, file) {
     if (version.operatorConsoleContributions !== undefined) {
       throw new Error(`${file}: declare contextual console metadata under operatorConsole`);
     }
+    validateUnitContract(entry.pluginId, version, !publishedVersions.get(entry.pluginId)?.has(version.version));
     validateVersion(version, prefix, versions);
     validatePluginRelationships(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
     validateMemberSubscriptions(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
@@ -133,9 +135,6 @@ function validateVersion(version, prefix, versions) {
     throw new Error(`${prefix} duplicate version ${version.version}`);
   }
   versions.add(version.version);
-  if (/scopeId/i.test(JSON.stringify(version))) {
-    console.warn(`${prefix}@${version.version} uses deprecated scopeId. Use unitId for data and profileId for settings.`);
-  }
   requireString(version.coreApiRange, `${prefix} versions[].coreApiRange`);
   if (!version.source || typeof version.source !== 'object') {
     throw new Error(`${prefix} versions[].source is required`);

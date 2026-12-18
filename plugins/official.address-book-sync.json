@@ -3368,9 +3368,9 @@
             "description": "Preview and repair saved contacts for the selected account or chat.",
             "helpText": "Preview and repair saved contacts for the selected account or chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.address-book-sync/:scopeId/operations/contactRepair",
-              "preview": "/api/v1/plugins/official.address-book-sync/:scopeId/operations/preview",
-              "repair": "/api/v1/plugins/official.address-book-sync/:scopeId/operations/repair"
+              "state": "/api/v1/plugins/official.address-book-sync/:unitId/operations/contactRepair",
+              "preview": "/api/v1/plugins/official.address-book-sync/:unitId/operations/preview",
+              "repair": "/api/v1/plugins/official.address-book-sync/:unitId/operations/repair"
             },
             "relatedCommandIds": []
           }
@@ -3699,9 +3699,9 @@
             "description": "Preview and repair saved contacts for the selected account or chat.",
             "helpText": "Preview and repair saved contacts for the selected account or chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.address-book-sync/:scopeId/operations/contactRepair",
-              "preview": "/api/v1/plugins/official.address-book-sync/:scopeId/operations/preview",
-              "repair": "/api/v1/plugins/official.address-book-sync/:scopeId/operations/repair"
+              "state": "/api/v1/plugins/official.address-book-sync/:unitId/operations/contactRepair",
+              "preview": "/api/v1/plugins/official.address-book-sync/:unitId/operations/preview",
+              "repair": "/api/v1/plugins/official.address-book-sync/:unitId/operations/repair"
             },
             "relatedCommandIds": []
           }

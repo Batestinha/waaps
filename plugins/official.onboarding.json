@@ -1408,8 +1408,8 @@
               "helpText": "Preview the member message and eligible audience before publishing an update.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions"
               }
             }
           },
@@ -2084,8 +2084,8 @@
               "helpText": "Preview the member message and eligible audience before publishing an update.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions"
               }
             }
           },
@@ -4294,8 +4294,8 @@
               "helpText": "Preview the member message and eligible audience before publishing an update.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions"
               }
             }
           },
@@ -4886,8 +4886,8 @@
               "helpText": "Preview the member message and eligible audience before publishing an update.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions"
               }
             }
           },
@@ -5478,8 +5478,8 @@
               "helpText": "Preview the member message and eligible audience before publishing an update.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions"
               }
             }
           },
@@ -6146,8 +6146,8 @@
               "helpText": "Preview the member message and eligible audience before publishing an update.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions"
               }
             }
           },
@@ -6832,9 +6832,9 @@
               "helpText": "See who had the welcome, send the one-time late welcome or resend it to one member, and preview and publish updates.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "members": "/api/v1/plugins/official.onboarding/:scopeId/members"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "members": "/api/v1/plugins/official.onboarding/:unitId/members"
               }
             }
           },
@@ -7519,9 +7519,9 @@
               "helpText": "See who had the welcome, send the one-time late welcome or resend it to one member, and preview and publish updates.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/editions",
-                "members": "/api/v1/plugins/official.onboarding/:scopeId/members"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/editions",
+                "members": "/api/v1/plugins/official.onboarding/:unitId/members"
               }
             }
           },
@@ -8206,10 +8206,10 @@
               "helpText": "See who had the welcome, send the one-time late welcome or resend it to one member, and preview and publish updates.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/editionState?operation=inspect",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-                "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersState?operation=inspect",
-                "membersEdit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/operations/editionState?operation=inspect",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+                "members": "/api/v1/plugins/official.onboarding/:unitId/operations/membersState?operation=inspect",
+                "membersEdit": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers"
               }
             }
           },
@@ -8894,10 +8894,10 @@
               "helpText": "See who had the welcome, send the one-time late welcome or resend it to one member, and preview and publish updates.",
               "builderId": "official.onboarding.editions.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/editionState?operation=inspect",
-                "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-                "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersState?operation=inspect",
-                "membersEdit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers"
+                "state": "/api/v1/plugins/official.onboarding/:unitId/operations/editionState?operation=inspect",
+                "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+                "members": "/api/v1/plugins/official.onboarding/:unitId/operations/membersState?operation=inspect",
+                "membersEdit": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers"
               }
             }
           },
@@ -9854,9 +9854,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition"
             },
             "relatedCommandIds": []
           }
@@ -10459,9 +10459,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition"
             },
             "relatedCommandIds": []
           }
@@ -11064,9 +11064,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition"
             },
             "relatedCommandIds": []
           }
@@ -11722,10 +11722,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -12381,10 +12381,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -13040,10 +13040,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -13786,11 +13786,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -14538,11 +14538,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -15290,11 +15290,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -16070,11 +16070,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -16850,11 +16850,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -17631,11 +17631,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "consoleView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -18477,11 +18477,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -18495,11 +18495,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -18513,11 +18513,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -18531,11 +18531,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -18549,11 +18549,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -19395,11 +19395,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -19413,11 +19413,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -19431,11 +19431,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -19449,11 +19449,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -19467,11 +19467,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -21713,11 +21713,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -21731,11 +21731,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -21749,11 +21749,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -21767,11 +21767,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -21785,11 +21785,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -24031,11 +24031,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -24049,11 +24049,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -24067,11 +24067,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -24085,11 +24085,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -24103,11 +24103,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -26349,11 +26349,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -26367,11 +26367,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -26385,11 +26385,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -26403,11 +26403,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -26421,11 +26421,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -28680,11 +28680,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -28698,11 +28698,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -28716,11 +28716,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -28734,11 +28734,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -28752,11 +28752,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -31032,11 +31032,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -31050,11 +31050,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -31068,11 +31068,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -31086,11 +31086,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -31104,11 +31104,11 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "newsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/newsView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -32615,10 +32615,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -32632,10 +32632,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -32649,10 +32649,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -32666,10 +32666,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -34192,10 +34192,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -34209,10 +34209,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -34226,10 +34226,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -34243,10 +34243,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -35769,10 +35769,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -35786,10 +35786,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -35803,10 +35803,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -35820,10 +35820,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -37351,10 +37351,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -37368,10 +37368,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -37385,10 +37385,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -37402,10 +37402,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -38875,10 +38875,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -38892,10 +38892,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -38909,10 +38909,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -38926,10 +38926,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -40469,10 +40469,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -40486,10 +40486,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -40503,10 +40503,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -40520,10 +40520,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -42081,10 +42081,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -42098,10 +42098,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -42115,10 +42115,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -42132,10 +42132,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -43693,10 +43693,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -43710,10 +43710,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -43727,10 +43727,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -43744,10 +43744,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -45305,10 +45305,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -45322,10 +45322,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -45339,10 +45339,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -45356,10 +45356,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -46918,10 +46918,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -46935,10 +46935,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -46952,10 +46952,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -46969,10 +46969,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -48532,10 +48532,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -48549,10 +48549,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -48566,10 +48566,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -48583,10 +48583,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -50146,10 +50146,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -50163,10 +50163,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -50180,10 +50180,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -50197,10 +50197,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -51768,10 +51768,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -51785,10 +51785,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -51802,10 +51802,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -51819,10 +51819,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -53396,10 +53396,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -53413,10 +53413,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -53430,10 +53430,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -53447,10 +53447,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -55065,10 +55065,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -55082,10 +55082,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -55099,10 +55099,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -55116,10 +55116,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -56734,10 +56734,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -56751,10 +56751,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -56768,10 +56768,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -56785,10 +56785,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -58403,10 +58403,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -58420,10 +58420,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -58437,10 +58437,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -58454,10 +58454,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -60072,10 +60072,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -60089,10 +60089,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -60106,10 +60106,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -60123,10 +60123,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -61763,10 +61763,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -61780,10 +61780,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -61797,10 +61797,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -61814,10 +61814,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -63454,10 +63454,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -63471,10 +63471,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -63488,10 +63488,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -63505,10 +63505,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -65259,10 +65259,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -65276,10 +65276,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -65293,10 +65293,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -65310,10 +65310,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -66968,10 +66968,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -66985,10 +66985,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -67002,10 +67002,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           },
@@ -67019,10 +67019,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
-              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:unitId/operations/gate"
             },
             "relatedCommandIds": []
           }
@@ -68509,9 +68509,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -68525,9 +68525,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -68541,9 +68541,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -68557,9 +68557,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -70147,9 +70147,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -70163,9 +70163,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -70179,9 +70179,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -70195,9 +70195,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -71069,9 +71069,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -71175,9 +71175,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -71191,9 +71191,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -71207,9 +71207,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -71223,9 +71223,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -72130,9 +72130,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -72237,9 +72237,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -72253,9 +72253,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -72269,9 +72269,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -72285,9 +72285,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -73193,9 +73193,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -73300,9 +73300,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -73316,9 +73316,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -73332,9 +73332,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -73348,9 +73348,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -74256,9 +74256,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -74363,9 +74363,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -74379,9 +74379,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -74395,9 +74395,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -74411,9 +74411,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -75319,9 +75319,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -75426,9 +75426,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -75442,9 +75442,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -75458,9 +75458,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -75474,9 +75474,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -76382,9 +76382,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -76489,9 +76489,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -76505,9 +76505,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -76521,9 +76521,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -76537,9 +76537,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -77475,9 +77475,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -77582,9 +77582,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -77598,9 +77598,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -77614,9 +77614,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -77630,9 +77630,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -78444,9 +78444,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -78551,9 +78551,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -78567,9 +78567,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -78583,9 +78583,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -78599,9 +78599,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -79595,9 +79595,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey, or a photo you upload. The waving hand and the door come first; search for any other icon by name. Empty: the waving hand. A change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.onboarding/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.onboarding/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.onboarding/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.onboarding/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -79702,9 +79702,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "overviewView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -79718,9 +79718,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "membersView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -79734,9 +79734,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "gateView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           },
@@ -79750,9 +79750,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "lateWelcomeView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
-              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
-              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.onboarding/:unitId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:unitId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
