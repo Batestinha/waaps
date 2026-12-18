@@ -21,6 +21,629 @@
   ],
   "versions": [
     {
+      "memberSubscriptions": [
+        {
+          "id": "digest",
+          "kind": "internal",
+          "scope": "current",
+          "labelKey": "official.sticker-thief.subscription.title",
+          "serviceId": "official.sticker-thief.subscriptions.v1",
+          "choices": [
+            {
+              "id": "off",
+              "labelKey": "official.sticker-thief.subscription.off"
+            },
+            {
+              "id": "daily",
+              "labelKey": "official.sticker-thief.subscription.daily"
+            },
+            {
+              "id": "weekly",
+              "labelKey": "official.sticker-thief.subscription.weekly"
+            }
+          ]
+        }
+      ],
+      "version": "0.15.0",
+      "sdkVersion": "0.3.117",
+      "coreApiRange": "^0.3.105",
+      "commands": [
+        "/stickers subscribe",
+        "/stickers unsubscribe",
+        "/stickers status",
+        "/stickers send",
+        "/stickers random",
+        "/stickers resend",
+        "/stickers forget"
+      ],
+      "services": [
+        {
+          "serviceId": "official.sticker-thief.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            },
+            {
+              "name": "set",
+              "access": "mutation"
+            }
+          ]
+        },
+        {
+          "serviceId": "official.sticker-thief.assistant.v1",
+          "methods": [
+            {
+              "name": "upcomingPosts",
+              "access": "read",
+              "assistantRead": {
+                "name": "official.sticker-thief.upcoming-posts",
+                "descriptionKey": "official.sticker-thief.assistant.read.upcomingPosts",
+                "allowScopeMembers": true
+              }
+            }
+          ]
+        }
+      ],
+      "help": {
+        "featureId": "stickers",
+        "titleKey": "official.sticker-thief.help.feature.title",
+        "summaryKey": "official.sticker-thief.help.feature.summary",
+        "order": 90,
+        "aliases": [
+          "sticker",
+          "sticker thief"
+        ],
+        "topics": [
+          {
+            "topicId": "subscribe-stickers",
+            "titleKey": "official.sticker-thief.help.subscribe.title",
+            "summaryKey": "official.sticker-thief.help.subscribe.summary",
+            "order": 10,
+            "commands": [
+              "/stickers subscribe",
+              "/stickers unsubscribe",
+              "/stickers status"
+            ],
+            "instructionKeys": [
+              "official.sticker-thief.help.subscribe.instruction"
+            ],
+            "exampleKeys": [
+              "official.sticker-thief.help.subscribe.example"
+            ],
+            "keywords": [
+              "subscribe",
+              "digest",
+              "daily",
+              "weekly"
+            ],
+            "availability": {
+              "invocation": "either",
+              "requiresCurrentManagedGroupMembership": true,
+              "currentManagedGroupMembershipMode": "effective_scope"
+            }
+          },
+          {
+            "topicId": "get-stickers",
+            "titleKey": "official.sticker-thief.help.get.title",
+            "summaryKey": "official.sticker-thief.help.get.summary",
+            "order": 20,
+            "commands": [
+              "/stickers send",
+              "/stickers random",
+              "/stickers resend"
+            ],
+            "instructionKeys": [
+              "official.sticker-thief.help.get.instruction"
+            ],
+            "exampleKeys": [
+              "official.sticker-thief.help.send.example",
+              "official.sticker-thief.help.random.example",
+              "official.sticker-thief.help.resend.example"
+            ],
+            "keywords": [
+              "send",
+              "random",
+              "get",
+              "resend",
+              "again",
+              "blank"
+            ],
+            "availability": {
+              "invocation": "either",
+              "requiresCurrentManagedGroupMembership": true,
+              "currentManagedGroupMembershipMode": "effective_scope"
+            }
+          },
+          {
+            "topicId": "manage-stickers",
+            "titleKey": "official.sticker-thief.help.manage.title",
+            "summaryKey": "official.sticker-thief.help.manage.summary",
+            "order": 30,
+            "commands": [
+              "/stickers forget"
+            ],
+            "instructionKeys": [
+              "official.sticker-thief.help.manage.instruction"
+            ],
+            "exampleKeys": [
+              "official.sticker-thief.help.forget.example"
+            ],
+            "keywords": [
+              "forget",
+              "remove",
+              "delete"
+            ],
+            "availability": {
+              "invocation": "either",
+              "permission": "sticker-thief.manage"
+            }
+          }
+        ]
+      },
+      "eventSubscriptions": [
+        "message",
+        "plugin.job"
+      ],
+      "requiredPermissions": [
+        "sticker-thief.manage",
+        "plugin.sticker-thief.use"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [
+        "sticker-thief.crew-collection",
+        "sticker-thief.digest",
+        "sticker-thief.deliver",
+        "sticker-thief.backfill",
+        "sticker-thief.favorite"
+      ],
+      "databases": [
+        {
+          "name": "stickers",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/stickers"
+        }
+      ],
+      "dataVersion": "4",
+      "cancellation": {
+        "workflows": []
+      },
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.chat-archive",
+          "versionRange": ">=1.0.0",
+          "description": "Lets members send retained stickers and sticker packs from the Chat Archive website to WhatsApp."
+        },
+        {
+          "pluginId": "official.nl-assistant",
+          "versionRange": "*",
+          "description": "Lets members ask the assistant when their next private sticker digest is due."
+        }
+      ],
+      "assistant": {
+        "summary": "Collects stickers shared in managed groups, including those already in the chat archive, and sends them privately to members, on a subscription or on request.",
+        "useCases": [
+          "Subscribe a member to daily or weekly private sticker digests.",
+          "Send a member the stickers they have not received yet, or a random selection.",
+          "Report how many stickers have been collected and what is waiting for the member."
+        ],
+        "prerequisites": [
+          "enabled=true in the target scope.",
+          "The scope must be in ASSIST or MANAGE mode for stickers to be sent."
+        ],
+        "limitations": [
+          "Only WebP stickers are collected; Lottie stickers are skipped.",
+          "Deliveries fill native sticker packs with up to 60 stickers (still and animated together) before starting the next pack, about every 15 seconds; with packs off, 10 single stickers about every 30 seconds.",
+          "Stickers outside WhatsApp pack rules are resized and recompressed by the host (512x512, at most 100 KB still or 500 KB animated); animated ones may lose some frames.",
+          "Archive backfill needs WABP core API 0.3.16 and only reads stickers the chat archive still stores.",
+          "Every collected sticker is added to the bot account's favourite stickers (WhatsApp syncs favourites, not installed packs, across an account's devices); when WhatsApp waits for the primary device to repair that list, favourites retry with growing delays and the operator console shows what is waiting.",
+          "Members only receive stickers collected in groups of the same scope.",
+          "A group line is posted only after a live new sticker, in Assist or Manage, when an Announce Bot message and a chance are configured. Archive imports and repeated stickers stay quiet, and each group has its own cooldown."
+        ],
+        "workflows": [
+          {
+            "intent": "sticker_subscribe",
+            "description": "Start or stop private sticker digests.",
+            "commands": [
+              "/stickers subscribe",
+              "/stickers unsubscribe"
+            ]
+          },
+          {
+            "intent": "sticker_send",
+            "description": "Send stickers to the member now.",
+            "commands": [
+              "/stickers send",
+              "/stickers random",
+              "/stickers resend"
+            ]
+          },
+          {
+            "intent": "sticker_status",
+            "description": "Show collection size and subscription state.",
+            "commands": [
+              "/stickers status"
+            ]
+          }
+        ]
+      },
+      "externalActions": [
+        {
+          "actionId": "official.sticker-thief.reimportArchive",
+          "access": "mutation",
+          "scope": "scope",
+          "description": "Queue a fresh pass over the chat archive so stickers added since the last import are collected.",
+          "timeoutMs": 30000
+        },
+        {
+          "actionId": "official.sticker-thief.sendArchivedSticker",
+          "access": "mutation",
+          "scope": "scope",
+          "description": "Offer or send one archived WebP sticker to a current member. The host chooses the member and the private destination.",
+          "timeoutMs": 30000
+        },
+        {
+          "actionId": "official.sticker-thief.sendArchivedStickerPack",
+          "access": "mutation",
+          "scope": "scope",
+          "description": "Offer or send one archived sticker pack to a current member. The host chooses the member and the private destination.",
+          "timeoutMs": 180000
+        }
+      ],
+      "consoleOperations": [
+        {
+          "operationId": "official.sticker-thief.stickerGallery",
+          "access": "read",
+          "authorization": "operator",
+          "description": "List the stickers collected in a scope with their bot-favourite state, for the operator console gallery."
+        },
+        {
+          "operationId": "official.sticker-thief.stickerImage",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Return one collected sticker as the stored WebP so the operator console can show it."
+        },
+        {
+          "operationId": "official.sticker-thief.collectionView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites."
+        },
+        {
+          "operationId": "official.sticker-thief.retryFavorites",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites."
+        }
+      ],
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "collect",
+          "includeAnimated",
+          "maxStickerBytes",
+          "digestSize",
+          "manualSendLimit",
+          "backfillArchive",
+          "favoriteOnBotAccount",
+          "deliverAsPacks",
+          "defaultCadence",
+          "announceMessages",
+          "announceChancePercent",
+          "announceCooldownMinutes"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.enabled",
+            "path": "enabled",
+            "label": "Enabled",
+            "description": "Turn Sticker Thief on for this scope.",
+            "section": "Sticker Thief",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Turn Sticker Thief on for this scope."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.collect",
+            "path": "collect",
+            "label": "Collect new stickers",
+            "description": "Save new stickers shared in this scope's groups.",
+            "section": "Sticker Thief",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Save new stickers shared in this scope's groups."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.includeAnimated",
+            "path": "includeAnimated",
+            "label": "Include animated stickers",
+            "description": "Send animated stickers as well as still ones.",
+            "section": "Sticker Thief",
+            "order": 30,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send animated stickers as well as still ones."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.maxStickerBytes",
+            "path": "maxStickerBytes",
+            "label": "Maximum sticker size",
+            "description": "Stickers larger than this are not collected.",
+            "section": "Sticker Thief",
+            "order": 40,
+            "schema": {
+              "type": "number",
+              "unit": "bytes",
+              "min": 1024,
+              "max": 5242880
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Stickers larger than this are not collected."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.digestSize",
+            "path": "digestSize",
+            "label": "Stickers per digest",
+            "description": "Most stickers sent in one scheduled digest; 0 sends every new sticker.",
+            "section": "Sticker Thief",
+            "order": 50,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 100000
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Most stickers sent in one scheduled digest; 0 sends every new sticker."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.manualSendLimit",
+            "path": "manualSendLimit",
+            "label": "Stickers per request",
+            "description": "Stickers sent for /stickers send or /stickers random without a number; 0 sends all of them.",
+            "section": "Sticker Thief",
+            "order": 60,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 100000
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Stickers sent for /stickers send or /stickers random without a number; 0 sends all of them."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.deliverAsPacks",
+            "path": "deliverAsPacks",
+            "label": "Send as sticker packs",
+            "description": "Use the fewest native WhatsApp sticker packs, filling each with up to 60 still or animated stickers. Stickers are resized to fit the WhatsApp pack rules. Turn off to send every sticker individually.",
+            "section": "Sticker Thief",
+            "order": 62,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Use the fewest native WhatsApp sticker packs, filling each with up to 60 still or animated stickers. Stickers are resized to fit the WhatsApp pack rules. Turn off to send every sticker individually."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.favoriteOnBotAccount",
+            "path": "favoriteOnBotAccount",
+            "label": "Bot favourites",
+            "description": "Add every collected sticker to the bot account's favourite stickers, which WhatsApp syncs to the bot account's devices, and show the collected stickers.",
+            "section": "Sticker Thief",
+            "order": 67,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "builder",
+              "builderId": "official.sticker-thief.gallery.v1",
+              "helpText": "Add every collected sticker to the bot account's favourite stickers, which WhatsApp syncs to the bot account's devices."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.backfillArchive",
+            "path": "backfillArchive",
+            "label": "Import from chat archive",
+            "description": "Also collect stickers already stored in this scope's chat archive. The archive is listed again at every startup and once a day; use the action to run that now.",
+            "section": "Sticker Thief",
+            "order": 65,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Also collect stickers already stored in this scope's chat archive. The archive is listed again at every startup and once a day; use the action to run that now."
+            },
+            "relatedActionIds": [
+              "official.sticker-thief.reimportArchive"
+            ]
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.defaultCadence",
+            "path": "defaultCadence",
+            "label": "Default cadence",
+            "description": "Digest cadence used when a member subscribes without choosing one.",
+            "section": "Sticker Thief",
+            "order": 70,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "daily",
+                  "label": "Daily"
+                },
+                {
+                  "value": "weekly",
+                  "label": "Weekly"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "segmented",
+              "helpText": "Digest cadence used when a member subscribes without choosing one."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.announceChancePercent",
+            "path": "announceChancePercent",
+            "label": "Group line chance",
+            "description": "Percent chance of sending the next line when a new sticker is collected. 0 never sends. A miss does not start the cooldown. In Bot messages, filter by Announce. Each line can have text, attachments, or both. The bot walks the configured lines in order.",
+            "section": "Sticker Thief",
+            "order": 80,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 100
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Percent chance of sending the next line when a new sticker is collected. 0 never sends. A miss does not start the cooldown. In Bot messages, filter by Announce. Each line can have text, attachments, or both. The bot walks the configured lines in order."
+            }
+          },
+          {
+            "pluginId": "official.sticker-thief",
+            "id": "plugin.official.sticker-thief.announceCooldownMinutes",
+            "path": "announceCooldownMinutes",
+            "label": "Group line cooldown",
+            "description": "Minutes before the same group can get another line. Other groups keep their own clock. 0 allows a line on every successful roll.",
+            "section": "Sticker Thief",
+            "order": 82,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 43200,
+              "unit": "minutes"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Minutes before the same group can get another line. Other groups keep their own clock. 0 allows a line on every successful roll."
+            }
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "announceMessages",
+            "reason": "Lines saved before the Bot message editor. An Announce line with text or attachments replaces this list."
+          }
+        ],
+        "panels": [
+          {
+            "id": "collection",
+            "label": "Sticker collection",
+            "section": "Sticker collection",
+            "order": 40,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "collectionView",
+            "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
+            "helpText": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.sticker-thief/:unitId/operations/collectionView",
+              "retry": "/api/v1/plugins/official.sticker-thief/:unitId/operations/retryFavorites"
+            },
+            "relatedCommandIds": [],
+            "purpose": "task"
+          }
+        ],
+        "tools": [
+          {
+            "id": "stickers",
+            "label": "Sticker collection",
+            "targets": [
+              "account",
+              "profile",
+              "group",
+              "community"
+            ],
+            "panelIds": [
+              "collection"
+            ]
+          }
+        ],
+        "chatPanels": [
+          {
+            "id": "collection",
+            "title": "Stickers",
+            "placement": "media",
+            "targets": [
+              "group",
+              "community"
+            ],
+            "order": 20,
+            "paths": [
+              "enabled",
+              "collect",
+              "includeAnimated",
+              "favoriteOnBotAccount"
+            ],
+            "toolId": "stickers",
+            "panelIds": [
+              "collection"
+            ]
+          }
+        ]
+      },
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.sticker-thief.manage",
+          "action": "sticker-thief.manage",
+          "title": "Manage stickers",
+          "description": "Manage retained stickers and delivery preferences.",
+          "titleKey": "official.sticker-thief.help.feature.title",
+          "descriptionKey": "official.sticker-thief.help.feature.summary",
+          "defaultAccess": "explicit"
+        },
+        {
+          "id": "official.sticker-thief.use",
+          "action": "plugin.sticker-thief.use",
+          "title": "Get stickers",
+          "description": "Subscribe to sticker digests and get stickers with /stickers. Everyone who can use /stickers has it, unless an administrator denies it to them or a plugin such as Admin Assistant revokes it.",
+          "defaultAccess": "scope-member"
+        }
+      ],
+      "crewCollection": true,
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/waap-plugin-sticker-thief/releases/download/v0.15.0/official.sticker-thief-0.15.0.tgz"
+      },
+      "checksumSha256": "5f42b651ca2562bc0721086ecb66240d2ba54fb8116bf30d2dc14f2b77597607"
+    },
+    {
       "assistant": {
         "summary": "Collects stickers shared in managed groups, including those already in the chat archive, and sends them privately to members, on a subscription or on request.",
         "useCases": [

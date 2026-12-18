@@ -28,6 +28,581 @@
   ],
   "versions": [
     {
+      "version": "0.4.0",
+      "sdkVersion": "0.3.117",
+      "coreApiRange": "^0.3.105",
+      "databases": [
+        {
+          "name": "ascents",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/ascents"
+        }
+      ],
+      "commands": [],
+      "eventSubscriptions": [],
+      "services": [
+        {
+          "serviceId": "official.rockdb.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read",
+              "timeoutMs": 30000,
+              "assistantRead": {
+                "name": "official.rockdb.read",
+                "descriptionKey": "official.rockdb.assistant.read",
+                "allowScopeMembers": true
+              }
+            },
+            {
+              "name": "searchVenues",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "venue",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "textValues",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "subdivisions",
+              "access": "read",
+              "description": "The first-level statistical regions shown by the RockDB map for a country."
+            }
+          ],
+          "textVariableSets": [
+            {
+              "id": "official.rockdb.parking",
+              "context": "record-ref",
+              "label": "RockDB parking",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "parkingSummary",
+                  "label": "Parking instructions",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "parkingLinks",
+                  "label": "Parking links",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "climbLink",
+                  "label": "Climbing venue",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "climbGrade",
+                  "label": "Climb grade",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "serviceId": "official.rockdb.choices.v1",
+          "methods": [
+            {
+              "name": "describe",
+              "access": "read"
+            },
+            {
+              "name": "list",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "textValues",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "geography",
+              "access": "read",
+              "timeoutMs": 30000
+            }
+          ],
+          "textVariableSets": [
+            {
+              "id": "official.rockdb.country",
+              "context": "record-ref",
+              "label": "Country",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "rockdbCountryName",
+                  "label": "Country name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbCountryId",
+                  "label": "Country code",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "id": "official.rockdb.subdivision",
+              "context": "record-ref",
+              "label": "Subdivision",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "rockdbSubdivisionName",
+                  "label": "Subdivision name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbSubdivisionId",
+                  "label": "Subdivision ID",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbCountryId",
+                  "label": "Country code",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "id": "official.rockdb.record",
+              "context": "record-ref",
+              "label": "Climbing record",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "rockdbName",
+                  "label": "Name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbId",
+                  "label": "Record ID",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLink",
+                  "label": "RockDB link",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbKind",
+                  "label": "Record kind",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbDescription",
+                  "label": "Description",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbPath",
+                  "label": "Catalogue path",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbParent",
+                  "label": "Parent name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLatitude",
+                  "label": "Latitude",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLongitude",
+                  "label": "Longitude",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbCharacteristics",
+                  "label": "Characteristics",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "id": "official.rockdb.climb",
+              "context": "record-ref",
+              "label": "Climb",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "rockdbName",
+                  "label": "Name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbId",
+                  "label": "Record ID",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLink",
+                  "label": "RockDB link",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbKind",
+                  "label": "Record kind",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbDescription",
+                  "label": "Description",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbPath",
+                  "label": "Catalogue path",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbParent",
+                  "label": "Parent name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLatitude",
+                  "label": "Latitude",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLongitude",
+                  "label": "Longitude",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbGrade",
+                  "label": "Grade",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbGradeSystem",
+                  "label": "Grading system",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbProtection",
+                  "label": "Protection style",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbPrintedLabel",
+                  "label": "Guidebook number",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbCharacteristics",
+                  "label": "Characteristics",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLength",
+                  "label": "Length (metres)",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbBolts",
+                  "label": "Bolt count",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbGear",
+                  "label": "Gear notes",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbFirstAscent",
+                  "label": "First ascent",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbObligatoryGrade",
+                  "label": "Obligatory grade",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbAidGrade",
+                  "label": "Aid grade",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbSeriousness",
+                  "label": "Seriousness",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "id": "official.rockdb.gym",
+              "context": "record-ref",
+              "label": "Climbing gym",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "rockdbName",
+                  "label": "Name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbId",
+                  "label": "Record ID",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLink",
+                  "label": "RockDB link",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbKind",
+                  "label": "Record kind",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbDescription",
+                  "label": "Description",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbPath",
+                  "label": "Catalogue path",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbParent",
+                  "label": "Parent name",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLatitude",
+                  "label": "Latitude",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLongitude",
+                  "label": "Longitude",
+                  "valueType": "number",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbAddress",
+                  "label": "Address",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbWebsite",
+                  "label": "Website",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbHours",
+                  "label": "Opening hours",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbAccess",
+                  "label": "Access",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbAccessNotes",
+                  "label": "Access notes",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbStatus",
+                  "label": "Operating status",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbBoards",
+                  "label": "Training boards",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbBouldering",
+                  "label": "Bouldering",
+                  "valueType": "boolean",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbLead",
+                  "label": "Lead climbing",
+                  "valueType": "boolean",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbTopRope",
+                  "label": "Top rope",
+                  "valueType": "boolean",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbAutoBelay",
+                  "label": "Auto belay",
+                  "valueType": "boolean",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbCharacteristics",
+                  "label": "Characteristics",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "rockdbVerifiedAt",
+                  "label": "Facility last verified",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "serviceId": "official.rockdb.notifications.v1",
+          "methods": [
+            {
+              "name": "receive",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.rockdb.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            },
+            {
+              "name": "set",
+              "access": "mutation"
+            }
+          ]
+        }
+      ],
+      "memberSubscriptions": [
+        {
+          "id": "ascent-sharing",
+          "labelKey": "official.rockdb.sharing",
+          "serviceId": "official.rockdb.subscriptions.v1",
+          "scope": "current",
+          "kind": "internal",
+          "choices": [
+            {
+              "id": "on",
+              "labelKey": "official.rockdb.on"
+            },
+            {
+              "id": "off",
+              "labelKey": "official.rockdb.off"
+            }
+          ]
+        }
+      ],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "rockdb.read.v1"
+        },
+        {
+          "capabilityId": "rockdb.ascents.v1"
+        }
+      ],
+      "dependencies": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": ">=1.9.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": "*",
+          "description": "Supplies climbing venues and their parking records."
+        }
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [],
+      "cancellation": {
+        "workflows": []
+      },
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/waap-plugin-rockdb/releases/download/v0.4.0/official.rockdb-0.4.0.tgz"
+      },
+      "checksumSha256": "aa5b78c516c4d7c8e7ea318c3a1bb3b2d044494262424c9a2ccfcc6e7eb2d147"
+    },
+    {
       "version": "0.1.0",
       "coreApiRange": "^0.3.83",
       "commands": [],
