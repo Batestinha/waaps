@@ -261,6 +261,9 @@ test('installation configuration retains its own authorization', () => {
       builderEndpoints: { state: '/api/v1/plugins/example.garden/:scopeId/operations/read' } }]
   } };
   validateVersionMetadata('example.garden', entry, { publishing: true });
+  entry.sdkVersion = '0.3.117';
+  entry.operatorConsole.panels[0].builderEndpoints.state = '/api/v1/plugins/example.garden/:unitId/operations/read';
+  validateVersionMetadata('example.garden', entry, { publishing: true });
   operation.authorization = 'operator';
   assert.throws(() => validateVersionMetadata('example.garden', entry), /installation-operator/);
 });

@@ -223,7 +223,7 @@ export function validateVersionMetadata(pluginId, version, { publishing = false 
     for (const tool of tools) {
       assert.ok(tool.panelIds.every(id => panelIds.has(id)), `Console tool ${tool.id} needs declared panels`);
     }
-    const prefix = `/api/v1/plugins/${pluginId}/:scopeId/operations/`;
+    const prefix = `/api/v1/plugins/${pluginId}/:${version.sdkVersion ? "unitId" : "scopeId"}/operations/`;
     for (const extension of metadata.extensions ?? []) {
       if (extension.targets.length !== 1 || extension.targets[0] !== 'installation') continue;
       for (const id of extension.panelIds) {
