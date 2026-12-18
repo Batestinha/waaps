@@ -142156,9 +142156,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -147633,9 +147633,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -153110,9 +153110,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -158587,9 +158587,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -164029,10 +164029,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -164048,9 +164048,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -169514,10 +169514,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -169533,9 +169533,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -174999,10 +174999,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -175018,9 +175018,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -180484,10 +180484,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -180503,9 +180503,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -186073,10 +186073,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -186092,9 +186092,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -191563,10 +191563,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -191582,9 +191582,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -197053,10 +197053,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -197072,9 +197072,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -202435,10 +202435,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -202454,9 +202454,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -207942,10 +207942,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -207961,9 +207961,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -207979,9 +207979,9 @@
             "description": "Create, review and close polls for this group.",
             "helpText": "Create, review and close polls for this group.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/pollView",
-              "create": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/createPoll",
-              "close": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/closePoll"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/pollView",
+              "create": "/api/v1/plugins/official.poll-assistant/:unitId/operations/createPoll",
+              "close": "/api/v1/plugins/official.poll-assistant/:unitId/operations/closePoll"
             },
             "relatedCommandIds": []
           }
@@ -213509,10 +213509,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -213528,9 +213528,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -213546,9 +213546,9 @@
             "description": "Create, review and close polls for this group.",
             "helpText": "Create, review and close polls for this group.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/pollView",
-              "create": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/createPoll",
-              "close": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/closePoll"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/pollView",
+              "create": "/api/v1/plugins/official.poll-assistant/:unitId/operations/createPoll",
+              "close": "/api/v1/plugins/official.poll-assistant/:unitId/operations/closePoll"
             },
             "relatedCommandIds": []
           }
@@ -219076,10 +219076,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -219095,9 +219095,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -219113,9 +219113,9 @@
             "description": "Create, review and close polls for this group.",
             "helpText": "Create, review and close polls for this group.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/pollView",
-              "create": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/createPoll",
-              "close": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/closePoll"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/pollView",
+              "create": "/api/v1/plugins/official.poll-assistant/:unitId/operations/createPoll",
+              "close": "/api/v1/plugins/official.poll-assistant/:unitId/operations/closePoll"
             },
             "relatedCommandIds": []
           }
@@ -224648,10 +224648,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -224667,9 +224667,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -224685,9 +224685,9 @@
             "description": "Create, review and close polls for this group.",
             "helpText": "Create, review and close polls for this group.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/pollView",
-              "create": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/createPoll",
-              "close": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/closePoll"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/pollView",
+              "create": "/api/v1/plugins/official.poll-assistant/:unitId/operations/createPoll",
+              "close": "/api/v1/plugins/official.poll-assistant/:unitId/operations/closePoll"
             },
             "relatedCommandIds": []
           }
@@ -230262,10 +230262,10 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "creationPresetsView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/creationPresetsView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addCreationPreset",
-              "save": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/saveCreationPreset?index=:index",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeCreationPreset?index=:index",
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/creationPresetsView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addCreationPreset",
+              "save": "/api/v1/plugins/official.poll-assistant/:unitId/operations/saveCreationPreset?index=:index",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeCreationPreset?index=:index",
               "actions": "/api/v1/operator-console/workflow-actions"
             },
             "relatedCommandIds": [
@@ -230281,9 +230281,9 @@
             "builderId": "generic.console-view.v1",
             "stateOperation": "workingHoursView",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/workingHoursView",
-              "add": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/addWorkingHoursWindow",
-              "remove": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/removeWorkingHoursWindow?index=:index"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/workingHoursView",
+              "add": "/api/v1/plugins/official.poll-assistant/:unitId/operations/addWorkingHoursWindow",
+              "remove": "/api/v1/plugins/official.poll-assistant/:unitId/operations/removeWorkingHoursWindow?index=:index"
             },
             "relatedCommandIds": [
               "/poll create"
@@ -230299,9 +230299,9 @@
             "description": "Create, review and close polls for this group.",
             "helpText": "Create, review and close polls for this group.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/pollView",
-              "create": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/createPoll",
-              "close": "/api/v1/plugins/official.poll-assistant/:scopeId/operations/closePoll"
+              "state": "/api/v1/plugins/official.poll-assistant/:unitId/operations/pollView",
+              "create": "/api/v1/plugins/official.poll-assistant/:unitId/operations/createPoll",
+              "close": "/api/v1/plugins/official.poll-assistant/:unitId/operations/closePoll"
             },
             "relatedCommandIds": []
           }

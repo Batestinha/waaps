@@ -376,7 +376,7 @@
               "helpText": "Review feedback and choose when to apply it.",
               "builderId": "official.nl-assistant.personality.v1",
               "builderEndpoints": {
-                "state": "/api/v1/plugins/official.nl-assistant/:scopeId/personality"
+                "state": "/api/v1/plugins/official.nl-assistant/:unitId/personality"
               }
             },
             "dangerous": false,

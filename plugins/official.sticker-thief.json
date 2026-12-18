@@ -11639,8 +11639,8 @@
             "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "helpText": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/collectionView",
-              "retry": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/retryFavorites"
+              "state": "/api/v1/plugins/official.sticker-thief/:unitId/operations/collectionView",
+              "retry": "/api/v1/plugins/official.sticker-thief/:unitId/operations/retryFavorites"
             },
             "relatedCommandIds": []
           }
@@ -12238,8 +12238,8 @@
             "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "helpText": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/collectionView",
-              "retry": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/retryFavorites"
+              "state": "/api/v1/plugins/official.sticker-thief/:unitId/operations/collectionView",
+              "retry": "/api/v1/plugins/official.sticker-thief/:unitId/operations/retryFavorites"
             },
             "relatedCommandIds": []
           }
@@ -12837,8 +12837,8 @@
             "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "helpText": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/collectionView",
-              "retry": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/retryFavorites"
+              "state": "/api/v1/plugins/official.sticker-thief/:unitId/operations/collectionView",
+              "retry": "/api/v1/plugins/official.sticker-thief/:unitId/operations/retryFavorites"
             },
             "relatedCommandIds": []
           }
@@ -13436,8 +13436,8 @@
             "description": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "helpText": "Review this scope’s stickers and the selected account’s WhatsApp favorites.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/collectionView",
-              "retry": "/api/v1/plugins/official.sticker-thief/:scopeId/operations/retryFavorites"
+              "state": "/api/v1/plugins/official.sticker-thief/:unitId/operations/collectionView",
+              "retry": "/api/v1/plugins/official.sticker-thief/:unitId/operations/retryFavorites"
             },
             "relatedCommandIds": []
           }

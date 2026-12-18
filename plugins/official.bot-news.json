@@ -1023,9 +1023,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -2062,9 +2062,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -3101,9 +3101,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -4140,9 +4140,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -5179,9 +5179,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -6223,9 +6223,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -7210,9 +7210,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -8265,9 +8265,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -9325,9 +9325,9 @@
             "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
             "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/newsView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             },
             "relatedCommandIds": []
           }
@@ -10532,8 +10532,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -10547,7 +10547,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -10561,7 +10561,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -10575,8 +10575,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -11713,8 +11713,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -11728,7 +11728,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -11742,7 +11742,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -11756,8 +11756,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -12895,8 +12895,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -12910,7 +12910,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -12924,7 +12924,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -12938,8 +12938,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -14059,8 +14059,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -14074,7 +14074,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -14088,7 +14088,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -14102,8 +14102,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -15228,8 +15228,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -15243,7 +15243,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -15257,7 +15257,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -15271,8 +15271,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -15735,9 +15735,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -15822,8 +15822,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -15837,7 +15837,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -15851,7 +15851,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -15865,8 +15865,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -16407,9 +16407,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -16494,8 +16494,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -16509,7 +16509,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -16523,7 +16523,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -16537,8 +16537,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -17079,9 +17079,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -17166,8 +17166,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -17181,7 +17181,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -17195,7 +17195,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -17209,8 +17209,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -17751,9 +17751,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -17838,8 +17838,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -17853,7 +17853,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -17867,7 +17867,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -17881,8 +17881,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -18423,9 +18423,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -18510,8 +18510,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -18525,7 +18525,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -18539,7 +18539,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -18553,8 +18553,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -19095,9 +19095,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -19182,8 +19182,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -19197,7 +19197,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -19211,7 +19211,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -19225,8 +19225,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -19767,9 +19767,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -19854,8 +19854,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -19869,7 +19869,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -19883,7 +19883,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -19897,8 +19897,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -20439,9 +20439,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -20526,8 +20526,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -20541,7 +20541,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -20555,7 +20555,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -20569,8 +20569,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -21111,9 +21111,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -21198,8 +21198,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -21213,7 +21213,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -21227,7 +21227,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -21241,8 +21241,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -21783,9 +21783,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -21870,8 +21870,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -21885,7 +21885,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -21899,7 +21899,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -21913,8 +21913,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -22455,9 +22455,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -22542,8 +22542,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -22557,7 +22557,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -22571,7 +22571,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -22585,8 +22585,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -23135,9 +23135,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -23222,8 +23222,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -23237,7 +23237,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -23251,7 +23251,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -23265,8 +23265,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -23815,9 +23815,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -23902,8 +23902,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -23917,7 +23917,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -23931,7 +23931,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -23945,8 +23945,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -24512,9 +24512,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -24599,8 +24599,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -24614,7 +24614,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -24628,7 +24628,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -24642,8 +24642,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -25152,9 +25152,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -25239,8 +25239,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -25254,7 +25254,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -25268,7 +25268,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -25282,8 +25282,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -25862,9 +25862,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -25949,8 +25949,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -25964,7 +25964,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -25978,7 +25978,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -25992,8 +25992,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],
@@ -26672,9 +26672,9 @@
               "builderId": "generic.picture.v1",
               "helpText": "The updates group’s picture: a Material icon drawn black on light grey, or a photo you upload. The default is the update icon it has always had. Used when the group is created; a change is applied to the group at once.",
               "builderEndpoints": {
-                "icons": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureIcons",
-                "upload": "/api/v1/plugins/official.bot-news/:scopeId/operations/pictureUpload",
-                "photo": "/api/v1/plugins/official.bot-news/:scopeId/operations/picturePhoto"
+                "icons": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureIcons",
+                "upload": "/api/v1/plugins/official.bot-news/:unitId/operations/pictureUpload",
+                "photo": "/api/v1/plugins/official.bot-news/:unitId/operations/picturePhoto"
               }
             }
           },
@@ -26759,8 +26759,8 @@
             "helpText": "Draft, review and publish an edition.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/composeView",
-              "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/composeView",
+              "edit": "/api/v1/plugins/official.bot-news/:unitId/operations/editEdition"
             }
           },
           {
@@ -26774,7 +26774,7 @@
             "helpText": "Search published editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/historyView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/historyView"
             }
           },
           {
@@ -26788,7 +26788,7 @@
             "helpText": "Review releases, rule changes and command changes.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/sourcesView"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/sourcesView"
             }
           },
           {
@@ -26802,8 +26802,8 @@
             "helpText": "Manage the group that receives editions.",
             "relatedCommandIds": [],
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/deliveryView",
-              "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+              "state": "/api/v1/plugins/official.bot-news/:unitId/operations/deliveryView",
+              "group": "/api/v1/plugins/official.bot-news/:unitId/operations/updatesGroup"
             }
           }
         ],

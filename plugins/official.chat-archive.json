@@ -3507,7 +3507,7 @@
             "description": "Check the external archive access policy that applies in this chat.",
             "helpText": "Check the external archive access policy that applies in this chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.chat-archive/:scopeId/operations/checkAccess"
+              "state": "/api/v1/plugins/official.chat-archive/:unitId/operations/checkAccess"
             },
             "relatedCommandIds": []
           }
@@ -3788,7 +3788,7 @@
             "description": "Check the external archive access policy that applies in this chat.",
             "helpText": "Check the external archive access policy that applies in this chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.chat-archive/:scopeId/operations/checkAccess"
+              "state": "/api/v1/plugins/official.chat-archive/:unitId/operations/checkAccess"
             },
             "relatedCommandIds": []
           }
@@ -4079,7 +4079,7 @@
             "description": "Check the external archive access policy that applies in this chat.",
             "helpText": "Check the external archive access policy that applies in this chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.chat-archive/:scopeId/operations/checkAccess"
+              "state": "/api/v1/plugins/official.chat-archive/:unitId/operations/checkAccess"
             },
             "relatedCommandIds": []
           }
@@ -4398,7 +4398,7 @@
             "description": "Check the external archive access policy that applies in this chat.",
             "helpText": "Check the external archive access policy that applies in this chat.",
             "builderEndpoints": {
-              "state": "/api/v1/plugins/official.chat-archive/:scopeId/operations/checkAccess"
+              "state": "/api/v1/plugins/official.chat-archive/:unitId/operations/checkAccess"
             },
             "relatedCommandIds": []
           }
