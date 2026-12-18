@@ -13,6 +13,125 @@
   "repository": "https://github.com/Batestinha/wabp-plugin-calendar",
   "versions": [
     {
+      "version": "1.3.0",
+      "sdkVersion": "0.3.117",
+      "coreApiRange": "^0.3.105",
+      "commands": [],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "calendar.feed.replace.v1",
+          "enabledSetting": "publishCalendar"
+        },
+        {
+          "capabilityId": "calendar.subscription.status.v1",
+          "enabledSetting": "publishCalendar"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.workspace-calendar.projection.v1",
+          "methods": [
+            {
+              "name": "replace",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.calendar.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": "^1.3.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": ">=0.32.0",
+          "description": "Receives event schedules for publication to the connected workspace’s calendar."
+        }
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [],
+      "cancellation": {
+        "workflows": []
+      },
+      "operatorConsole": {
+        "controls": [
+          {
+            "path": "publishCalendar",
+            "id": "plugin.official.calendar.publishCalendar",
+            "label": "Publish calendar",
+            "description": "Let Event Manager publish this scope’s events to the connected workspace’s calendar. Publish to Calendar must also be on in Event Manager.",
+            "section": "Calendar",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Let Event Manager publish this scope’s events to the connected workspace’s calendar. Publish to Calendar must also be on in Event Manager."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "pages": [],
+        "internalConfigPaths": [],
+        "configPaths": [
+          "publishCalendar"
+        ]
+      },
+      "help": {
+        "featureId": "workspace-calendar",
+        "titleKey": "official.calendar.title",
+        "summaryKey": "official.calendar.description",
+        "topics": [
+          {
+            "topicId": "workspace-calendar",
+            "titleKey": "official.calendar.title",
+            "summaryKey": "official.calendar.description",
+            "commands": [],
+            "instructionKeys": [
+              "official.calendar.description"
+            ]
+          }
+        ]
+      },
+      "memberSubscriptions": [
+        {
+          "id": "calendar",
+          "kind": "external",
+          "scope": "community",
+          "serviceId": "official.calendar.subscriptions.v1",
+          "labelKey": "official.calendar.subscription.title"
+        }
+      ],
+      "operationCatalogVersion": 1,
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/waap-plugin-calendar/releases/download/v1.3.0/official.calendar-1.3.0.tgz"
+      },
+      "checksumSha256": "0a101a1937a14161013334f6b708172c5b92543ae377c050a6ac6f5c5deafc01"
+    },
+    {
       "version": "1.2.0",
       "coreApiRange": "^0.3.34",
       "commands": [],

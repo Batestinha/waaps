@@ -18,6 +18,363 @@
   ],
   "versions": [
     {
+      "version": "0.4.0",
+      "sdkVersion": "0.3.117",
+      "coreApiRange": "^0.3.105",
+      "commands": [],
+      "help": {
+        "featureId": "address-book",
+        "titleKey": "official.address-book-sync.help.feature.title",
+        "summaryKey": "official.address-book-sync.help.feature.summary",
+        "order": 80,
+        "aliases": [
+          "contacts",
+          "address book"
+        ],
+        "topics": [
+          {
+            "topicId": "sync-address-book",
+            "titleKey": "official.address-book-sync.help.sync.title",
+            "summaryKey": "official.address-book-sync.help.sync.summary",
+            "instructionKeys": [
+              "official.address-book-sync.help.sync.instruction"
+            ],
+            "keywords": [
+              "contacts",
+              "join",
+              "member",
+              "sync"
+            ],
+            "availability": {
+              "invocation": "either",
+              "permission": "plugin.configure"
+            }
+          }
+        ]
+      },
+      "eventSubscriptions": [
+        "participant.change",
+        "message",
+        "plugin.job"
+      ],
+      "requiredPermissions": [
+        "plugin.configure"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "contact.saveToAddressBook"
+      ],
+      "backgroundJobs": [
+        "contact-sync.reconcile",
+        "contact-sync.retry"
+      ],
+      "cancellation": {
+        "workflows": []
+      },
+      "dependencies": [],
+      "integrations": [],
+      "assistant": {
+        "summary": "Automatically saves unknown arriving members using push name, persisted display name, or username and supports explicit backfill and repair.",
+        "useCases": [
+          "Explain whether unknown joining members will be saved to the address book.",
+          "Summarize the configured suffix and event triggers.",
+          "Backfill unknown current group participants after enabling the plugin.",
+          "Repair historical plugin-saved number fallback names when a push name or username is now available.",
+          "Describe duplicate suppression for repeated participant-change events."
+        ],
+        "prerequisites": [
+          "The plugin must be enabled in the target managed scope.",
+          "The active transport must support WhatsApp address-book contact saves.",
+          "The runtime must provide live group participant, profile-name, and contact lookup helpers."
+        ],
+        "limitations": [
+          "Names that are not yet available remain pending and are retried automatically.",
+          "WhatsApp clients may not reflect app-state contact saves uniformly across devices."
+        ]
+      },
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "saveOnJoin",
+          "saveOnAdd",
+          "saveOnApproval",
+          "suffix",
+          "exemptGroupChatIds",
+          "dedupeTtlSeconds",
+          "crewRecipients",
+          "crewSyncMode"
+        ],
+        "controls": [
+          {
+            "id": "plugin.official.address-book-sync.enabled",
+            "path": "enabled",
+            "label": "Enabled",
+            "description": "Save unknown arriving group members to the WhatsApp address book.",
+            "section": "Address Book Sync",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Save unknown arriving group members to the WhatsApp address book."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.saveOnJoin",
+            "path": "saveOnJoin",
+            "label": "Direct joins",
+            "description": "Save contacts when WhatsApp reports a direct join.",
+            "section": "Address Book Sync",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Save contacts when WhatsApp reports a direct join."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.saveOnAdd",
+            "path": "saveOnAdd",
+            "label": "Admin-added members",
+            "description": "Save contacts when a member is added by an admin.",
+            "section": "Address Book Sync",
+            "order": 30,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Save contacts when a member is added by an admin."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.saveOnApproval",
+            "path": "saveOnApproval",
+            "label": "Approved requests",
+            "description": "Save contacts after an admin approves a membership request.",
+            "section": "Address Book Sync",
+            "order": 40,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Save contacts after an admin approves a membership request."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.suffix",
+            "path": "suffix",
+            "label": "Name suffix",
+            "description": "Suffix appended to saved contact names.",
+            "section": "Address Book Sync",
+            "order": 50,
+            "schema": {
+              "type": "string"
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "Suffix appended to saved contact names."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.exemptGroupChatIds",
+            "path": "exemptGroupChatIds",
+            "label": "Exempt groups",
+            "description": "Managed groups in this scope that should not save arriving members.",
+            "section": "Address Book Sync",
+            "order": 60,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "Managed groups in this scope that should not save arriving members."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.crewRecipients",
+            "path": "crewRecipients",
+            "label": "Sync contacts to",
+            "section": "Address Book Sync",
+            "order": 24,
+            "description": "Choose the members whose WhatsApp address books receive contacts from this profile.",
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "participants",
+                  "label": "Members with Address Book Sync enabled"
+                },
+                {
+                  "value": "crew",
+                  "label": "Every member of the crew"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "Choose the members whose WhatsApp address books receive contacts from this profile."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          },
+          {
+            "id": "plugin.official.address-book-sync.crewSyncMode",
+            "path": "crewSyncMode",
+            "label": "Contacts to share",
+            "section": "Address Book Sync",
+            "order": 25,
+            "description": "Choose which contacts participating crew members share. Each member keeps its own address book.",
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "managed",
+                  "label": "Plugin-managed contacts"
+                },
+                {
+                  "value": "all-saved",
+                  "label": "All WhatsApp-saved contacts"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "Choose which contacts participating crew members share. Each member keeps its own address book."
+            },
+            "relatedActionIds": [
+              "official.address-book-sync.backfill"
+            ]
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "dedupeTtlSeconds",
+            "reason": "Retained for stored configuration compatibility. Confirmed account address-book state now prevents duplicate saves."
+          }
+        ],
+        "panels": [
+          {
+            "id": "repairContacts",
+            "label": "Repair contacts",
+            "section": "Repair contacts",
+            "order": 40,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "contactRepair",
+            "description": "Preview and repair saved contacts for the selected account or chat.",
+            "helpText": "Preview and repair saved contacts for the selected account or chat.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.address-book-sync/:unitId/operations/contactRepair",
+              "preview": "/api/v1/plugins/official.address-book-sync/:unitId/operations/preview",
+              "repair": "/api/v1/plugins/official.address-book-sync/:unitId/operations/repair"
+            },
+            "relatedCommandIds": [],
+            "purpose": "task"
+          }
+        ],
+        "tools": [
+          {
+            "id": "contactRepair",
+            "label": "Repair contacts",
+            "targets": [
+              "account",
+              "group",
+              "community"
+            ],
+            "panelIds": [
+              "repairContacts"
+            ]
+          }
+        ],
+        "chatPanels": [
+          {
+            "id": "contacts",
+            "title": "Contacts",
+            "placement": "members",
+            "targets": [
+              "group",
+              "community"
+            ],
+            "order": 20,
+            "paths": [
+              "enabled",
+              "saveOnJoin",
+              "saveOnAdd",
+              "saveOnApproval",
+              "suffix",
+              "exemptGroupChatIds"
+            ],
+            "toolId": "contactRepair",
+            "panelIds": [
+              "repairContacts"
+            ]
+          }
+        ]
+      },
+      "externalActions": [
+        {
+          "actionId": "official.address-book-sync.backfill",
+          "access": "mutation",
+          "scope": "account",
+          "timeoutMs": 120000
+        }
+      ],
+      "operationCatalogVersion": 1,
+      "memberSubscriptions": [],
+      "consoleOperations": [
+        {
+          "operationId": "official.address-book-sync.contactRepair",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Preview and repair saved contacts for the selected account or chat."
+        },
+        {
+          "operationId": "official.address-book-sync.preview",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Preview and repair saved contacts for the selected account or chat."
+        },
+        {
+          "operationId": "official.address-book-sync.repair",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Preview and repair saved contacts for the selected account or chat."
+        }
+      ],
+      "crewCollection": true,
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/waap-plugin-address-book-sync/releases/download/v0.4.0/official.address-book-sync-0.4.0.tgz"
+      },
+      "checksumSha256": "b6b9af55621ae4f022d146ef6d456d60538747bc0a37ad3ebbe3d1fcd161e3a8"
+    },
+    {
       "version": "0.3.8",
       "coreApiRange": "^0.3.31",
       "commands": [],
