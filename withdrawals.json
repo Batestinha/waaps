@@ -1012,6 +1012,618 @@
       "withdrawnAt": "2026-12-16T11:05:18.107Z",
       "approvedBy": "Batestinha",
       "approval": "https://github.com/Batestinha/waaps/pull/215"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "1.1.0",
+      "checksumSha256": "c1dad60d0dd4850c5faaca321f444420f5f0f2607f52df54ecbb7c242ddd16c6",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.55.1",
+      "checksumSha256": "fad6ef795d2c81867026b4e4566099f74d6ef299883f7fdafee73065a127e52e",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.38.0",
+      "checksumSha256": "f627a0ec2345af297a5d9b55add464cab87ea7167232734e5d614c4a4b9f9874",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.33.0",
+      "checksumSha256": "9df4cc8fd830584bc249afba18e2f53e5838edbc0e0b17d9a9a3d83eda351865",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.33.1",
+      "checksumSha256": "4d0925973293ff441d6e40f53ed9df4f484631b481ee526540db1e3a3dba9fcf",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.34.0",
+      "checksumSha256": "1f4b16aae8834df04db37f8dd088e7121f2ca0065616a8f5200ce28082f13311",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.35.0",
+      "checksumSha256": "3b0398466aecee23bfc70af98bfd1bccdd8ab05d882b638bf50140860723cc76",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.36.0",
+      "checksumSha256": "061c54412b5b5d440e1340e594e5a7b3a39b4b8f6349de74be1668309856b609",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.37.0",
+      "checksumSha256": "d830cf678ca96c305d38b1f86cea07b44d93df4557a2d7ee98f1072a3cfd1c09",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.39.0",
+      "checksumSha256": "e7589385a67437f07fc47270a75a35d12b9a81c440208924336453a7b22b5b7e",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.39.1",
+      "checksumSha256": "8fa52f7ef152638b2f22e86f0584925119626d4d16a00e093e886ff947142b7f",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.40.0",
+      "checksumSha256": "c586c79866c90b7f7ad8aed547cc5cbc71b9d6bf67e60ebcb3d54c1ef60f5829",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.41.0",
+      "checksumSha256": "76a9901a85ca31cf77c9718613b6faaa8a44b356c42a36ff3690b9d405eddf76",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.41.1",
+      "checksumSha256": "043fe68951f234450fecaceee765cc3ffc130860bd4967cc0795a42134e59abe",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.42.0",
+      "checksumSha256": "eb168185c3601b4e392d137344e0452c7b66171a4c491969d7450487856d358f",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.43.0",
+      "checksumSha256": "947900d90d0f4121d57ff4164a8737ae22ad85424942fa386b70d26fefca22e5",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.43.1",
+      "checksumSha256": "fd392b71c09d779b57c848c4235b0d0cdb0d00927b3490ba1e7b6c1f4c4a3f9c",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.44.0",
+      "checksumSha256": "83afa3837a190f0294df4149b0654f2c5fce13482f7f3c2f5fc5c88f100f22f7",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.44.1",
+      "checksumSha256": "c31c3ad950da375e87656d76f96b827194a2f93cfaf6650edd8a2e60f89ce4ea",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.45.0",
+      "checksumSha256": "abdd9c5fa0df789530c94bf339dea7c7d9c881e9875435d54e2d358ba4165dfe",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.45.1",
+      "checksumSha256": "401a2bbd29d513cca210a09b81268881bb038e68f711b84fb9ad4ba90146fecb",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.46.0",
+      "checksumSha256": "9b115dbf410e2734a76bd36a0cd28eae541a728ca34b7761bffa620151b79e98",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.46.1",
+      "checksumSha256": "1875bc394f935ac82305168faaf35a032a4b327480f2e0dacf37b7400782b26c",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.47.0",
+      "checksumSha256": "aa0cc687abdc5623603d42b9f37efd5f923e72ba23c63e9f3fbbb79bb3fbd9e8",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.48.0",
+      "checksumSha256": "7bc3d1dd23c1b6f9db64aa7b0bbed5e36bb707fea85e233e27d76e92372ecec8",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.49.0",
+      "checksumSha256": "372ebfd9ea78d063f1a70a8781f2a2e1873e438dcd81487595286f6f7115b602",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.50.0",
+      "checksumSha256": "6a4b4c1799b0047a4acdf3027b4d3fcbd8641968cb04c52261a7d03de8056b6c",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.51.0",
+      "checksumSha256": "fedb7179e4010a63e3233de29a21fad489dab4183feb60744ba64363330b5ca3",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.51.1",
+      "checksumSha256": "497416206191187d34720c3eef8a583dbd14c2f039a180b8f42e37b3dd57bbb0",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.52.0",
+      "checksumSha256": "ff3c331138fc6eabeaa0b048722121a1d347809e2514c2f3749bda24c0f97208",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.52.1",
+      "checksumSha256": "9db4dc812ef3bb63d154165ed9b8b76da9fc6a1845ada923e4c3647a623acc7c",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.53.0",
+      "checksumSha256": "0b6bfb1d04eedac455c1bd6b4683cb05151257b53d4bb86d1cb462acc836c292",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.53.1",
+      "checksumSha256": "5c3234eb83da6f1432e67b4a3a3173ffe738f2446d0955f204e2af9de5207165",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.53.2",
+      "checksumSha256": "b887518f3f837b6ff832b8a3602253da3ab0cc559dded32422cb0a100135c50e",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.54.0",
+      "checksumSha256": "d32d336be87ed181960b24452938dddb7a10e1134b0843ddc2b023be77695224",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.55.3",
+      "checksumSha256": "155b24b8f6b9d9f2de81d5836c4266b480d23d5263368ac756e2a9eb833e23e2",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.55.4",
+      "checksumSha256": "ffb7c792a35fc8fe142d39d8c89c81580ee716dc3ca9bca76242dec18ff8435a",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.55.5",
+      "checksumSha256": "4a55b7ded767260e8e04dbdc3786ef7637334524d22c64317b1c4c09f374d5f7",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.55.6",
+      "checksumSha256": "51492ee8ebcec5b814deb22a577a2bab781651b9994c001dfc6b39e6e39c2ebf",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.56.0",
+      "checksumSha256": "554eb2ae60d332d6e9ca07613a7af34b4e935d7974d25ae01b4a46c59264b672",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.57.0",
+      "checksumSha256": "4c93c4dc59087e2b43c560a81bde2f58bf998f8769d8318299137aa4f71fcd67",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.58.0",
+      "checksumSha256": "bb20d67132af078c65645e1e30ca5f251b5658fb0908bc3fb5149eef582b94ba",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.59.0",
+      "checksumSha256": "4cdb6df8ec797a51164bd3620d6b15cf6060a54de6be582c3ec921462bf4db9d",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.59.1",
+      "checksumSha256": "8deea1f29136c760bb067be89537c204227fa6ec4c28406b78a2e58a3ae1557f",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.60.0",
+      "checksumSha256": "35fe42cafd79ca8808e0e0afb5eb87873bd1bfbbc3825b3543676fea700d31b1",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.60.1",
+      "checksumSha256": "657b0162eb58f4d18913966762cee7eb7c4d36f8bdf5c5013d3fd6655023967e",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.61.0",
+      "checksumSha256": "282789e67522702d522e4ff627954e411ccddcf0b4ae708a2e25c17148212d8c",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.0",
+      "checksumSha256": "a5c9fcc323befcf96afa5584b5010425d465d2f5fc120fd1defa47ebc90c5b76",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.1",
+      "checksumSha256": "fc0241086b9343bbd0d77245956c2f7d882f87bdc687f4ac18c3febe32809002",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.2",
+      "checksumSha256": "60265322776de9c6316f06033f541fb1dc0ee2730e17d02b43d6c00cdc3c1a6e",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.3",
+      "checksumSha256": "bc74d5be5ea4b1f2c815c7f078aafa5e0b635495a14608a36c8b7caddf8e1eb8",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.4",
+      "checksumSha256": "f9b6653e0881a7918a13c57f5544cdcc575fa9e30166c5167eee4f9377116197",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.5",
+      "checksumSha256": "6830f1e8cbb43981f0a0f47af074403ec6b295fb2a2937850883737b10db2216",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.6",
+      "checksumSha256": "1decac90ac782301bf78a06678582a2918a3195dd486ba8df10e3bfaffe86e39",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.62.7",
+      "checksumSha256": "d14de0c0efcd5d02feb868593637522075653ca18d172ed47400490853338e9a",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.63.0",
+      "checksumSha256": "7a366eb34341f8876a16c4af9f2696b03669a1cecd50f4b74cc2d9172ebc40be",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.64.1",
+      "checksumSha256": "a1e22d0e9104149882c3de0f39cdfd8f9acf7c319e9491b02733067fdc782487",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.65.0",
+      "checksumSha256": "e57c7150ee40ba377c38f98c4fdf125c29742364fe40d90074e36921a23f8f57",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.65.1",
+      "checksumSha256": "485fd4e014709c02bb106ac42d2d2602c700b8a478c515557124dd7638a5d3b8",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.66.0",
+      "checksumSha256": "df3ffb13195b4a7009137799acc0421aedb2f3e2687977a0174ec01627d4fa75",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.66.1",
+      "checksumSha256": "4c6815076692f698887d3fbddbfb3f684a8b784138111e5f0ca001e99674f161",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.67.0",
+      "checksumSha256": "35340dc16e5755f6b2dd2e34c445adf706b136a6ac49243d7cf17436a29f1364",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.68.0",
+      "checksumSha256": "9e494f883acef6cf36d8fa019f58c8094a1f1845f158ca686e9d843418ce6374",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.69.0",
+      "checksumSha256": "b81672db0c9a0edceb585fe4899afedb2be4e71e742a7bef4d56b405a7aec6c6",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.70.0",
+      "checksumSha256": "62ad2732f66d508d930f215a1ecb5f810eef86f227a53cd85b2d3a47b52fd997",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.71.0",
+      "checksumSha256": "104a798e5c6687fddda74e1baa0bbccf73a90ab9bdebcd64f85eda51b7875c15",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "0.71.1",
+      "checksumSha256": "25b8ecb802e953876184850f788ef523d130aef9444d3d32eef1c30d145d01e1",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
+    },
+    {
+      "pluginId": "official.event-manager",
+      "version": "1.0.0",
+      "checksumSha256": "3330d36ee5e41c73f5db07616c3a40a96719ae22348f0460be8e2bb05a0c473c",
+      "reason": "Retired identity. Use official.unit-events instead. Installing both registers conflicting event commands.",
+      "withdrawnAt": "2026-12-19T21:48:57.817Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/waaps/pull/219"
     }
   ]
 }

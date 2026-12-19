@@ -124,14 +124,14 @@ the authorised bot, unit, profile and optional interaction.
 
 ## Retired plugin identities
 
+Install Event Manager as `official.unit-events`. It has its own data store. Existing event data requires a separate migration.
+
 Install the successor shown below. Existing data and historical service names
 are handled by WAAP's migration adapters. The former IDs cannot be reused.
 
 | Former official plugin ID | Current official plugin ID |
 | --- | --- |
 | community-admin | admin-assistant |
-| community-events | unit-events |
-| event-manager | unit-events |
 | community-governance | community-governor |
 | community-permanent-member-tag | sticky-member-tags |
 | community-subgroups | admin-assistant |
