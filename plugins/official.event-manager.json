@@ -1,5 +1,6 @@
 {
   "pluginId": "official.event-manager",
+  "supersededBy": "official.unit-events",
   "name": "Event Manager",
   "description": "Creates and edits community events, and manages event groups and announcements. It can publish calendar updates and share forecasts for event locations.",
   "author": {
