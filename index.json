@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryName": "WAAPS",
-  "generatedAt": "2026-11-22T23:08:00.000Z",
+  "generatedAt": "2026-12-19T16:55:22.000Z",
   "plugins": [
     {
       "pluginId": "official.address-book-sync",
@@ -136912,6 +136912,7 @@
     },
     {
       "pluginId": "official.event-manager",
+      "supersededBy": "official.unit-events",
       "name": "Event Manager",
       "description": "Creates and edits community events, and manages event groups and announcements. It can publish calendar updates and share forecasts for event locations.",
       "author": {
@@ -899333,6 +899334,742 @@
       "license": "MIT",
       "privacyNotes": "Runs through WABP host capabilities. Scope settings and runtime state remain in WABP; this package uses no independent account database or external HTTP provider.",
       "repository": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags"
+    },
+    {
+      "pluginId": "official.unit-events",
+      "name": "Event Manager",
+      "author": {
+        "name": "WABP Event Manager contributors"
+      },
+      "description": "Custom event profiles, private intake and unit calendars.",
+      "trust": "official",
+      "versions": [
+        {
+          "commands": [
+            "/event new",
+            "/event list",
+            "/event view",
+            "/event edit",
+            "/event cancel",
+            "/event finish",
+            "/event",
+            "/event status"
+          ],
+          "eventSubscriptions": [
+            "plugin.job"
+          ],
+          "requiredPermissions": [
+            "plugin.unit-events.organize",
+            "plugin.unit-events.manage"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.create",
+            "group.dismantle",
+            "group.setSubject",
+            "group.setDescription",
+            "group.setPicture"
+          ],
+          "backgroundJobs": [
+            "recoverDelivery",
+            "eventGroupDetails"
+          ],
+          "dependencies": [],
+          "version": "0.6.2",
+          "coreApiRange": "^0.3.104",
+          "roles": [
+            {
+              "key": "organizer",
+              "labelKey": "official.unit-events.organizer",
+              "descriptionKey": "official.unit-events.organizerHelp",
+              "permissions": [
+                "plugin.unit-events.organize"
+              ]
+            },
+            {
+              "key": "manager",
+              "labelKey": "official.unit-events.manager",
+              "descriptionKey": "official.unit-events.managerHelp",
+              "permissions": [
+                "plugin.unit-events.organize",
+                "plugin.unit-events.manage"
+              ]
+            }
+          ],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.unit-events.organize",
+              "action": "plugin.unit-events.organize",
+              "title": "Organize events",
+              "description": "Create events and mutate your own events.",
+              "defaultAccess": "explicit"
+            },
+            {
+              "id": "official.unit-events.manage",
+              "action": "plugin.unit-events.manage",
+              "title": "Manage all events",
+              "description": "Create and mutate any event in the assigned unit.",
+              "defaultAccess": "explicit"
+            }
+          ],
+          "help": {
+            "featureId": "unit-events",
+            "titleKey": "official.unit-events.title",
+            "summaryKey": "official.unit-events.description",
+            "order": 35,
+            "topics": [
+              {
+                "topicId": "unit-events",
+                "titleKey": "official.unit-events.title",
+                "summaryKey": "official.unit-events.description",
+                "order": 10,
+                "commands": [
+                  "/event new",
+                  "/event list",
+                  "/event view",
+                  "/event edit",
+                  "/event cancel",
+                  "/event finish",
+                  "/event",
+                  "/event status"
+                ],
+                "instructionKeys": [
+                  "official.unit-events.instruction"
+                ],
+                "exampleKeys": [
+                  "official.unit-events.example"
+                ],
+                "keywords": [
+                  "event",
+                  "calendar"
+                ]
+              }
+            ]
+          },
+          "cancellation": {
+            "workflows": []
+          },
+          "memberSubscriptions": [],
+          "databases": [
+            {
+              "name": "events",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/events"
+            }
+          ],
+          "dataVersion": "1",
+          "integrations": [
+            {
+              "pluginId": "official.community-governor",
+              "versionRange": "*",
+              "description": "Governance and event subgroup policy."
+            },
+            {
+              "pluginId": "official.admin-assistant",
+              "versionRange": "*",
+              "description": "Provision the governed event subgroup."
+            },
+            {
+              "pluginId": "official.calendar",
+              "versionRange": ">=1.2.5",
+              "description": "Publish the unit schedule through Integration Manager."
+            },
+            {
+              "pluginId": "official.rockdb",
+              "versionRange": ">=0.3.2",
+              "description": "Find climbing venues and parking."
+            },
+            {
+              "pluginId": "official.geocoder",
+              "versionRange": ">=0.3.0",
+              "description": "Map search, remembered places and time zones."
+            },
+            {
+              "pluginId": "official.weather",
+              "versionRange": "*",
+              "description": "Event forecasts and reminders."
+            },
+            {
+              "pluginId": "official.nl-assistant",
+              "versionRange": "*",
+              "description": "Answer upcoming event questions."
+            },
+            {
+              "pluginId": "official.piwigo-gallery",
+              "versionRange": ">=1.2.3",
+              "description": "Offer scoped event dates and places when selecting an upload album."
+            },
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": "*",
+              "description": "Deliver Calendar projections and Gallery uploads through their configured workspace capabilities."
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.unit-events.v1",
+              "methods": [
+                {
+                  "name": "upcoming",
+                  "access": "read",
+                  "assistantRead": {
+                    "name": "official.unit-events.upcoming",
+                    "descriptionKey": "official.unit-events.upcoming",
+                    "allowScopeMembers": true,
+                    "membership": "effective_scope"
+                  }
+                }
+              ]
+            },
+            {
+              "serviceId": "official.unit-events.gallery.v1",
+              "methods": [
+                {
+                  "name": "albums",
+                  "access": "read"
+                }
+              ]
+            }
+          ],
+          "externalActions": [
+            {
+              "actionId": "official.unit-events.unitContext",
+              "access": "read",
+              "scope": "scope",
+              "description": "unitContext"
+            },
+            {
+              "actionId": "official.unit-events.lookupPlaces",
+              "access": "read",
+              "scope": "scope",
+              "description": "lookupPlaces"
+            },
+            {
+              "actionId": "official.unit-events.resolvePlace",
+              "access": "read",
+              "scope": "scope",
+              "description": "resolvePlace"
+            },
+            {
+              "actionId": "official.unit-events.catalogSources",
+              "access": "read",
+              "scope": "scope",
+              "description": "List the catalogues this unit can use in questions."
+            },
+            {
+              "actionId": "official.unit-events.catalogPage",
+              "access": "read",
+              "scope": "scope",
+              "description": "Read a page of records from a catalogue this unit has."
+            },
+            {
+              "actionId": "official.unit-events.catalogPick",
+              "access": "read",
+              "scope": "scope",
+              "description": "A chosen catalogue record as an answer, with its place."
+            },
+            {
+              "actionId": "official.unit-events.commitEvent",
+              "access": "mutation",
+              "scope": "scope",
+              "description": "commitEvent"
+            },
+            {
+              "actionId": "official.unit-events.resume",
+              "access": "mutation",
+              "scope": "scope",
+              "description": "resume"
+            },
+            {
+              "actionId": "official.unit-events.dispatchTimers",
+              "access": "mutation",
+              "scope": "scope",
+              "description": "Schedule updated open-ended event deadlines."
+            }
+          ],
+          "consoleOperations": [
+            {
+              "operationId": "official.unit-events.eventsView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "eventsView"
+            },
+            {
+              "operationId": "official.unit-events.beginEvent",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "beginEvent"
+            },
+            {
+              "operationId": "official.unit-events.answerEvent",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "answerEvent"
+            },
+            {
+              "operationId": "official.unit-events.confirmEvent",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "confirmEvent"
+            },
+            {
+              "operationId": "official.unit-events.discardEvent",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "discardEvent"
+            },
+            {
+              "operationId": "official.unit-events.mutateEvent",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "mutateEvent"
+            },
+            {
+              "operationId": "official.unit-events.chatSummary",
+              "access": "read",
+              "authorization": "operator",
+              "description": "chatSummary"
+            },
+            {
+              "operationId": "official.unit-events.profilesView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "profilesView"
+            },
+            {
+              "operationId": "official.unit-events.profileBegin",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "profileBegin"
+            },
+            {
+              "operationId": "official.unit-events.profileChange",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "profileChange"
+            },
+            {
+              "operationId": "official.unit-events.profileText",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Describe the variables available in the draft announcement"
+            },
+            {
+              "operationId": "official.unit-events.deliveryView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "deliveryView"
+            },
+            {
+              "operationId": "official.unit-events.resumeEffect",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "resumeEffect"
+            },
+            {
+              "operationId": "official.unit-events.queueStatus",
+              "access": "read",
+              "authorization": "operator",
+              "description": "queueStatus"
+            },
+            {
+              "operationId": "official.unit-events.settingsView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "settingsView"
+            },
+            {
+              "operationId": "official.unit-events.setLimit",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "setLimit"
+            },
+            {
+              "operationId": "official.unit-events.rolesView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "rolesView"
+            },
+            {
+              "operationId": "official.unit-events.grantRole",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "grantRole"
+            },
+            {
+              "operationId": "official.unit-events.pictureIcons",
+              "access": "read",
+              "authorization": "operator",
+              "description": "List the Material icons a group picture can be"
+            },
+            {
+              "operationId": "official.unit-events.pictureUpload",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Keep a photo uploaded for a group picture"
+            },
+            {
+              "operationId": "official.unit-events.picturePhoto",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show an uploaded group picture"
+            }
+          ],
+          "operatorConsole": {
+            "configPaths": [
+              "eventGroupPicture"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.unit-events",
+                "id": "plugin.official.unit-events.eventGroupPicture",
+                "path": "eventGroupPicture",
+                "label": "Event group picture",
+                "description": "Choose a Material icon or upload a photo for event groups. Leave empty to preserve existing pictures.",
+                "section": "Event settings",
+                "order": 114,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "builder",
+                  "builderId": "generic.picture.v1",
+                  "builderEndpoints": {
+                    "icons": "/api/v1/plugins/official.unit-events/:scopeId/operations/pictureIcons",
+                    "upload": "/api/v1/plugins/official.unit-events/:scopeId/operations/pictureUpload",
+                    "photo": "/api/v1/plugins/official.unit-events/:scopeId/operations/picturePhoto"
+                  },
+                  "helpText": "Choose a Material icon or upload a photo for event groups. Leave empty to preserve existing pictures."
+                }
+              }
+            ],
+            "internalConfigPaths": [],
+            "pages": [],
+            "panels": [
+              {
+                "id": "events",
+                "label": "Event Manager",
+                "section": "Event Manager",
+                "order": 10,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "eventsView",
+                "description": "Event Manager",
+                "helpText": "Event Manager",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.unit-events/:scopeId/operations/eventsView",
+                  "beginEvent": "/api/v1/plugins/official.unit-events/:scopeId/operations/beginEvent",
+                  "answerEvent": "/api/v1/plugins/official.unit-events/:scopeId/operations/answerEvent",
+                  "confirmEvent": "/api/v1/plugins/official.unit-events/:scopeId/operations/confirmEvent",
+                  "discardEvent": "/api/v1/plugins/official.unit-events/:scopeId/operations/discardEvent",
+                  "mutateEvent": "/api/v1/plugins/official.unit-events/:scopeId/operations/mutateEvent",
+                  "chatSummary": "/api/v1/plugins/official.unit-events/:scopeId/operations/chatSummary",
+                  "profileBegin": "/api/v1/plugins/official.unit-events/:scopeId/operations/profileBegin",
+                  "profileChange": "/api/v1/plugins/official.unit-events/:scopeId/operations/profileChange",
+                  "profileText": "/api/v1/plugins/official.unit-events/:scopeId/operations/profileText"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "profiles",
+                "label": "Event profiles",
+                "section": "Event Manager",
+                "order": 20,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "profilesView",
+                "description": "Event profiles",
+                "helpText": "Event profiles",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.unit-events/:scopeId/operations/profilesView",
+                  "profileBegin": "/api/v1/plugins/official.unit-events/:scopeId/operations/profileBegin",
+                  "profileChange": "/api/v1/plugins/official.unit-events/:scopeId/operations/profileChange",
+                  "chatSummary": "/api/v1/plugins/official.unit-events/:scopeId/operations/chatSummary",
+                  "profileText": "/api/v1/plugins/official.unit-events/:scopeId/operations/profileText"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "delivery",
+                "label": "Event delivery",
+                "section": "Event Manager",
+                "order": 30,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "deliveryView",
+                "description": "Event delivery",
+                "helpText": "Event delivery",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.unit-events/:scopeId/operations/deliveryView",
+                  "resumeEffect": "/api/v1/plugins/official.unit-events/:scopeId/operations/resumeEffect",
+                  "queueStatus": "/api/v1/plugins/official.unit-events/:scopeId/operations/queueStatus"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "settings",
+                "label": "Event settings",
+                "section": "Event Manager",
+                "order": 40,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "settingsView",
+                "description": "Event settings",
+                "helpText": "Event settings",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.unit-events/:scopeId/operations/settingsView",
+                  "setLimit": "/api/v1/plugins/official.unit-events/:scopeId/operations/setLimit"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "roles",
+                "label": "Event permissions",
+                "section": "Event Manager",
+                "order": 50,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "rolesView",
+                "description": "Event permissions",
+                "helpText": "Event permissions",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.unit-events/:scopeId/operations/rolesView",
+                  "grantRole": "/api/v1/plugins/official.unit-events/:scopeId/operations/grantRole"
+                },
+                "relatedCommandIds": []
+              }
+            ],
+            "tools": [
+              {
+                "id": "events",
+                "label": "Event Manager",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "events"
+                ]
+              },
+              {
+                "id": "profiles",
+                "label": "Event profiles",
+                "targets": [
+                  "profile",
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "profiles"
+                ]
+              },
+              {
+                "id": "delivery",
+                "label": "Event delivery",
+                "targets": [
+                  "account",
+                  "group"
+                ],
+                "panelIds": [
+                  "delivery"
+                ]
+              },
+              {
+                "id": "settings",
+                "label": "Event settings",
+                "targets": [
+                  "installation"
+                ],
+                "panelIds": [
+                  "settings"
+                ]
+              },
+              {
+                "id": "roles",
+                "label": "Event permissions",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "roles"
+                ]
+              },
+              {
+                "id": "events-settings",
+                "label": "Event Manager",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "events"
+                ]
+              },
+              {
+                "id": "profiles-settings",
+                "label": "Event profiles",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "profiles"
+                ]
+              }
+            ],
+            "chatSettings": [
+              {
+                "id": "allEvents",
+                "title": "View all events",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "task": "events",
+                "placement": "chat-settings",
+                "stateOperation": "chatSummary",
+                "toolId": "events-settings"
+              },
+              {
+                "id": "eventProfiles",
+                "title": "Create and manage event profiles",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "task": "events",
+                "placement": "chat-settings",
+                "stateOperation": "chatSummary",
+                "toolId": "profiles-settings"
+              }
+            ],
+            "chatPanels": [
+              {
+                "id": "events",
+                "title": "Events",
+                "task": "events",
+                "placement": "events",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "toolId": "events",
+                "panelIds": [
+                  "events"
+                ]
+              },
+              {
+                "id": "profiles",
+                "title": "Event profiles",
+                "placement": "chat-menu",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "toolId": "profiles",
+                "panelIds": [
+                  "profiles"
+                ]
+              },
+              {
+                "id": "roles",
+                "title": "Event permissions",
+                "placement": "permissions",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "toolId": "roles",
+                "panelIds": [
+                  "roles"
+                ]
+              },
+              {
+                "id": "memberEvents",
+                "title": "Event role",
+                "placement": "member",
+                "targets": [
+                  "group",
+                  "community"
+                ],
+                "toolId": "roles",
+                "panelIds": [
+                  "roles"
+                ]
+              }
+            ],
+            "workQueues": [
+              {
+                "id": "deliveries",
+                "label": "Event deliveries needing attention",
+                "stateOperation": "queueStatus",
+                "toolId": "delivery"
+              }
+            ],
+            "settings": {
+              "sections": [
+                {
+                  "id": "profiles",
+                  "title": "Event profiles",
+                  "controlIds": [
+                    "plugin.official.unit-events.profiles"
+                  ]
+                },
+                {
+                  "id": "settings",
+                  "title": "Event settings",
+                  "controlIds": [
+                    "plugin.official.unit-events.settings",
+                    "plugin.official.unit-events.eventGroupPicture"
+                  ]
+                },
+                {
+                  "id": "roles",
+                  "title": "Event permissions",
+                  "controlIds": [
+                    "plugin.official.unit-events.roles"
+                  ]
+                },
+                {
+                  "id": "events",
+                  "title": "Event Manager",
+                  "controlIds": [
+                    "plugin.official.unit-events.events"
+                  ],
+                  "page": "Events"
+                }
+              ]
+            }
+          },
+          "checksumSha256": "dbf4557d1ff4ded364780ffb233a12d441911e62cd043ed78c367ce9e6dd45f3",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/waaps/releases/download/unit-events-0.6.2/official.unit-events-0.6.2.tgz"
+          },
+          "sdkVersion": "0.3.108",
+          "humanOnlyRoles": [
+            "organizer",
+            "manager"
+          ],
+          "operatorConsoleContributions": {
+            "panelPurposes": {
+              "events": "configuration",
+              "profiles": "configuration",
+              "delivery": "task",
+              "settings": "configuration",
+              "roles": "configuration"
+            }
+          }
+        }
+      ],
+      "category": "community",
+      "tags": [
+        "events",
+        "calendar",
+        "subgroups"
+      ],
+      "dataStored": [
+        "Event profiles, participant and organizer references, event answers, group and message identifiers, and delivery history."
+      ]
     },
     {
       "pluginId": "official.weather",

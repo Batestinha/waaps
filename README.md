@@ -130,7 +130,8 @@ are handled by WAAP's migration adapters. The former IDs cannot be reused.
 | Former official plugin ID | Current official plugin ID |
 | --- | --- |
 | community-admin | admin-assistant |
-| community-events | event-manager |
+| community-events | unit-events |
+| event-manager | unit-events |
 | community-governance | community-governor |
 | community-permanent-member-tag | sticky-member-tags |
 | community-subgroups | admin-assistant |
