@@ -143,6 +143,8 @@
             "type": "string",
             "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
           },
+          "descriptionKey": { "type": "string", "minLength": 1 },
+          "crewMentions": { "type": "boolean" },
           "sdkVersion": { "type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$" },
           "coreApiRange": {
             "type": "string",
@@ -246,6 +248,7 @@
                   "minItems": 1,
                   "uniqueItems": true
                 },
+                "humanOnly": { "type": "boolean" },
                 "administrator": {
                   "description": "Core API 0.3.47: holders of this role administer the scope (shown as scope administrators on the Access page).",
                   "type": "boolean"
@@ -295,6 +298,7 @@
                   "type": "string",
                   "minLength": 1
                 },
+                "description": { "type": "string", "minLength": 1 },
                 "optional": {
                   "type": "boolean"
                 },
@@ -380,6 +384,7 @@
               }
             }
           },
+          "unitClock": { "$ref": "#/properties/versions/items/properties/scopeClock" },
           "scopeClock": {
             "type": "object",
             "properties": {
@@ -417,6 +422,7 @@
                 "type": "string",
                 "minLength": 1
               },
+              "profileEnabledOperationId": { "type": "string", "minLength": 1 },
               "scopeEnabledOperationId": {
                 "type": "string",
                 "minLength": 1
@@ -525,6 +531,12 @@
                     "mutation"
                   ]
                 },
+                "binding": {
+                  "enum": [
+                    "account",
+                    "unit"
+                  ]
+                },
                 "scope": {
                   "enum": [
                     "account",
@@ -540,10 +552,13 @@
                   "minimum": 1
                 }
               },
+              "oneOf": [
+                { "required": ["scope"], "properties": { "scope": true } },
+                { "required": ["binding"], "properties": { "binding": true } }
+              ],
               "required": [
                 "actionId",
-                "access",
-                "scope"
+                "access"
               ],
               "additionalProperties": false
             }
@@ -585,6 +600,9 @@
                 "engine": {
                   "const": "sqlite"
                 },
+                "binding": {
+                  "const": "account"
+                },
                 "scope": {
                   "const": "account"
                 },
@@ -600,10 +618,13 @@
                   }
                 }
               },
+              "oneOf": [
+                { "required": ["scope"], "properties": { "scope": true } },
+                { "required": ["binding"], "properties": { "binding": true } }
+              ],
               "required": [
                 "name",
                 "engine",
-                "scope",
                 "migrations"
               ],
               "additionalProperties": false
@@ -677,10 +698,13 @@
                       "assistantRead": {
                         "type": "object",
                         "additionalProperties": false,
+                        "oneOf": [
+                          { "required": ["allowScopeMembers"], "properties": { "allowScopeMembers": true } },
+                          { "required": ["allowUnitMembers"], "properties": { "allowUnitMembers": true } }
+                        ],
                         "required": [
                           "name",
-                          "descriptionKey",
-                          "allowScopeMembers"
+                          "descriptionKey"
                         ],
                         "properties": {
                           "name": {
@@ -691,11 +715,15 @@
                             "type": "string",
                             "minLength": 1
                           },
+                          "allowUnitMembers": {
+                            "type": "boolean"
+                          },
                           "allowScopeMembers": {
                             "type": "boolean"
                           },
                           "membership": {
                             "enum": [
+                              "effective_unit",
                               "effective_scope",
                               "current_group"
                             ]
@@ -969,6 +997,12 @@
                       "type": "string",
                       "minLength": 1
                     },
+                    "binding": {
+                      "enum": [
+                        "current",
+                        "community"
+                      ]
+                    },
                     "scope": {
                       "enum": [
                         "current",
@@ -1007,11 +1041,14 @@
                       }
                     }
                   },
+                  "oneOf": [
+                    { "required": ["scope"], "properties": { "scope": true } },
+                    { "required": ["binding"], "properties": { "binding": true } }
+                  ],
                   "required": [
                     "id",
                     "labelKey",
                     "serviceId",
-                    "scope",
                     "kind",
                     "choices"
                   ]
@@ -1033,6 +1070,12 @@
                       "type": "string",
                       "minLength": 1
                     },
+                    "binding": {
+                      "enum": [
+                        "current",
+                        "community"
+                      ]
+                    },
                     "scope": {
                       "enum": [
                         "current",
@@ -1043,11 +1086,14 @@
                       "const": "external"
                     }
                   },
+                  "oneOf": [
+                    { "required": ["scope"], "properties": { "scope": true } },
+                    { "required": ["binding"], "properties": { "binding": true } }
+                  ],
                   "required": [
                     "id",
                     "labelKey",
                     "serviceId",
-                    "scope",
                     "kind"
                   ]
                 }
@@ -1105,10 +1151,13 @@
                 },
                 "titleKey": { "type": "string", "minLength": 1, "maxLength": 160 },
                 "descriptionKey": { "type": "string", "minLength": 1, "maxLength": 160 },
+                "allowUnitMembersConfigPath": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_.]*$" },
                 "allowScopeMembersConfigPath": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_.]*$" },
+                "requiresUnitMembership": { "type": "boolean" },
                 "requiresScopeMembership": { "type": "boolean" },
                 "defaultAccess": {
                   "enum": [
+                    "unit-member",
                     "scope-member",
                     "bot-admin",
                     "resource-visibility",

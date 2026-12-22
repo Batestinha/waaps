@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdir, readFile } from 'node:fs/promises';
-import { projectIndexVersion, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
+import { validatePublication, projectIndexVersion, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
 import { checkLanguageSource } from './check-language-source.mjs';
 import { validateEntrySchema } from './entry-schema.mjs';
 import { assertPublishedVersionsUnchanged } from './immutable-versions.mjs';
@@ -274,4 +274,21 @@ test('publishing rejects unsupported and misplaced chat tasks', () => {
       chatPanels: [{ id: 'reports', title: 'Reports', targets: ['group'], placement: 'profile', task }]
     } }, { publishing: true }), /chat task/i);
   }
+});
+
+test('new versions declare unit data, profile settings and a supported SDK', () => {
+  const pluginId = 'example.garden';
+  const base = { version: '2.0.0', sdkVersion: '0.4.0', coreApiRange: '^0.4.0', dependencies: [], integrations: [],
+    memberSubscriptions: [], unitClock: { timezoneConfigPaths: ['timezone'] },
+    externalActions: [{ actionId: 'example.garden.refresh', access: 'mutation', binding: 'account' }],
+    configuration: { changedActionId: 'example.garden.refresh', profileEnabledOperationId: 'example.garden.prepare' },
+    consoleOperations: [{ operationId: 'example.garden.prepare', description: 'Prepare', access: 'mutation', authorization: 'operator' }] };
+  validatePublication(pluginId, base);
+  for (const patch of [
+    { sdkVersion: undefined }, { sdkVersion: '0.3.117' }, { coreApiRange: '^0.3.101' }, { scopeClock: base.unitClock },
+    { eventSubscriptions: ['group.scope.covered'] },
+    { configuration: { scopeEnabledOperationId: 'example.garden.prepare' } },
+    { externalActions: [{ ...base.externalActions[0], scope: 'account' }] },
+    { operatorConsole: { panels: [{ builderEndpoints: { state: '/api/v1/plugins/example.garden/:scopeId/operations/edit' } }] } }
+  ]) assert.throws(() => validatePublication(pluginId, { ...base, ...patch }));
 });

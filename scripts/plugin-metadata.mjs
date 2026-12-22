@@ -55,7 +55,7 @@ export function validatePluginRelationships(pluginId, version, { required = fals
         `${label} has invalid endpoints for ${feature.id}`);
       assert.ok(feature.shared || feature.settingsOwner === feature.consumer, `${label} must put independent feature settings in the consumer`);
       assert.ok(feature.controlIds.every(id => id.startsWith(`plugin.${feature.settingsOwner}.`)), `${label} control IDs must belong to the settings owner`);
-      if (Object.hasOwn(row, 'description')) assert.ok(typeof feature.defaultEnabled === 'boolean' && feature.controlIds.length,
+      if (version.integrations.includes(row)) assert.ok(typeof feature.defaultEnabled === 'boolean' && feature.controlIds.length,
         `${label} must declare an optional switch and its default`);
     } else {
       assert.ok(!targets.has(row.pluginId), `${label} has a duplicate relationship to ${row.pluginId}`);
@@ -88,8 +88,53 @@ export function validateMemberSubscriptions(pluginId, version, { required = fals
   }
 }
 
+function supportsUnits(value) {
+  const match = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/u.exec(value);
+  return !!match && (+match[1] > 0 || +match[2] >= 4);
+}
+const modernSdk = version => supportsUnits(version.sdkVersion);
+
+export function validatePublication(pluginId, version) {
+  assert.ok(modernSdk(version), pluginId + ' requires SDK 0.4.0 or later');
+  assert.ok(supportsUnits(version.coreApiRange?.replace(/^(?:[~^]|>=)/u, '')), pluginId + ' requires Core API 0.4.0 or later');
+  validatePluginRelationships(pluginId, version, { required: true });
+  validateMemberSubscriptions(pluginId, version, { required: true });
+  validateVersionMetadata(pluginId, version, { publishing: true });
+}
+
+function validateUnitContract(version) {
+  for (const event of version.eventSubscriptions ?? [])
+    assert.ok(!['group.scope.covered', 'scope.transferred'].includes(event), 'Use unit events');
+  assert.ok(version.scopeClock === undefined && version.configuration?.scopeEnabledOperationId === undefined,
+    'Use unitClock and profileEnabledOperationId');
+  for (const list of [version.externalActions, version.databases, version.memberSubscriptions, version.cancellation?.workflows]) {
+    for (const declaration of list ?? []) assert.ok(declaration.binding && declaration.scope === undefined
+      && !['scope', 'actor-scope'].includes(declaration.binding), 'Use a current binding declaration');
+  }
+  for (const permission of version.operationPermissions ?? []) {
+    assert.ok(permission.allowScopeMembersConfigPath === undefined && permission.requiresScopeMembership === undefined
+      && permission.defaultAccess !== 'scope-member', 'Use unit membership permissions');
+  }
+  for (const service of version.services ?? []) for (const method of service.methods ?? []) {
+    const read = method.assistantRead;
+    assert.ok(!read || (typeof read.allowUnitMembers === 'boolean' && read.membership !== 'effective_scope'),
+      'Use unit membership for assistant reads');
+  }
+  for (const topic of version.help?.topics ?? []) {
+    assert.notEqual(topic.availability?.currentManagedGroupMembershipMode, 'effective_scope', 'Use effective_unit');
+  }
+  for (const panel of version.operatorConsole?.panels ?? []) {
+    for (const url of Object.values(panel.builderEndpoints ?? {}))
+      assert.ok(!/:scopeId\b/u.test(url), 'Use unitId for data and profileId for settings');
+  }
+}
+
 /** Validate metadata which can cause host actions before publishing waaps. */
 export function validateVersionMetadata(pluginId, version, { publishing = false } = {}) {
+  const modern = modernSdk(version);
+  if (modern) validateUnitContract(version);
+  const clock = modern ? version.unitClock : version.scopeClock;
+  const enablement = modern ? 'profileEnabledOperationId' : 'scopeEnabledOperationId';
   if (version.execution !== undefined) {
     assert.ok(Array.isArray(version.cancellation?.workflows), 'Declare cancellation.workflows, using [] for no workflows');
     const { environments, version: contract } = version.execution;
@@ -125,7 +170,7 @@ export function validateVersionMetadata(pluginId, version, { publishing = false 
     if (!read) continue;
     assert.ok(read.name.startsWith(`${pluginId}.`) && !readNames.has(read.name), 'Assistant reads require unique owned names');
     assert.ok(method.access === 'read' && method.availability !== 'installed'
-      && (read.allowScopeMembers || method.requiredPermissions?.length), 'Assistant reads require an enabled read handler and an access policy');
+      && ((modern ? read.allowUnitMembers : read.allowScopeMembers) || method.requiredPermissions?.length), 'Assistant reads require an enabled read handler and an access policy');
     readNames.add(read.name);
   }
   const claims = new Set();
@@ -165,33 +210,33 @@ export function validateVersionMetadata(pluginId, version, { publishing = false 
     assert.ok(Object.keys(operation).every(key => ['operationId', 'access', 'authorization', 'description'].includes(key)), 'Unknown console operation metadata');
     declared.set(operation.operationId, operation);
   }
-  if (version.scopeClock !== undefined) {
-    assert.ok(object(version.scopeClock), 'scopeClock must be an object');
-    assert.ok(Object.keys(version.scopeClock).every(key => ['timezoneConfigPaths', 'providesGroupTimezones'].includes(key)), 'Unknown scope clock metadata');
-    assert.ok(version.scopeClock.providesGroupTimezones === undefined || typeof version.scopeClock.providesGroupTimezones === 'boolean', 'Invalid group timezone provider declaration');
-    assert.ok(Array.isArray(version.scopeClock.timezoneConfigPaths) && version.scopeClock.timezoneConfigPaths.length <= 32,
-      'Invalid scope timezone configuration paths');
-    assert.equal(new Set(version.scopeClock.timezoneConfigPaths).size, version.scopeClock.timezoneConfigPaths.length, 'Duplicate scope clock path');
-    for (const path of version.scopeClock.timezoneConfigPaths) {
-      assert.ok(typeof path === 'string' && /^[a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*$/u.test(path), 'Invalid scope clock path');
-      assert.ok(!path.split('.').some(part => ['__proto__', 'prototype', 'constructor'].includes(part)), 'Unsafe scope clock path');
+  if (clock !== undefined) {
+    assert.ok(object(clock), 'Clock metadata must be an object');
+    assert.ok(Object.keys(clock).every(key => ['timezoneConfigPaths', 'providesGroupTimezones'].includes(key)), 'Unknown unit clock metadata');
+    assert.ok(clock.providesGroupTimezones === undefined || typeof clock.providesGroupTimezones === 'boolean', 'Invalid group timezone provider declaration');
+    assert.ok(Array.isArray(clock.timezoneConfigPaths) && clock.timezoneConfigPaths.length <= 32,
+      'Invalid unit timezone configuration paths');
+    assert.equal(new Set(clock.timezoneConfigPaths).size, clock.timezoneConfigPaths.length, 'Duplicate unit clock path');
+    for (const path of clock.timezoneConfigPaths) {
+      assert.ok(typeof path === 'string' && /^[a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*$/u.test(path), 'Invalid unit clock path');
+      assert.ok(!path.split('.').some(part => ['__proto__', 'prototype', 'constructor'].includes(part)), 'Unsafe unit clock path');
     }
   }
   if (version.configuration !== undefined) {
     const config = version.configuration;
     assert.ok(object(config), 'configuration must be an object');
-    assert.ok(Object.keys(config).every(key => ['changedActionId', 'scopeEnabledOperationId', 'permissionDeclarations', 'configuredMessages', 'localizedText'].includes(key)), 'Unknown configuration metadata');
+    assert.ok(Object.keys(config).every(key => ['changedActionId', enablement, 'permissionDeclarations', 'configuredMessages', 'localizedText'].includes(key)), 'Unknown configuration metadata');
     for (const flag of ['configuredMessages', 'localizedText']) {
       assert.ok(config[flag] === undefined || typeof config[flag] === 'boolean', `Invalid ${flag} declaration`);
     }
     if (config.changedActionId !== undefined) {
       assert.ok(nonempty(config.changedActionId) && config.changedActionId.startsWith(`${pluginId}.`), 'Configuration action must belong to its plugin');
       const action = version.externalActions?.find(candidate => candidate.actionId === config.changedActionId);
-      assert.ok(action?.access === 'mutation' && action.scope === 'account', 'Configuration action must declare an account mutation');
+      assert.ok(action?.access === 'mutation' && (modern ? action.binding : action.scope) === 'account', 'Configuration action must declare an account mutation');
     }
-    if (config.scopeEnabledOperationId !== undefined) {
-      const operation = declared.get(config.scopeEnabledOperationId);
-      assert.ok(operation?.access === 'mutation' && operation.authorization === 'operator', 'Scope enablement must declare an owned operator mutation');
+    if (config[enablement] !== undefined) {
+      const operation = declared.get(config[enablement]);
+      assert.ok(operation?.access === 'mutation' && operation.authorization === 'operator', 'Profile enablement must declare an owned operator mutation');
     }
     const permissions = config.permissionDeclarations ?? [];
     assert.ok(Array.isArray(permissions), 'Permission declarations must be an array');

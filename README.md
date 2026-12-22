@@ -20,6 +20,19 @@ Earlier installations can still read [the original index](https://batestinha.git
 - `.github/workflows/validate.yml`: validates pull requests.
 - `.github/workflows/pages.yml`: publishes `index.json` and supporting docs to GitHub Pages.
 
+## Validate a package offline
+
+New releases use SDK and Core API 0.4.0 or later. Use `profileId` for a
+settings target and `unitId` for data and operations. Published versions
+retain their original metadata and checksums.
+
+After installing dependencies, run
+`node scripts/check-packages.mjs path/to/wa-plugin.json` with one or more
+extracted manifests for plugins already in the store. This checks the
+candidate metadata against the entry schema and publication rules without
+loading plugin code. Separately verify archive checksums, SDK provenance
+and compatibility in WAAP before installation.
+
 ## Add A Plugin
 
 1. Package your plugin with a valid `wa-plugin.json` (`"schemaVersion": 2`), which declares the plugin's title (`name`) and `author`. WAAP refuses packages that don't.
@@ -80,11 +93,11 @@ npm run check
 
 `npm run build` regenerates `index.json`. `npm run check` validates entries and fails if `index.json` is stale.
 
-For new versions with console extensions, declare `purpose` on every referenced panel and set the minimum Core API to 0.3.101 or newer. Use `configuration` for panels that edit settings or persistent permissions, including panels that also offer one-off actions. Use `task` for operational work. Check that the plugin workspace exposes each setting without opening a chat. Existing versions keep their published declarations.
+For new versions with console extensions, declare `purpose` on every referenced panel and set the minimum Core API to 0.4.0 or newer. Use `configuration` for panels that edit settings or persistent permissions, including panels that also offer one-off actions. Use `task` for operational work. Check that the plugin workspace exposes each setting without opening a chat. Existing versions keep their published declarations.
 
-The JSON schema includes repository links, scope clocks, console operations, configuration effects, service contracts, plugin databases and operator-owned migrations. Validation also checks ownership and authorization across declarations. It preserves published metadata without adding defaults or rewriting versions.
+The JSON schema includes repository links, unit clocks, console operations, configuration effects, service contracts, plugin databases and operator-owned migrations. Validation also checks ownership and authorization across declarations. It preserves published metadata without adding defaults or rewriting versions.
 
-New plugin versions declare `memberSubscriptions`, using an empty array when there are no member offers. Each offer names an owned service and label, a local ID, and its scope. Internal offers declare their choices and implement `read` and `set`. External offers implement `read` and direct members to the provider’s authenticated management page. WAAP discovers these offers for the private `/subscriptions` menu.
+New plugin versions declare `memberSubscriptions`, using an empty array when there are no member offers. Each offer names an owned service and label, a local ID, and its binding. Internal offers declare their choices and implement `read` and `set`. External offers implement `read` and direct members to the provider’s authenticated management page. WAAP discovers these offers for the private `/subscriptions` menu.
 
 Published versions are immutable. Release validation compares the candidate index with the previous published index using `npm run check -- --previous <previous-index.json>`; corrections require a new version. WAAPS distributes AI Assistant for compatible WAAP releases. Each standalone plugin publishes its source and release archives in its own repository. WAAPS lists packages after validation and publication.
 
@@ -101,13 +114,14 @@ Publish the source-language text in the runtime manifest’s `defaultMessages`. 
 
 ## Plugins without groups
 
-For WAAP Core API 0.3.98 and later, a plugin may run entirely outside a
+For WAAP Core API 0.4.0 and later, a plugin may run entirely outside a
 group. Declare `kind: "bot"` in the package and runtime manifests. Include
 the same `execution` declaration there and in the WAAPS version metadata.
 
 ```json
 {
-  "coreApiRange": "^0.3.98",
+  "sdkVersion": "0.4.0",
+  "coreApiRange": "^0.4.0",
   "execution": { "version": 1, "environments": ["self"] },
   "cancellation": { "workflows": [] },
   "dependencies": [],

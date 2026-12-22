@@ -3,7 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { assertPublishedVersionsUnchanged } from './immutable-versions.mjs';
-import { projectIndexVersion, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
+import { projectIndexVersion, validatePublication, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
 import { validateEntrySchema } from './entry-schema.mjs';
 import { assertNoWithdrawnVersionListed, assertWithdrawalsAppendOnly, validateWithdrawals } from './withdrawals.mjs';
 
@@ -118,9 +118,13 @@ function validatePluginEntry(entry, file) {
       throw new Error(`${file}: declare contextual console metadata under operatorConsole`);
     }
     validateVersion(version, prefix, versions);
-    validatePluginRelationships(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
-    validateMemberSubscriptions(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
-    validateVersionMetadata(entry.pluginId, version, { publishing: !publishedVersions.get(entry.pluginId)?.has(version.version) });
+    if (publishedVersions.get(entry.pluginId)?.has(version.version)) {
+      validatePluginRelationships(entry.pluginId, version);
+      validateMemberSubscriptions(entry.pluginId, version);
+      validateVersionMetadata(entry.pluginId, version);
+    } else {
+      validatePublication(entry.pluginId, version);
+    }
   }
 }
 
@@ -133,9 +137,6 @@ function validateVersion(version, prefix, versions) {
     throw new Error(`${prefix} duplicate version ${version.version}`);
   }
   versions.add(version.version);
-  if (/scopeId/i.test(JSON.stringify(version))) {
-    console.warn(`${prefix}@${version.version} uses deprecated scopeId. Use unitId for data and profileId for settings.`);
-  }
   requireString(version.coreApiRange, `${prefix} versions[].coreApiRange`);
   if (!version.source || typeof version.source !== 'object') {
     throw new Error(`${prefix} versions[].source is required`);
